@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>PID PC IMM Kota Surabaya 2026</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      background-color: #F4F6F9;
+      overflow-x: hidden;
+    }
+
+    .pid-app * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .pid-app {
+      background-color: #F4F6F9;
+      color: #1E293B;
+      line-height: 1.6;
+      width: 100%;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* TOPBAR & HAMBURGER 3 GARIS */
+    .pid-topbar {
+      background: #4A0000;
+      color: #ffffff;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+      border-bottom: 3px solid #D4AF37;
+      width: 100%;
+    }
+    .pid-left-nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .pid-hamburger {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      border-radius: 7px;
+      width: 36px;
+      height: 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .pid-hamburger:hover { background: #D4AF37; }
+    .pid-hamburger span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: #ffffff;
+      border-radius: 2px;
+    }
+    .pid-hamburger:hover span { background: #111111; }
+    .pid-brand-title {
+      font-weight: 800;
+      font-size: 13px;
+      color: #D4AF37;
+      letter-spacing: 0.3px;
+    }
+    .pid-brand-sub {
+      font-size: 11px;
+      color: #E2E8F0;
+      display: block;
+    }
+
+    /* SIDEBAR DRAWER */
+    .pid-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      z-index: 1001;
+    }
+    .pid-overlay.open { display: block; }
+    .pid-drawer {
+      position: fixed;
+      top: 0; left: -275px;
+      width: 265px; height: 100%;
+      background: #3A0000;
+      color: #ffffff;
+      z-index: 1002;
+      transition: left 0.28s ease;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 4px 0 15px rgba(0,0,0,0.4);
+    }
+    .pid-drawer.open { left: 0; }
+    .pid-drawer-head {
+      padding: 18px 16px;
+      background: #2A0000;
+      border-bottom: 2px solid #D4AF37;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .pid-drawer-head h4 { color: #D4AF37; font-size: 13.5px; font-weight: 800; }
+    .pid-close-btn {
+      background: none; border: none; color: #ffffff;
+      font-size: 24px; cursor: pointer; line-height: 1;
+    }
+    .pid-menu-list {
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      overflow-y: auto;
+    }
+    .pid-menu-item {
+      background: transparent;
+      color: #F1F5F9;
+      border: none;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .pid-menu-item:hover { background: rgba(255,255,255,0.12); }
+    .pid-menu-item.active { background: #D4AF37; color: #111111; font-weight: 800; }
+
+    /* VIEW PAGES */
+    .pid-page { display: none; animation: fadeInPage 0.22s ease; }
+    .pid-page.active { display: block; }
+    @keyframes fadeInPage { from { opacity: 0; } to { opacity: 1; } }
+
+    /* HERO BANNER */
+    .pid-hero {
+      background: linear-gradient(135deg, #7A0000, #4A0000);
+      color: #ffffff;
+      text-align: center;
+      padding: 32px 16px;
+      border-bottom: 4px solid #D4AF37;
+      width: 100%;
+    }
+    .pid-badge {
+      background: rgba(212, 175, 55, 0.2);
+      color: #D4AF37;
+      border: 1px solid #D4AF37;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 10.5px;
+      font-weight: 700;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+    .pid-hero h1 { font-size: 21px; font-weight: 800; margin-bottom: 8px; line-height: 1.3; }
+    .pid-hero p { font-size: 13px; max-width: 680px; margin: 0 auto 12px; color: #F8FAFC; font-style: italic; }
+    .pid-meta { font-size: 11.5px; font-weight: 700; color: #D4AF37; }
+
+    /* CONTAINER */
+    .pid-container { width: 100%; max-width: 1040px; margin: 0 auto; padding: 18px 12px; }
+    .pid-sec-title {
+      font-size: 17.5px; font-weight: 800; color: #7A0000;
+      margin-bottom: 4px; border-left: 4px solid #D4AF37; padding-left: 10px;
+    }
+    .pid-sec-sub { font-size: 12.5px; color: #64748B; margin-bottom: 14px; padding-left: 14px; }
+
+    /* CARDS & GRIDS */
+    .pid-card {
+      background: #ffffff; border-radius: 10px; padding: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05); border: 1px solid #E2E8F0; margin-bottom: 14px;
+    }
+    .pid-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .pid-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .pid-grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+
+    /* DASHBOARD */
+    .pid-tema-box {
+      background: linear-gradient(to right, #FFFDF9, #FEF9E7);
+      border-left: 4px solid #D4AF37; border-top: 1px solid #F5E6B3;
+      border-right: 1px solid #F5E6B3; border-bottom: 1px solid #F5E6B3;
+      padding: 15px; border-radius: 10px; margin-bottom: 14px;
+    }
+    .pid-tema-box h3 { color: #7A0000; font-size: 15px; font-weight: 800; margin-bottom: 8px; }
+    .pid-stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 14px 0; }
+    .pid-stat { background: #FDF2F2; border: 1px solid #FECACA; padding: 12px; border-radius: 8px; text-align: center; }
+    .pid-stat strong { display: block; font-size: 19px; color: #7A0000; font-weight: 800; }
+    .pid-stat span { font-size: 11px; color: #475569; }
+    .pid-quick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+    @media (min-width: 600px) { .pid-quick-grid { grid-template-columns: repeat(3, 1fr); } }
+    .pid-quick-btn {
+      background: #7A0000; color: #ffffff; border: none; padding: 11px 8px;
+      border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center;
+    }
+    .pid-quick-btn:hover { background: #4A0000; color: #D4AF37; }
+
+    /* BUTTONS */
+    .pid-btn {
+      display: block; padding: 11px 14px; border-radius: 8px; font-size: 12.5px;
+      font-weight: 700; text-decoration: none; text-align: center; cursor: pointer; border: none; width: 100%;
+    }
+    .pid-btn-maroon { background: #7A0000; color: #ffffff; margin-bottom: 8px; }
+    .pid-btn-gold { background: #D4AF37; color: #111111; }
+
+    /* QR BOX */
+    .pid-qr { text-align: center; }
+    .pid-qr img {
+      width: 140px; height: 140px; border: 3px solid #7A0000;
+      border-radius: 10px; padding: 4px; margin: 10px auto; display: block;
+    }
+
+    /* TAJWID & AYAT */
+    .pid-legend {
+      display: flex; flex-wrap: wrap; gap: 8px; background: #F8FAFC;
+      padding: 9px 12px; border-radius: 8px; border: 1px solid #E2E8F0; margin-bottom: 14px; font-size: 11px;
+    }
+    .tj-ghunnah { color: #D97706; font-weight: 700; }
+    .tj-ikhfa { color: #DC2626; font-weight: 700; }
+    .tj-qalqalah { color: #2563EB; font-weight: 700; }
+    .tj-mad { color: #059669; font-weight: 700; }
+    .pid-ayat-box {
+      border: 1px solid #E2E8F0; border-right: 4px solid #7A0000; border-radius: 8px;
+      padding: 14px; margin-bottom: 12px; background: #FFFDFB;
+    }
+    .pid-ayat-tag {
+      display: inline-block; font-size: 11.5px; font-weight: 800; color: #7A0000;
+      background: #FEE2E2; padding: 3px 10px; border-radius: 20px; margin-bottom: 10px;
+    }
+    .pid-arabic {
+      font-family: 'Amiri', serif; font-size: 22px; line-height: 2.1;
+      text-align: right; direction: rtl; color: #0F172A; margin-bottom: 10px;
+    }
+    .pid-trans {
+      font-size: 12px; color: #334155; font-style: italic; margin-bottom: 8px;
+      border-top: 1px dashed #CBD5E1; padding-top: 8px;
+    }
+    .pid-tj-note { font-size: 11px; color: #475569; background: #F1F5F9; padding: 7px 10px; border-radius: 6px; }
+
+    /* SIRAH & FGD */
+    .pid-sirah {
+      background: #F8FAFC; border-left: 4px solid #D4AF37; padding: 12px;
+      border-radius: 8px; border: 1px solid #E2E8F0;
+    }
+    .pid-sirah h5 { font-size: 13px; color: #7A0000; margin-bottom: 4px; font-weight: 800; }
+    .pid-sirah p { font-size: 11.5px; color: #475569; }
+    .pid-fgd { background: #FEF9E7; border: 1px solid #F5E6B3; padding: 14px; border-radius: 10px; }
+    .pid-fgd h4 { color: #7A0000; font-size: 13.5px; margin-bottom: 5px; font-weight: 800; }
+    .pid-fgd p { font-size: 12px; color: #334155; }
+
+    /* TABS RUNDOWN */
+    .pid-tabs { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 12px; }
+    .pid-tab-btn {
+      padding: 7px 10px; border-radius: 7px; border: 1.5px solid #7A0000;
+      background: #ffffff; color: #7A0000; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .pid-tab-btn.active { background: #7A0000; color: #ffffff; }
+    .pid-panel { display: none; overflow-x: auto; }
+    .pid-panel.active { display: block; }
+    .pid-table { width: 100%; border-collapse: collapse; font-size: 12px; background: #ffffff; }
+    .pid-table th { background: #7A0000; color: #ffffff; text-align: left; padding: 8px; }
+    .pid-table td { padding: 8px; border-bottom: 1px solid #E2E8F0; vertical-align: top; }
+    .pid-table tr:nth-child(even) { background: #F8FAFC; }
+
+    /* PROFILE CARDS */
+    .pid-profile {
+      background: #ffffff; border-radius: 10px; overflow: hidden; border: 1px solid #E2E8F0;
+      text-align: center; display: flex; flex-direction: column; box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .pid-profile img {
+      width: 100%; height: 195px; object-fit: cover; object-position: top center; background: #E2E8F0;
+    }
+    .pid-p-info { padding: 11px 10px; flex: 1; display: flex; flex-direction: column; justify-content: flex-start; }
+    .pid-role {
+      display: inline-block; background: #7A0000; color: #D4AF37; font-size: 9.5px; font-weight: 800;
+      padding: 3px 7px; border-radius: 4px; margin-bottom: 6px; text-transform: uppercase; align-self: center;
+    }
+    .pid-role.gold { background: #D4AF37; color: #111111; }
+    .pid-p-info h4 { font-size: 12.5px; font-weight: 800; color: #0F172A; margin-bottom: 4px; line-height: 1.3; }
+    .pid-p-info p { font-size: 11px; color: #475569; line-height: 1.35; }
+
+    /* FOOTER */
+    .pid-footer {
+      background: #4A0000; color: #CBD5E1; text-align: center;
+      padding: 18px 14px; font-size: 11.5px; margin-top: 24px; width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+<div class="pid-app">
+
+  <!-- TOPBAR -->
+  <div class="pid-topbar">
+    <div class="pid-left-nav">
+      <button type="button" class="pid-hamburger" onclick="toggleDrawer()" aria-label="Buka Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div>
+        <div class="pid-brand-title">PID PC IMM KOTA SURABAYA 2026</div>
+        <span class="pid-brand-sub" id="current-page-label">Dashboard Utama</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIDEBAR DRAWER -->
+  <div id="pid-overlay" class="pid-overlay" onclick="toggleDrawer()"></div>
+  <aside id="pid-drawer" class="pid-drawer">
+    <div class="pid-drawer-head">
+      <h4>MENU NAVIGASI PID</h4>
+      <button type="button" class="pid-close-btn" onclick="toggleDrawer()">&times;</button>
+    </div>
+    <div class="pid-menu-list">
+      <button type="button" class="pid-menu-item active" onclick="openPage('page-dashboard', 'Dashboard Utama', this)">🏠 Dashboard &amp; Latar Belakang</button>
+      <button type="button" class="pid-menu-item" onclick="openPage('page-akses', 'Absensi & Pre/Post-Test', this)">📲 Absensi &amp; Pre/Post-Test</button>
+      <button type="button" class="pid-menu-item" onclick="openPage('page-iot', 'Imam of Training (IoT)', this)">🕌 Imam of Training (IoT)</button>
+      <button type="button" class="pid-menu-item" onclick="openPage('page-fgd', 'Penjelasan FGD', this)">💬 Penjelasan FGD</button>
+      <button type="button" class="pid-menu-item" onclick="openPage('page-rundown', 'Rundown PID (5 Hari)', this)">📅 Rundown Kegiatan</button>
+      <button type="button" class="pid-menu-item" onclick="openPage('page-pemateri', 'Jajaran Pemateri (10 Materi)', this)">🎓 Pemateri PID</button>
+      <button type="button" class="pid-menu-item" onclick="openPage('page-instruktur', 'Line Up Instruktur', this)">🛡️ Line Up Instruktur</button>
+    </div>
+  </aside>
+
+  <!-- HALAMAN 1: DASHBOARD -->
+  <div id="page-dashboard" class="pid-page active">
+    <div class="pid-hero">
+      <div class="pid-badge">KORPS INSTRUKTUR PC IMM KOTA SURABAYA</div>
+      <h1>PELATIHAN INSTRUKTUR DASAR (PID) 2026</h1>
+      <p>"Reorientasi Pedagogi Instruktur: Dari Formalitas Menuju Mitra Tumbuh Kader"</p>
+      <div class="pid-meta">2 – 6 Desember 2026 &nbsp;|&nbsp; PDM Kota Surabaya</div>
+    </div>
+
+    <div class="pid-container">
+      <div class="pid-tema-box">
+        <h3>🎯 Memahami Tema PID 2026: Dari Formalitas Menuju Mitra Tumbuh Kader</h3>
+        <p style="font-size:12.5px; color:#334155; margin-bottom:8px;">
+          Tema <strong>"Reorientasi Pedagogi Instruktur: Dari Formalitas Menuju Mitra Tumbuh Kader"</strong> lahir sebagai ikhtiar pembaharuan paradigma perkaderan di lingkungan Pimpinan Cabang Ikatan Mahasiswa Muhammadiyah (PC IMM) Kota Surabaya. Selama ini, peran instruktur kerap terjebak sebagai pelengkap administratif dan figur formalitas yang kaku di dalam forum Darul Arqam Dasar (DAD), sehingga berjarak secara emosional dengan peserta setelah forum berakhir.
+        </p>
+        <p style="font-size:12.5px; color:#334155;">
+          Melalui PID 2026 yang berlandaskan <strong>Sistem Perkaderan Ikatan (SPI) 2025</strong>, calon instruktur didorong bertransformasi menjadi <strong>Mitra Tumbuh Kader</strong>—yakni pendamping intelektual dan spiritual yang hadir secara autentik, empatis, mampu memetakan potensi psikologis kader berbasis data, serta mengawal proses bertumbuhnya kader di masing-masing Pimpinan Komisariat.
+        </p>
+      </div>
+
+      <div class="pid-card">
+        <div class="pid-sec-title" style="margin-bottom:10px;">📖 Latar Belakang Kegiatan</div>
+        <p style="font-size:12.5px; color:#334155; margin-bottom:10px;">
+          Ikatan Mahasiswa Muhammadiyah menempatkan perkaderan sebagai jantung keberlangsungan gerakan. Di Kota Surabaya, keberadaan instruktur yang kompeten menjadi kunci utama dalam mengawal proses ideologisasi dan regenerasi di <strong>33 Pimpinan Komisariat</strong> yang tersebar pada <strong>4 tipologi kampus</strong> (PTN Umum, PTN Agama, PTN Saintek/Teknik, dan Perguruan Tinggi Muhammadiyah).
+        </p>
+
+        <div class="pid-stat-row">
+          <div class="pid-stat"><strong>81,5%</strong><span>Komisariat menghadapi krisis retensi kader pasca-DAD</span></div>
+          <div class="pid-stat"><strong>40,7%</strong><span>Komisariat kesulitan mengukur dampak perkaderan</span></div>
+          <div class="pid-stat"><strong>88,9%</strong><span>Merekomendasikan metode bedah kasus riil &amp; simulasi</span></div>
+        </div>
+
+        <p style="font-size:12.5px; color:#334155;">
+          Berdasarkan hasil <em>Survei Aspirasi Perkaderan PC IMM Kota Surabaya</em>, masih ditemukan jarak antara idealitas normatif SPI dengan praktik lapangan, khususnya pada aspek minimnya pendampingan personal pasca-DAD. Menjawab tantangan tersebut, PID PC IMM Kota Surabaya 2026 dirancang dengan pendekatan <strong>Project-Based Learning</strong> dan <strong>Learning by Doing</strong> selama 5 hari 4 malam yang memadukan 10 materi pokok SPI 2025 dengan <strong>Laboratorium Simulasi Instruktur 4 Blok</strong>.
+        </p>
+      </div>
+
+      <div class="pid-card" style="margin-bottom:0;">
+        <h3 style="color:#7A0000; font-size:14.5px; font-weight:800; margin-bottom:4px;">🧭 Akses Cepat Menu Kegiatan</h3>
+        <p style="font-size:11.5px; color:#64748B; margin-bottom:8px;">Klik tombol di bawah atau buka ikon <strong>3 Garis (☰)</strong> di pojok kiri atas untuk berpindah halaman:</p>
+        <div class="pid-quick-grid">
+          <button type="button" class="pid-quick-btn" onclick="openPageById('page-akses', 'Absensi & Pre/Post-Test')">📲 Absensi &amp; Tes</button>
+          <button type="button" class="pid-quick-btn" onclick="openPageById('page-iot', 'Imam of Training (IoT)')">🕌 Ruang IoT</button>
+          <button type="button" class="pid-quick-btn" onclick="openPageById('page-fgd', 'Penjelasan FGD')">💬 Penjelasan FGD</button>
+          <button type="button" class="pid-quick-btn" onclick="openPageById('page-rundown', 'Rundown PID (5 Hari)')">📅 Rundown Acara</button>
+          <button type="button" class="pid-quick-btn" onclick="openPageById('page-pemateri', 'Jajaran Pemateri (10 Materi)')">🎓 10 Pemateri</button>
+          <button type="button" class="pid-quick-btn" onclick="openPageById('page-instruktur', 'Line Up Instruktur')">🛡️ Line Up Instruktur</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HALAMAN 2: ABSENSI -->
+  <div id="page-akses" class="pid-page">
+    <div class="pid-container">
+      <div class="pid-sec-title">📲 Akses Cepat Peserta</div>
+      <div class="pid-sec-sub">Presensi kehadiran via SurveyHeart dan evaluasi pembelajaran via Google Form.</div>
+      <div class="pid-grid-2">
+        <div class="pid-card pid-qr" style="margin-bottom:0;">
+          <h3 style="color:#7A0000; font-size:15.5px;">Absensi Kehadiran (SurveyHeart)</h3>
+          <p style="font-size:12px; color:#64748B;">Scan Kode QR di bawah atau tekan tombol untuk mengisi daftar hadir sesi.</p>
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://surveyheart.com" alt="QR SurveyHeart">
+          <a href="https://surveyheart.com" target="_blank" class="pid-btn pid-btn-maroon">Buka Web SurveyHeart</a>
+        </div>
+        <div class="pid-card" style="display:flex; flex-direction:column; justify-content:center; margin-bottom:0;">
+          <h3 style="color:#7A0000; font-size:15.5px; margin-bottom:8px;">Pre-Test &amp; Post-Test</h3>
+          <p style="font-size:12px; color:#475569; margin-bottom:16px;">Wajib diisi oleh seluruh peserta pada sesi awal (Pre-Test) dan akhir sesi harian (Post-Test Hari 1 s.d. Hari 5).</p>
+          <a href="https://forms.google.com" target="_blank" class="pid-btn pid-btn-maroon">📝 Link Pre-Test (Google Form)</a>
+          <a href="https://forms.google.com" target="_blank" class="pid-btn pid-btn-gold">✅ Link Post-Test (Google Form)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HALAMAN 3: IOT -->
+  <div id="page-iot" class="pid-page">
+    <div class="pid-container">
+      <div class="pid-sec-title">🕌 Ruang Imam of Training (IoT)</div>
+      <div class="pid-sec-sub">Pengawalan spiritualitas, hafalan ayat perkaderan bertajwid, dan tadabbur Sirah Nabawiyah.</div>
+      <div class="pid-card">
+        <h3 style="color:#7A0000; font-size:15.5px; margin-bottom:6px;">1. Hafalan Ayat-Ayat Perkaderan (Landasan SPI 2025)</h3>
+        <div class="pid-legend">
+          <span><strong class="tj-ghunnah">Oranye:</strong> Ghunnah / Idgham Bighunnah</span>
+          <span><strong class="tj-ikhfa">Merah:</strong> Ikhfa / Iqlab</span>
+          <span><strong class="tj-qalqalah">Biru:</strong> Qalqalah</span>
+          <span><strong class="tj-mad">Hijau:</strong> Mad Wajib / Mad Jaiz</span>
+        </div>
+        <div class="pid-ayat-box">
+          <span class="pid-ayat-tag">QS. Ali 'Imran (3) : 110 — Khairu Ummah &amp; Amar Ma'ruf Nahi Munkar</span>
+          <div class="pid-arabic">
+            كُ<span class="tj-ikhfa">نْتُمْ</span> خَيْرَ أُ<span class="tj-ghunnah">مَّةٍ</span> أُخْرِجَتْ لِل<span class="tj-ghunnah">نَّا</span>سِ تَأْمُرُوْنَ بِالْمَعْرُوْفِ وَتَنْهَوْنَ عَنِ الْمُ<span class="tj-ikhfa">نْكَرِ</span> وَتُؤْمِنُوْنَ بِاللّٰهِ وَلَوْ اٰمَنَ اَهْلُ الْكِتٰبِ لَكَانَ خَيْرًا لَّهُمْ <span class="tj-ghunnah">مِنْهُمُ</span> الْمُؤْمِنُوْنَ وَاَكْثَرُهُمُ الْفٰسِقُوْنَ
+          </div>
+          <div class="pid-trans">"Kamu (umat Islam) adalah umat terbaik yang dilahirkan untuk manusia, (karena kamu) menyuruh (berbuat) yang makruf, dan mencegah dari yang mungkar, dan beriman kepada Allah..."</div>
+          <div class="pid-tj-note"><strong>Catatan Tajwid:</strong> <em>Kuntum</em> (Ikhfa Haqiqi), <em>Ummatin</em> &amp; <em>Linnasi</em> (Ghunnah Musyaddadah), <em>Al-Munkari</em> (Ikhfa Haqiqi).</div>
+        </div>
+        <div class="pid-ayat-box">
+          <span class="pid-ayat-tag">QS. An-Nisa' (4) : 9 — Tanggung Jawab Regenerasi Kader</span>
+          <div class="pid-arabic">
+            وَلْيَخْشَ الَّذِيْنَ لَوْ تَرَكُوْا مِنْ خَلْفِهِمْ ذُرِّيَّةً <span class="tj-ikhfa">ضِعٰفًا</span> خَافُوْا عَلَيْهِمْ فَلْيَتَّقُوا اللّٰهَ وَلْيَقُوْلُوْا قَوْلًا <span class="tj-ikhfa">سَدِيْدًا</span>
+          </div>
+          <div class="pid-trans">"Dan hendaklah takut (kepada Allah) orang-orang yang sekiranya mereka meninggalkan keturunan yang lemah di belakang mereka..."</div>
+          <div class="pid-tj-note"><strong>Catatan Tajwid:</strong> <em>Dhi'afan khafu</em> (Izhar Halqi), <em>Qaulan sadida</em> (Ikhfa Haqiqi).</div>
+        </div>
+        <div class="pid-ayat-box" style="margin-bottom:0;">
+          <span class="pid-ayat-tag">QS. Al-Kautsar (108) : 1-3 — Nikmat &amp; Pengabdian Tanpa Putus</span>
+          <div class="pid-arabic">
+            اِ<span class="tj-ghunnah">نَّا</span> <span class="tj-mad">اَعْطَيْنٰكَ</span> الْكَوْثَرَ (١) فَصَلِّ لِرَبِّكَ وَا<span class="tj-ikhfa">نْحَرْ</span> (٢) اِ<span class="tj-ghunnah">نَّ</span> شَانِئَكَ هُوَ الْاَ<span class="tj-qalqalah">بْتَرُ</span> (٣)
+          </div>
+          <div class="pid-trans">"(1) Sungguh, Kami telah memberimu (Muhammad) nikmat yang banyak. (2) Maka laksanakanlah salat karena Tuhanmu, dan berkurbanlah..."</div>
+          <div class="pid-tj-note"><strong>Catatan Tajwid:</strong> <em>Inna a'thainaka</em> (Ghunnah + Mad Jaiz Munfashil), <em>Wanhar</em> (Izhar Halqi), <em>Al-Abtar</em> (Qalqalah Sughra).</div>
+        </div>
+      </div>
+
+      <div class="pid-card">
+        <h3 style="color:#7A0000; font-size:15.5px; margin-bottom:6px;">2. Rencana Tadabbur Makna: Sirah Nabawiyah Berkelompok</h3>
+        <div class="pid-grid-2">
+          <div class="pid-sirah"><h5>Kelompok 1: Fase Darul Arqam bin Abi Al-Arqam</h5><p><strong>Tema:</strong> <em>Darul Arqam sebagai Inkubator Ideologi &amp; Ketahanan Kader.</em></p></div>
+          <div class="pid-sirah"><h5>Kelompok 2: Bai'at Aqabah I &amp; II (Mush'ab bin Umair)</h5><p><strong>Tema:</strong> <em>Duta Perkaderan &amp; Kontrak Komitmen Gerakan.</em></p></div>
+          <div class="pid-sirah"><h5>Kelompok 3: Persaudaraan Muhajirin &amp; Anshar</h5><p><strong>Tema:</strong> <em>Membangun Ekosistem Suportif &amp; Mencegah Drop-Out Kader.</em></p></div>
+          <div class="pid-sirah"><h5>Kelompok 4: Piagam Madinah &amp; Ashabush Shuffah</h5><p><strong>Tema:</strong> <em>Kepemimpinan Inklusif &amp; Pemberdayaan Potensi Kader.</em></p></div>
+        </div>
+      </div>
+
+      <div class="pid-card" style="background:#FEF9E7; border:1.5px solid #D4AF37; margin-bottom:0;">
+        <h3 style="color:#7A0000; font-size:15.5px; margin-bottom:6px;">3. Materi Rujukan IoT: "Sistem Perkaderan Ala Rasulullah"</h3>
+        <a href="https://drive.google.com" target="_blank" class="pid-btn pid-btn-maroon">📄 Buka PPT / PDF: Sistem Perkaderan Ala Rasulullah</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HALAMAN 4: FGD -->
+  <div id="page-fgd" class="pid-page">
+    <div class="pid-container">
+      <div class="pid-sec-title">💬 Penjelasan Teknis FGD (Focus Group Discussion)</div>
+      <div class="pid-sec-sub">Panduan diskusi kelompok dan pleno perumusan profil instruktur (Simulasi Blok 1).</div>
+      <div class="pid-grid-3">
+        <div class="pid-fgd"><h4>1. Tujuan &amp; Fokus Bahasan</h4><p>Membedah problematika riil perkaderan di 33 Pimpinan Komisariat se-Kota Surabaya untuk merumuskan profil instruktur sebagai <em>Mitra Tumbuh Kader</em>.</p></div>
+        <div class="pid-fgd"><h4>2. Pembagian Kelompok</h4><p>Peserta dibagi menjadi kelompok <strong>"Komisariat Mini"</strong> secara heterogen dengan didampingi 1 Instruktur Kelas.</p></div>
+        <div class="pid-fgd"><h4>3. Waktu &amp; Output Wajib</h4><p><strong>Hari 2 (Kamis, 3 Des) pukul 13.30-15.00 WIB</strong>, dilanjutkan <strong>Pleno pukul 19.30-21.00 WIB</strong>. Output: <em>Instruktur Persona Canvas</em>.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HALAMAN 5: RUNDOWN -->
+  <div id="page-rundown" class="pid-page">
+    <div class="pid-container">
+      <div class="pid-sec-title">📅 Rundown Kegiatan PID (2 – 6 Desember 2026)</div>
+      <div class="pid-sec-sub">Klik tombol hari di bawah ini untuk melihat susunan acara per hari.</div>
+      <div class="pid-card" style="margin-bottom:0;">
+        <div class="pid-tabs">
+          <button type="button" class="pid-tab-btn active" onclick="pidDay(this, 'day-1')">Hari 1 (Rabu, 2 Des)</button>
+          <button type="button" class="pid-tab-btn" onclick="pidDay(this, 'day-2')">Hari 2 (Kamis, 3 Des)</button>
+          <button type="button" class="pid-tab-btn" onclick="pidDay(this, 'day-3')">Hari 3 (Jumat, 4 Des)</button>
+          <button type="button" class="pid-tab-btn" onclick="pidDay(this, 'day-4')">Hari 4 (Sabtu, 5 Des)</button>
+          <button type="button" class="pid-tab-btn" onclick="pidDay(this, 'day-5')">Hari 5 (Minggu, 6 Des)</button>
+        </div>
+        <div id="day-1" class="pid-panel active">
+          <table class="pid-table">
+            <tr><th width="25%">Waktu (WIB)</th><th width="40%">Agenda / Materi</th><th>Keterangan</th></tr>
+            <tr><td>16.00 - 18.00</td><td>Check-in &amp; Registrasi Peserta</td><td>Verifikasi berkas</td></tr>
+            <tr><td>18.00 - 19.30</td><td>ISHOMA &amp; Tadabbur IoT</td><td>Pengantar Sirah</td></tr>
+            <tr><td>19.30 - 20.15</td><td>Opening Ceremony PID 2026</td><td>Pembukaan resmi</td></tr>
+            <tr><td>20.15 - 20.45</td><td>Orientasi &amp; Kontrak Belajar</td><td>Tata tertib kelas</td></tr>
+            <tr><td>20.45 - 22.30</td><td><strong>Materi 1:</strong> SPM: Arah Kaderisasi di Kota Pahlawan</td><td>Dr. Phil. Moh. Rokib, SS., MA.</td></tr>
+            <tr><td>22.30 - 23.00</td><td>Post-Test Hari 1</td><td>Evaluasi Materi 1</td></tr>
+          </table>
+        </div>
+        <div id="day-2" class="pid-panel">
+          <table class="pid-table">
+            <tr><th width="25%">Waktu (WIB)</th><th width="40%">Agenda / Materi</th><th>Keterangan</th></tr>
+            <tr><td>04.30 - 08.00</td><td>Subuh, Tadabbur Sirah (IoT), &amp; Sarapan</td><td>Kesiapan spiritual</td></tr>
+            <tr><td>08.00 - 09.45</td><td><strong>Materi 2:</strong> Urgensi SPI dalam Perkaderan</td><td>Humanika Dian Nusantara, S.Ag., M.Pd.</td></tr>
+            <tr><td>10.00 - 11.45</td><td><strong>Materi 3:</strong> Keinstrukturan: Dari Identitas ke Peran</td><td>Mahbub Junaidi, S.Ag.</td></tr>
+            <tr><td>11.45 - 13.30</td><td>ISHOMA</td><td>Sholat &amp; Makan Siang</td></tr>
+            <tr><td>13.30 - 15.00</td><td><strong>Simulasi Blok 1:</strong> FGD "Instruktur Persona Canvas"</td><td>Konsensus profil instruktur</td></tr>
+            <tr><td>15.30 - 17.15</td><td><strong>Materi 4:</strong> Pemetaan Kader: Psikologi &amp; Potensi</td><td>Asesmen Trias</td></tr>
+            <tr><td>19.30 - 21.00</td><td>Pleno Hasil FGD Blok 1 &amp; Briefing Blok 2</td><td>Presentasi Persona Canvas</td></tr>
+            <tr><td>21.00 - 22.00</td><td>Post-Test Hari 2 &amp; Refleksi Harian</td><td>Evaluasi Materi 2, 3, &amp; 4</td></tr>
+          </table>
+        </div>
+        <div id="day-3" class="pid-panel">
+          <table class="pid-table">
+            <tr><th width="25%">Waktu (WIB)</th><th width="40%">Agenda / Materi</th><th>Keterangan</th></tr>
+            <tr><td>04.30 - 08.00</td><td>Subuh, Tadabbur Sirah (IoT), &amp; Sarapan</td><td>Setoran hafalan ayat</td></tr>
+            <tr><td>08.00 - 09.45</td><td><strong>Materi 5:</strong> Strategi Pendampingan Kader</td><td>Fawwaz Syafril Dirana, S.Psi.</td></tr>
+            <tr><td>09.45 - 11.15</td><td><strong>Simulasi Blok 2:</strong> Pair Coaching Asesmen Trias</td><td>Praktik pendampingan</td></tr>
+            <tr><td>11.15 - 13.30</td><td>ISHOMA</td><td>Sholat Jumat &amp; Makan Siang</td></tr>
+            <tr><td>13.30 - 15.15</td><td><strong>Materi 6:</strong> Desain Pelatihan Berbasis Canvas TNA</td><td>Nur Fairuz Faizatul M.</td></tr>
+            <tr><td>15.45 - 17.15</td><td><strong>Simulasi Blok 3 (Tahap 1):</strong> Self-TNA Kelompok</td><td>Canvas TNA Komisariat</td></tr>
+            <tr><td>19.30 - 21.15</td><td><strong>Materi 7:</strong> Kontekstualisasi Kurikulum Perkaderan</td><td>Dikky Syadqomullah, S.H.I., M.Hes.</td></tr>
+            <tr><td>21.15 - 22.15</td><td><strong>Simulasi Blok 3 (Tahap 2):</strong> Silang Kurikulum</td><td>Random Swap TNA</td></tr>
+            <tr><td>22.15 - 22.45</td><td>Post-Test Hari 3</td><td>Evaluasi Materi 5, 6, &amp; 7</td></tr>
+          </table>
+        </div>
+        <div id="day-4" class="pid-panel">
+          <table class="pid-table">
+            <tr><th width="25%">Waktu (WIB)</th><th width="40%">Agenda / Materi</th><th>Keterangan</th></tr>
+            <tr><td>04.30 - 08.00</td><td>Subuh, Tadabbur Sirah (IoT), &amp; Sarapan</td><td>Penguatan ruhiyah</td></tr>
+            <tr><td>08.00 - 09.45</td><td><strong>Materi 8:</strong> Microteaching &amp; Manajemen Kelas</td><td>Dr. Nur Maslikhatun Nisa', M.Pd.</td></tr>
+            <tr><td>10.00 - 13.00</td><td><strong>Simulasi Blok 3 (Tahap 3):</strong> Microteaching DAD Mini</td><td>Simulasi kelas paralel</td></tr>
+            <tr><td>14.15 - 16.00</td><td><strong>Materi 9:</strong> Skema Monitoring dan Evaluasi</td><td>Ajeng Linda Liswandari, M.Pd.</td></tr>
+            <tr><td>16.30 - 18.30</td><td><strong>Simulasi Blok 4:</strong> Audit Evaluasi CIPP</td><td>Audit berkas &amp; silabus</td></tr>
+            <tr><td>19.45 - 20.45</td><td>Pleno Hasil Audit CIPP</td><td>Presentasi &amp; penguatan</td></tr>
+            <tr><td>20.45 - 22.15</td><td>Post-Test Hari 4 &amp; Malam Keakraban</td><td>Evaluasi Materi 8 &amp; 9</td></tr>
+          </table>
+        </div>
+        <div id="day-5" class="pid-panel">
+          <table class="pid-table">
+            <tr><th width="25%">Waktu (WIB)</th><th width="40%">Agenda / Materi</th><th>Keterangan</th></tr>
+            <tr><td>04.30 - 08.00</td><td>Subuh, Kaji Diri Pagi (IoT), &amp; Sarapan</td><td>Muhasabah penutup</td></tr>
+            <tr><td>08.00 - 09.45</td><td><strong>Materi 10:</strong> Grand Design Perkaderan Pimpinan</td><td>Robi' Alighan Hanantaqi, M.H.</td></tr>
+            <tr><td>09.45 - 10.15</td><td>Post-Test Hari 5</td><td>Evaluasi Materi 10</td></tr>
+            <tr><td>10.15 - 11.30</td><td><strong>Simulasi Blok 4:</strong> Pengesahan Kontrak RTL Kolektif</td><td>Komitmen pasca-PID</td></tr>
+            <tr><td>11.30 - 12.30</td><td>Closing Ceremony PID PC IMM Surabaya</td><td>Pengumuman kelulusan</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HALAMAN 6: PEMATERI -->
+  <div id="page-pemateri" class="pid-page">
+    <div class="pid-container">
+      <div class="pid-sec-title">🎓 Jajaran Pemateri PID 2026 (10 Materi Pokok)</div>
+      <div class="pid-sec-sub">Narasumber pengampu 10 materi pokok perkaderan berdasarkan SPI 2025.</div>
+      <div class="pid-grid-4">
+        <div class="pid-profile">
+          <img src="https://lh3.googleusercontent.com/d/1dC5F1I4ucXmkZLM0Q0OXfAdqtaC6boZk" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1dC5F1I4ucXmkZLM0Q0OXfAdqtaC6boZk&sz=w600';" alt="Dr. Phil. Moh. Rokib, SS., MA.">
+          <div class="pid-p-info"><span class="pid-role gold">Materi 1</span><h4>Dr. Phil. Moh. Rokib, SS., MA.</h4><p>Sistem Perkaderan Muhammadiyah</p></div>
+        </div>
+        <div class="pid-profile">
+          <img src="https://lh3.googleusercontent.com/d/16pLm9SvS6O1pRvsvewGY8AsWoGOz2NUG" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=16pLm9SvS6O1pRvsvewGY8AsWoGOz2NUG&sz=w600';" alt="Humanika Dian Nusantara, S.Ag., M.Pd.">
+          <div class="pid-p-info"><span class="pid-role gold">Materi 2</span><h4>Humanika Dian Nusantara, S.Ag., M.Pd.</h4><p>Sistem Perkaderan Ikatan</p></div>
+        </div>
+        <div class="pid-profile">
+          <img src="https://lh3.googleusercontent.com/d/15aPpHqvZsBZpW9K2EuqOSDXMGsfRIuta" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=15aPpHqvZsBZpW9K2EuqOSDXMGsfRIuta&sz=w600';" alt="Mahbub Junaidi, S.Ag.">
+          <div class="pid-p-info"><span class="pid-role gold">Materi 3</span><h4>Mahbub Junaidi, S.Ag.</h4><p>Keinstrukturan: Dari Identitas ke Peran</p></div>
+        </div>
+        <div class="pid-profile">
+          <img src="https://via.placeholder.com/300x320/7A0000/D4AF37?text=Materi+4" alt="Pemateri Materi 4">
+          <div class="pid-p-info"><span class="pid-role gold">Materi 4</span><h4>Dalam Konfirmasi</h4><p>Pemetaan Kader</p></div>
+        </div>
+        <div class="pid-profile">
+          <img src="https://via.placeholder.com/300x320/7A0000/D4AF37?text=Fawwaz+Syafril" alt="Fawwaz Syafril Dirana, S.Psi.">
+          <div class="pid-p-info"><span class="pid-role gold">Materi 5</span><h4>Fawwaz Syafril Dirana, S.Psi.</h4><p>Strategi Pendampingan Kader</p></div>
+        </div>
+        <div class="pid-profile">
+          <img src="https://via.placeholder.com/300x320/7A0000/D4AF37?text=Nur+Fairuz" alt="Nur Fairuz Faizatul M.">
+          <div class="pid-p-info"><span class="pid-role gold">Materi 6</span><h4>Nur Fairuz Faizatul M.</h4><p>Desain Pelatihan</p></div>
+        </div>
+        <div class="pid-profile">
+          <img src="https://lh3.googleusercontent.com/d/1Lg7RAJkZJ22cxf_8DoRhuU3nN8b0WeP8" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1Lg7RAJkZJ22cxf_8DoRhuU3nN8b0WeP8&sz=w600';" alt="Dikky Syadqomullah, S.H.I., M.Hes.">
+          <div class="pid-p-info"><span class="pid-role gold">Materi 7</span><h4>Dikky Syadqomullah, S.H.I., M.Hes.</h4><p>Penyusunan Kurikulum</p></div>
+        </div>
+        <div class="pid-profile">
+          <img src="https://via.placeholder.com/300x320/7A0000/D4AF37?text=Dr.+Nur+Maslikhatun" alt="Dr. Nur Maslikhatun Nisa', M.Pd.">
+          <div class="pid-p-info"><span class="pid-role gold">Materi 8</span><h4>Dr. Nur Maslikhatun Nisa', M.Pd.</h4><p>Microteaching</p></div>
+        </div>
+        <div class="pid-profile">
+          <img src="https://via.placeholder.com/300x320/7A0000/D4AF37?text=Ajeng+Linda" alt="Ajeng Linda Liswandari, M.Pd.">
+          <div class="pid-p-info"><span class="pid-role gold">Materi 9</span><h4>Ajeng Linda Liswandari, M.Pd.</h4><p>Monitoring dan Evaluasi</p></div>
+        </div>
+        <div class="pid-profile">
+          <img src="https://via.placeholder.com/300x320/7A0000/D4AF37?text=Robi'+Alighan" alt="Robi' Alighan Hanantaqi, M.H.">
+          <div class="pid-p-info"><span class="pid-role gold">Materi 10</span><h4>Robi' Alighan Hanantaqi, M.H.</h4><p>Grand Design Perkaderan</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HALAMAN 7: LINE UP INSTRUKTUR -->
+  <div id="page-instruktur" class="pid-page">
+    <div class="pid-container">
+      <div class="pid-sec-title">🛡️ Line Up Korps Instruktur Bertugas</div>
+      <div class="pid-sec-sub">Tim pengawal forum PID PC IMM Kota Surabaya 2026.</div>
+      <div class="pid-grid-4">
+        <div class="pid-profile">
+          <img src="https://via.placeholder.com/300x320/4A0000/D4AF37?text=Foto+MoT" alt="Master of Training">
+          <div class="pid-p-info"><span class="pid-role">Master of Training (MoT)</span><h4>Nama Instruktur MoT</h4><p>Pengendali Utama Forum</p></div>
+        </div>
+        <div class="pid-profile">
+          <img src="https://via.placeholder.com/300x320/4A0000/D4AF37?text=Foto+IoT" alt="Imam of Training">
+          <div class="pid-p-info"><span class="pid-role">Imam of Training (IoT)</span><h4>Nama Instruktur IoT</h4><p>Pengawal Spiritualitas &amp; Ibadah</p></div>
+        </div>
+        <div class="pid-profile">
+          <img src="https://via.placeholder.com/300x320/4A0000/D4AF37?text=Foto+Tim+Monev" alt="Tim Monev">
+          <div class="pid-p-info"><span class="pid-role">Tim Monev</span><h4>Nama Instruktur Monev</h4><p>Monitoring &amp; Evaluasi</p></div>
+        </div>
+        <div class="pid-profile">
+          <img src="https://via.placeholder.com/300x320/4A0000/D4AF37?text=Foto+Instruktur+Kelas" alt="Instruktur Kelas">
+          <div class="pid-p-info"><span class="pid-role">Instruktur Kelas</span><h4>Nama Instruktur Kelas</h4><p>Fasilitator Kelompok &amp; FGD</p></div>
+        </div>
+        <div class="pid-profile">
+          <img src="https://via.placeholder.com/300x320/4A0000/D4AF37?text=Foto+Instruktur+Media" alt="Instruktur Media">
+          <div class="pid-p-info"><span class="pid-role">Instruktur Media</span><h4>Nama Instruktur Media</h4><p>Publikasi &amp; Dokumentasi Forum</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="pid-footer">
+    <strong>Bidang Kader PC IMM Kota Surabaya &amp; Korps Instruktur Surabaya</strong><br>
+    Instagram: @immsuroboyo | @instruktursuroboyo | Website: immsby.or.id
+  </div>
+
+</div>
+
+<script>
+  function toggleDrawer() {
+    document.getElementById('pid-drawer').classList.toggle('open');
+    document.getElementById('pid-overlay').classList.toggle('open');
+  }
+  function openPage(pageId, labelText, btnEl) {
+    var pages = document.querySelectorAll('.pid-page');
+    for (var i = 0; i < pages.length; i++) { pages[i].classList.remove('active'); }
+    document.getElementById(pageId).classList.add('active');
+    var menuItems = document.querySelectorAll('.pid-menu-item');
+    for (var j = 0; j < menuItems.length; j++) { menuItems[j].classList.remove('active'); }
+    if (btnEl) { btnEl.classList.add('active'); }
+    document.getElementById('current-page-label').textContent = labelText;
+    toggleDrawer();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function openPageById(pageId, labelText) {
+    var pages = document.querySelectorAll('.pid-page');
+    for (var i = 0; i < pages.length; i++) { pages[i].classList.remove('active'); }
+    document.getElementById(pageId).classList.add('active');
+    var menuItems = document.querySelectorAll('.pid-menu-item');
+    for (var j = 0; j < menuItems.length; j++) {
+      menuItems[j].classList.remove('active');
+      if (menuItems[j].getAttribute('onclick').indexOf(pageId) !== -1) { menuItems[j].classList.add('active'); }
+    }
+    document.getElementById('current-page-label').textContent = labelText;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function pidDay(btn, dayId) {
+    var btns = document.querySelectorAll('.pid-tab-btn');
+    for (var i = 0; i < btns.length; i++) { btns[i].classList.remove('active'); }
+    var panels = document.querySelectorAll('.pid-panel');
+    for (var j = 0; j < panels.length; j++) { panels[j].classList.remove('active'); }
+    btn.classList.add('active');
+    document.getElementById(dayId).classList.add('active');
+  }
+</script>
+</body>
+</html>
