@@ -275,10 +275,12 @@
     .pid-tab-btn.active { background: #7A0000; color: #ffffff; }
     .pid-panel { display: none; overflow-x: auto; }
     .pid-panel.active { display: block; }
-    .pid-table { width: 100%; border-collapse: collapse; font-size: 12px; background: #ffffff; }
-    .pid-table th { background: #7A0000; color: #ffffff; text-align: left; padding: 8px; }
+    .pid-table { width: 100%; border-collapse: collapse; font-size: 11.5px; background: #ffffff; }
+    .pid-table th { background: #7A0000; color: #ffffff; text-align: left; padding: 8px; white-space: nowrap; }
     .pid-table td { padding: 8px; border-bottom: 1px solid #E2E8F0; vertical-align: top; }
     .pid-table tr:nth-child(even) { background: #F8FAFC; }
+    .pid-table tr.hl-materi { background: #FEF9E7; }
+    .pid-dur { text-align: center; font-weight: 700; color: #7A0000; white-space: nowrap; }
 
     /* PROFILE CARDS */
     .pid-profile {
@@ -477,82 +479,473 @@
       <div class="pid-grid-3">
         <div class="pid-fgd"><h4>1. Tujuan &amp; Fokus Bahasan</h4><p>Membedah problematika riil perkaderan di 33 Pimpinan Komisariat se-Kota Surabaya untuk merumuskan profil instruktur sebagai <em>Mitra Tumbuh Kader</em>.</p></div>
         <div class="pid-fgd"><h4>2. Pembagian Kelompok</h4><p>Peserta dibagi menjadi kelompok <strong>"Komisariat Mini"</strong> secara heterogen dengan didampingi 1 Instruktur Kelas.</p></div>
-        <div class="pid-fgd"><h4>3. Waktu &amp; Output Wajib</h4><p><strong>Hari 2 (Kamis, 3 Des) pukul 13.30-15.00 WIB</strong>, dilanjutkan <strong>Pleno pukul 19.30-21.00 WIB</strong>. Output: <em>Instruktur Persona Canvas</em>.</p></div>
+        <div class="pid-fgd"><h4>3. Waktu &amp; Output Wajib</h4><p><strong>Kamis, 3 Des pukul 13.30–15.00 WIB</strong>. Output berupa dokumen <em>Instruktur Persona Canvas</em> sebagai indikator baku profil instruktur ideal Surabaya.</p></div>
       </div>
     </div>
   </div>
 
-  <!-- HALAMAN 5: RUNDOWN -->
+  <!-- HALAMAN 5: RUNDOWN FIX 5 HARI -->
   <div id="page-rundown" class="pid-page">
     <div class="pid-container">
-      <div class="pid-sec-title">📅 Rundown Kegiatan PID (2 – 6 Desember 2026)</div>
-      <div class="pid-sec-sub">Klik tombol hari di bawah ini untuk melihat susunan acara per hari.</div>
+      <div class="pid-sec-title">📅 Rundown Fix PID PC IMM Kota Surabaya (2 – 6 Desember 2026)</div>
+      <div class="pid-sec-sub">Klik tombol hari di bawah ini untuk melihat rincian waktu, agenda, durasi, dan focus output per hari.</div>
+
       <div class="pid-card" style="margin-bottom:0;">
         <div class="pid-tabs">
-          <button type="button" class="pid-tab-btn active" onclick="pidDay(this, 'day-1')">Hari 1 (Rabu, 2 Des)</button>
-          <button type="button" class="pid-tab-btn" onclick="pidDay(this, 'day-2')">Hari 2 (Kamis, 3 Des)</button>
-          <button type="button" class="pid-tab-btn" onclick="pidDay(this, 'day-3')">Hari 3 (Jumat, 4 Des)</button>
-          <button type="button" class="pid-tab-btn" onclick="pidDay(this, 'day-4')">Hari 4 (Sabtu, 5 Des)</button>
-          <button type="button" class="pid-tab-btn" onclick="pidDay(this, 'day-5')">Hari 5 (Minggu, 6 Des)</button>
+          <button type="button" class="pid-tab-btn active" onclick="pidDay(this, 'day-1')">Rabu Malam (2 Des)</button>
+          <button type="button" class="pid-tab-btn" onclick="pidDay(this, 'day-2')">Kamis (3 Des)</button>
+          <button type="button" class="pid-tab-btn" onclick="pidDay(this, 'day-3')">Jumat (4 Des)</button>
+          <button type="button" class="pid-tab-btn" onclick="pidDay(this, 'day-4')">Sabtu (5 Des)</button>
+          <button type="button" class="pid-tab-btn" onclick="pidDay(this, 'day-5')">Minggu (6 Des)</button>
         </div>
+
+        <!-- HARI 1: RABU MALAM -->
         <div id="day-1" class="pid-panel active">
           <table class="pid-table">
-            <tr><th width="25%">Waktu (WIB)</th><th width="40%">Agenda / Materi</th><th>Keterangan</th></tr>
-            <tr><td>16.00 - 18.00</td><td>Check-in &amp; Registrasi Peserta</td><td>Verifikasi berkas</td></tr>
-            <tr><td>18.00 - 19.30</td><td>ISHOMA &amp; Tadabbur IoT</td><td>Pengantar Sirah</td></tr>
-            <tr><td>19.30 - 20.15</td><td>Opening Ceremony PID 2026</td><td>Pembukaan resmi</td></tr>
-            <tr><td>20.15 - 20.45</td><td>Orientasi &amp; Kontrak Belajar</td><td>Tata tertib kelas</td></tr>
-            <tr><td>20.45 - 22.30</td><td><strong>Materi 1:</strong> SPM: Arah Kaderisasi di Kota Pahlawan</td><td>Dr. Phil. Moh. Rokib, SS., MA.</td></tr>
-            <tr><td>22.30 - 23.00</td><td>Post-Test Hari 1</td><td>Evaluasi Materi 1</td></tr>
+            <tr>
+              <th width="20%">Waktu (WIB)</th>
+              <th width="36%">Agenda / Kegiatan</th>
+              <th width="10%" style="text-align:center;">Durasi</th>
+              <th width="34%">Keterangan &amp; Focus Output</th>
+            </tr>
+            <tr>
+              <td>16.00–18.00</td>
+              <td>Check-in Peserta &amp; Registrasi</td>
+              <td class="pid-dur">120'</td>
+              <td>Verifikasi berkas &amp; pembagian pemondokan</td>
+            </tr>
+            <tr>
+              <td>18.00–19.30</td>
+              <td>Ishoma (Sholat Maghrib, Isya &amp; Makan Malam)</td>
+              <td class="pid-dur">90'</td>
+              <td>Istirahat &amp; pemondokan</td>
+            </tr>
+            <tr>
+              <td>19.30–20.15</td>
+              <td>Opening Ceremony PID PC IMM Kota Surabaya</td>
+              <td class="pid-dur">45'</td>
+              <td>Pembukaan resmi &amp; sambutan-sambutan</td>
+            </tr>
+            <tr>
+              <td>20.15–20.45</td>
+              <td>Orientasi Pelatihan &amp; Kontrak Belajar</td>
+              <td class="pid-dur">30'</td>
+              <td>Penjelasan aturan &amp; pembentukan komite kelas</td>
+            </tr>
+            <tr class="hl-materi">
+              <td><strong>20.45–22.15</strong></td>
+              <td><strong>Materi: Memahami Sistem Perkaderan Muhammadiyah</strong><br><small style="color:#7A0000;">Dr. Phil. Moh. Rokib, SS., MA.</small></td>
+              <td class="pid-dur">90'</td>
+              <td><strong>Penyelarasan ideologi Islam Berkemajuan dengan kultur mahasiswa perkotaan Surabaya</strong></td>
+            </tr>
+            <tr>
+              <td>22.15–22.30</td>
+              <td>Ice Breaking Session</td>
+              <td class="pid-dur">15'</td>
+              <td>Peregangan &amp; penyegaran forum</td>
+            </tr>
+            <tr>
+              <td>22.30–23.00</td>
+              <td>Post-Test Hari 1</td>
+              <td class="pid-dur">30'</td>
+              <td>Evaluasi pemahaman materi hari pertama</td>
+            </tr>
+            <tr>
+              <td>23.00–04.30</td>
+              <td>Istirahat Malam</td>
+              <td class="pid-dur">—</td>
+              <td>Pemulihan energi</td>
+            </tr>
           </table>
         </div>
+
+        <!-- HARI 2: KAMIS -->
         <div id="day-2" class="pid-panel">
           <table class="pid-table">
-            <tr><th width="25%">Waktu (WIB)</th><th width="40%">Agenda / Materi</th><th>Keterangan</th></tr>
-            <tr><td>04.30 - 08.00</td><td>Subuh, Tadabbur Sirah (IoT), &amp; Sarapan</td><td>Kesiapan spiritual</td></tr>
-            <tr><td>08.00 - 09.45</td><td><strong>Materi 2:</strong> Urgensi SPI dalam Perkaderan</td><td>Humanika Dian Nusantara, S.Ag., M.Pd.</td></tr>
-            <tr><td>10.00 - 11.45</td><td><strong>Materi 3:</strong> Keinstrukturan: Dari Identitas ke Peran</td><td>Mahbub Junaidi, S.Ag.</td></tr>
-            <tr><td>11.45 - 13.30</td><td>ISHOMA</td><td>Sholat &amp; Makan Siang</td></tr>
-            <tr><td>13.30 - 15.00</td><td><strong>Simulasi Blok 1:</strong> FGD "Instruktur Persona Canvas"</td><td>Konsensus profil instruktur</td></tr>
-            <tr><td>15.30 - 17.15</td><td><strong>Materi 4:</strong> Pemetaan Kader: Psikologi &amp; Potensi</td><td>Asesmen Trias</td></tr>
-            <tr><td>19.30 - 21.00</td><td>Pleno Hasil FGD Blok 1 &amp; Briefing Blok 2</td><td>Presentasi Persona Canvas</td></tr>
-            <tr><td>21.00 - 22.00</td><td>Post-Test Hari 2 &amp; Refleksi Harian</td><td>Evaluasi Materi 2, 3, &amp; 4</td></tr>
+            <tr>
+              <th width="20%">Waktu (WIB)</th>
+              <th width="36%">Agenda / Kegiatan</th>
+              <th width="10%" style="text-align:center;">Durasi</th>
+              <th width="34%">Keterangan &amp; Focus Output</th>
+            </tr>
+            <tr>
+              <td>04.30–06.00</td>
+              <td>Sholat Subuh Berjamaah &amp; Bina Suasana</td>
+              <td class="pid-dur">90'</td>
+              <td>Penguatan spiritualitas pagi</td>
+            </tr>
+            <tr>
+              <td>06.00–08.00</td>
+              <td>MCK, Olahraga Pagi, &amp; Sarapan</td>
+              <td class="pid-dur">120'</td>
+              <td>Kesiapan fisik</td>
+            </tr>
+            <tr class="hl-materi">
+              <td><strong>08.00–09.30</strong></td>
+              <td><strong>Materi: Urgensi Sistem Perkaderan Ikatan (SPI) dalam Perkaderan</strong><br><small style="color:#7A0000;">Humanika Dian Nusantara, S.Ag., M.Pd.</small></td>
+              <td class="pid-dur">90'</td>
+              <td><strong>SPI 2025 sebagai peta navigasi mutu perkaderan</strong></td>
+            </tr>
+            <tr>
+              <td>09.30–09.45</td>
+              <td>Ice Breaking Session</td>
+              <td class="pid-dur">15'</td>
+              <td>Peregangan &amp; penyegaran forum</td>
+            </tr>
+            <tr>
+              <td>09.45–10.00</td>
+              <td>Coffee Break Pagi</td>
+              <td class="pid-dur">15'</td>
+              <td>Rehat sejenak</td>
+            </tr>
+            <tr class="hl-materi">
+              <td><strong>10.00–11.30</strong></td>
+              <td><strong>Materi: Microteaching dan Manajemen Kelas</strong><br><small style="color:#7A0000;">Dr. Nur Maslikhatun Nisa', M.Pd.</small></td>
+              <td class="pid-dur">90'</td>
+              <td><strong>Pembekalan teknik fasilitasi pembelajaran melalui praktik microteaching</strong></td>
+            </tr>
+            <tr>
+              <td>11.30–11.45</td>
+              <td>Ice Breaking Session</td>
+              <td class="pid-dur">15'</td>
+              <td>Peregangan &amp; penyegaran forum</td>
+            </tr>
+            <tr>
+              <td>11.45–13.30</td>
+              <td>Ishoma (Sholat Dzuhur &amp; Makan Siang)</td>
+              <td class="pid-dur">105'</td>
+              <td>Rehat siang</td>
+            </tr>
+            <tr class="hl-materi">
+              <td><strong>13.30–15.00</strong></td>
+              <td><strong>Simulasi Blok 1: FGD “Instruktur Persona Canvas”</strong></td>
+              <td class="pid-dur">90'</td>
+              <td><strong>Konsensus indikator baku profil instruktur ideal Surabaya</strong></td>
+            </tr>
+            <tr>
+              <td>15.00–15.30</td>
+              <td>Sholat Ashar &amp; Coffee Break</td>
+              <td class="pid-dur">30'</td>
+              <td>Rehat sore</td>
+            </tr>
+            <tr class="hl-materi">
+              <td><strong>15.30–17.00</strong></td>
+              <td><strong>Materi: Pemetaan Kader – Membaca Psikologi &amp; Potensi</strong></td>
+              <td class="pid-dur">90'</td>
+              <td><strong>Pendalaman Asesmen Trias (Gaya Belajar, Multiple Intelligences, RIASEC)</strong></td>
+            </tr>
+            <tr>
+              <td>17.00–17.15</td>
+              <td>Ice Breaking Session</td>
+              <td class="pid-dur">15'</td>
+              <td>Peregangan &amp; penyegaran forum</td>
+            </tr>
+            <tr>
+              <td>17.15–19.30</td>
+              <td>MCK, Sholat Maghrib, Isya, &amp; Makan Malam</td>
+              <td class="pid-dur">135'</td>
+              <td>Rehat malam</td>
+            </tr>
+            <tr class="hl-materi">
+              <td><strong>19.30–21.00</strong></td>
+              <td><strong>Materi: Keinstrukturan – Dari Identitas ke Peran</strong><br><small style="color:#7A0000;">Mahbub Junaidi, S.Ag.</small></td>
+              <td class="pid-dur">90'</td>
+              <td><strong>Reorientasi mindset instruktur menjadi Mitra Tumbuh Kader</strong></td>
+            </tr>
+            <tr>
+              <td>21.00–21.30</td>
+              <td>Post-Test Hari 2</td>
+              <td class="pid-dur">30'</td>
+              <td>Evaluasi pemahaman materi hari kedua</td>
+            </tr>
+            <tr>
+              <td>21.30–22.00</td>
+              <td>Refleksi Harian &amp; Pengondisian</td>
+              <td class="pid-dur">30'</td>
+              <td>Evaluasi kedisiplinan forum</td>
+            </tr>
+            <tr>
+              <td>22.00–04.30</td>
+              <td>Istirahat Malam</td>
+              <td class="pid-dur">—</td>
+              <td>Istirahat</td>
+            </tr>
           </table>
         </div>
+
+        <!-- HARI 3: JUMAT -->
         <div id="day-3" class="pid-panel">
           <table class="pid-table">
-            <tr><th width="25%">Waktu (WIB)</th><th width="40%">Agenda / Materi</th><th>Keterangan</th></tr>
-            <tr><td>04.30 - 08.00</td><td>Subuh, Tadabbur Sirah (IoT), &amp; Sarapan</td><td>Setoran hafalan ayat</td></tr>
-            <tr><td>08.00 - 09.45</td><td><strong>Materi 5:</strong> Strategi Pendampingan Kader</td><td>Fawwaz Syafril Dirana, S.Psi.</td></tr>
-            <tr><td>09.45 - 11.15</td><td><strong>Simulasi Blok 2:</strong> Pair Coaching Asesmen Trias</td><td>Praktik pendampingan</td></tr>
-            <tr><td>11.15 - 13.30</td><td>ISHOMA</td><td>Sholat Jumat &amp; Makan Siang</td></tr>
-            <tr><td>13.30 - 15.15</td><td><strong>Materi 6:</strong> Desain Pelatihan Berbasis Canvas TNA</td><td>Nur Fairuz Faizatul M.</td></tr>
-            <tr><td>15.45 - 17.15</td><td><strong>Simulasi Blok 3 (Tahap 1):</strong> Self-TNA Kelompok</td><td>Canvas TNA Komisariat</td></tr>
-            <tr><td>19.30 - 21.15</td><td><strong>Materi 7:</strong> Kontekstualisasi Kurikulum Perkaderan</td><td>Dikky Syadqomullah, S.H.I., M.Hes.</td></tr>
-            <tr><td>21.15 - 22.15</td><td><strong>Simulasi Blok 3 (Tahap 2):</strong> Silang Kurikulum</td><td>Random Swap TNA</td></tr>
-            <tr><td>22.15 - 22.45</td><td>Post-Test Hari 3</td><td>Evaluasi Materi 5, 6, &amp; 7</td></tr>
+            <tr>
+              <th width="20%">Waktu (WIB)</th>
+              <th width="36%">Agenda / Kegiatan</th>
+              <th width="10%" style="text-align:center;">Durasi</th>
+              <th width="34%">Keterangan &amp; Focus Output</th>
+            </tr>
+            <tr>
+              <td>04.30–06.00</td>
+              <td>Sholat Subuh Berjamaah &amp; Bina Suasana</td>
+              <td class="pid-dur">90'</td>
+              <td>Pengondisian forum</td>
+            </tr>
+            <tr>
+              <td>06.00–08.00</td>
+              <td>MCK &amp; Sarapan Pagi</td>
+              <td class="pid-dur">120'</td>
+              <td>Kesiapan harian</td>
+            </tr>
+            <tr class="hl-materi">
+              <td><strong>08.00–09.30</strong></td>
+              <td><strong>Materi: Strategi Pendampingan Kader</strong><br><small style="color:#7A0000;">Fawwaz Syafril Dirana, S.Psi.</small></td>
+              <td class="pid-dur">90'</td>
+              <td><strong>Teknik Active Listening, konseling dasar, &amp; pencegahan drop-out kader</strong></td>
+            </tr>
+            <tr>
+              <td>09.30–09.45</td>
+              <td>Ice Breaking Session</td>
+              <td class="pid-dur">15'</td>
+              <td>Peregangan &amp; penyegaran forum</td>
+            </tr>
+            <tr class="hl-materi">
+              <td><strong>09.45–11.15</strong></td>
+              <td><strong>Simulasi Blok 2: Pair Coaching Asesmen Trias</strong></td>
+              <td class="pid-dur">90'</td>
+              <td><strong>Praktik berpasangan menggunakan data asesmen pra-kegiatan &amp; penilaian Skala 3</strong></td>
+            </tr>
+            <tr>
+              <td>11.15–13.30</td>
+              <td>Ishoma (Sholat Jumat &amp; Makan Siang)</td>
+              <td class="pid-dur">135'</td>
+              <td>Ibadah &amp; istirahat siang</td>
+            </tr>
+            <tr class="hl-materi">
+              <td><strong>13.30–15.00</strong></td>
+              <td><strong>Materi: Desain Pelatihan Berbasis Canvas TNA</strong><br><small style="color:#7A0000;">Nur Fairuz Faizatul M.</small></td>
+              <td class="pid-dur">90'</td>
+              <td><strong>Metodologi identifikasi gap kebutuhan pelatihan berbasis data riil</strong></td>
+            </tr>
+            <tr>
+              <td>15.00–15.15</td>
+              <td>Ice Breaking Session</td>
+              <td class="pid-dur">15'</td>
+              <td>Peregangan &amp; penyegaran forum</td>
+            </tr>
+            <tr>
+              <td>15.15–15.45</td>
+              <td>Sholat Ashar &amp; Coffee Break</td>
+              <td class="pid-dur">30'</td>
+              <td>Rehat sejenak</td>
+            </tr>
+            <tr class="hl-materi">
+              <td><strong>15.45–17.15</strong></td>
+              <td><strong>Simulasi Blok 3 Tahap 1: Self-TNA Kelompok</strong></td>
+              <td class="pid-dur">90'</td>
+              <td><strong>“Komisariat Mini” memetakan data anggota untuk menyusun Canvas TNA Riil</strong></td>
+            </tr>
+            <tr>
+              <td>17.15–19.30</td>
+              <td>MCK, Sholat Maghrib, Isya, &amp; Makan Malam</td>
+              <td class="pid-dur">135'</td>
+              <td>Rehat malam</td>
+            </tr>
+            <tr class="hl-materi">
+              <td><strong>19.30–21.00</strong></td>
+              <td><strong>Materi: Kontekstualisasi Kurikulum Perkaderan</strong><br><small style="color:#7A0000;">Dikky Syadqomullah, S.H.I., M.Hes.</small></td>
+              <td class="pid-dur">90'</td>
+              <td><strong>Teknik merumuskan 3 materi (1 Ideologi &amp; 2 Capita Selecta)</strong></td>
+            </tr>
+            <tr>
+              <td>21.00–21.15</td>
+              <td>Ice Breaking Session</td>
+              <td class="pid-dur">15'</td>
+              <td>Peregangan &amp; penyegaran forum</td>
+            </tr>
+            <tr class="hl-materi">
+              <td><strong>21.15–22.15</strong></td>
+              <td><strong>Simulasi Blok 3 Tahap 2: Silang Kurikulum</strong></td>
+              <td class="pid-dur">60'</td>
+              <td><strong>Random Swap TNA: Kelompok B merumuskan 3 materi untuk Kelompok A</strong></td>
+            </tr>
+            <tr>
+              <td>22.15–22.45</td>
+              <td>Post-Test Hari 3</td>
+              <td class="pid-dur">30'</td>
+              <td>Evaluasi pemahaman materi hari ketiga</td>
+            </tr>
+            <tr>
+              <td>22.45–04.30</td>
+              <td>Istirahat Malam</td>
+              <td class="pid-dur">—</td>
+              <td>Istirahat</td>
+            </tr>
           </table>
         </div>
+
+        <!-- HARI 4: SABTU -->
         <div id="day-4" class="pid-panel">
           <table class="pid-table">
-            <tr><th width="25%">Waktu (WIB)</th><th width="40%">Agenda / Materi</th><th>Keterangan</th></tr>
-            <tr><td>04.30 - 08.00</td><td>Subuh, Tadabbur Sirah (IoT), &amp; Sarapan</td><td>Penguatan ruhiyah</td></tr>
-            <tr><td>08.00 - 09.45</td><td><strong>Materi 8:</strong> Microteaching &amp; Manajemen Kelas</td><td>Dr. Nur Maslikhatun Nisa', M.Pd.</td></tr>
-            <tr><td>10.00 - 13.00</td><td><strong>Simulasi Blok 3 (Tahap 3):</strong> Microteaching DAD Mini</td><td>Simulasi kelas paralel</td></tr>
-            <tr><td>14.15 - 16.00</td><td><strong>Materi 9:</strong> Skema Monitoring dan Evaluasi</td><td>Ajeng Linda Liswandari, M.Pd.</td></tr>
-            <tr><td>16.30 - 18.30</td><td><strong>Simulasi Blok 4:</strong> Audit Evaluasi CIPP</td><td>Audit berkas &amp; silabus</td></tr>
-            <tr><td>19.45 - 20.45</td><td>Pleno Hasil Audit CIPP</td><td>Presentasi &amp; penguatan</td></tr>
-            <tr><td>20.45 - 22.15</td><td>Post-Test Hari 4 &amp; Malam Keakraban</td><td>Evaluasi Materi 8 &amp; 9</td></tr>
+            <tr>
+              <th width="20%">Waktu (WIB)</th>
+              <th width="36%">Agenda / Kegiatan</th>
+              <th width="10%" style="text-align:center;">Durasi</th>
+              <th width="34%">Keterangan &amp; Focus Output</th>
+            </tr>
+            <tr>
+              <td>04.30–06.00</td>
+              <td>Sholat Subuh Berjamaah &amp; Bina Suasana</td>
+              <td class="pid-dur">90'</td>
+              <td>Pengondisian forum</td>
+            </tr>
+            <tr>
+              <td>06.00–08.00</td>
+              <td>MCK &amp; Sarapan Pagi</td>
+              <td class="pid-dur">120'</td>
+              <td>Kesiapan fisik</td>
+            </tr>
+            <tr class="hl-materi">
+              <td><strong>08.00–09.30</strong></td>
+              <td><strong>FGD Briefing Tiap Kelompok: Persiapan Simulasi Blok 3 Tahap 3</strong></td>
+              <td class="pid-dur">90'</td>
+              <td><strong>Persiapan kelompok untuk pelaksanaan Microteaching DAD Mini</strong></td>
+            </tr>
+            <tr>
+              <td>09.30–09.45</td>
+              <td>Ice Breaking Session</td>
+              <td class="pid-dur">15'</td>
+              <td>Peregangan &amp; penyegaran forum</td>
+            </tr>
+            <tr>
+              <td>09.45–10.00</td>
+              <td>Briefing Pembagian Kelas Paralel Microteaching</td>
+              <td class="pid-dur">15'</td>
+              <td>Pengondisian ruang &amp; pembagian pasangan kelompok</td>
+            </tr>
+            <tr class="hl-materi">
+              <td><strong>10.00–13.00</strong></td>
+              <td><strong>Simulasi Blok 3 Tahap 3: Microteaching DAD Mini Serentak</strong></td>
+              <td class="pid-dur">180'</td>
+              <td><strong>Simulasi kelas DAD Mini dilaksanakan serentak secara paralel di ruang-ruang terpisah (3 Jam)</strong></td>
+            </tr>
+            <tr>
+              <td>13.00–14.15</td>
+              <td>Ishoma (Makan Siang &amp; Sholat Dzuhur)</td>
+              <td class="pid-dur">75'</td>
+              <td>Rehat siang</td>
+            </tr>
+            <tr class="hl-materi">
+              <td><strong>14.15–15.45</strong></td>
+              <td><strong>Materi: Skema Monitoring dan Evaluasi</strong><br><small style="color:#7A0000;">Ajeng Linda Liswandari, M.Pd.</small></td>
+              <td class="pid-dur">90'</td>
+              <td><strong>Kerangka kerja audit evaluasi CIPP (Context, Input, Process, Product)</strong></td>
+            </tr>
+            <tr>
+              <td>15.45–16.00</td>
+              <td>Ice Breaking Session</td>
+              <td class="pid-dur">15'</td>
+              <td>Peregangan &amp; penyegaran forum</td>
+            </tr>
+            <tr>
+              <td>16.00–16.30</td>
+              <td>Sholat Ashar &amp; Coffee Break</td>
+              <td class="pid-dur">30'</td>
+              <td>Rehat sore</td>
+            </tr>
+            <tr class="hl-materi">
+              <td><strong>16.30–18.30</strong></td>
+              <td><strong>Simulasi Blok 4: Audit Evaluasi CIPP</strong></td>
+              <td class="pid-dur">120'</td>
+              <td><strong>Kelompok meninjau berkas TNA, silabus, &amp; catatan Observer menggunakan Ceklis CIPP</strong></td>
+            </tr>
+            <tr>
+              <td>18.30–19.45</td>
+              <td>MCK, Sholat Maghrib, Isya, &amp; Makan Malam</td>
+              <td class="pid-dur">75'</td>
+              <td>Rehat malam</td>
+            </tr>
+            <tr class="hl-materi">
+              <td><strong>19.45–20.45</strong></td>
+              <td><strong>Pleno Hasil Audit CIPP &amp; Refleksi Simulasi</strong></td>
+              <td class="pid-dur">60'</td>
+              <td><strong>Presentasi perwakilan kelompok &amp; penguatan instruktur</strong></td>
+            </tr>
+            <tr>
+              <td>20.45–21.15</td>
+              <td>Post-Test Hari 4</td>
+              <td class="pid-dur">30'</td>
+              <td>Evaluasi pemahaman materi hari keempat</td>
+            </tr>
+            <tr>
+              <td>21.15–22.15</td>
+              <td>Malam Refleksi &amp; Keakraban</td>
+              <td class="pid-dur">60'</td>
+              <td>Perekatan komitmen emosional peserta</td>
+            </tr>
+            <tr>
+              <td>22.15–04.30</td>
+              <td>Istirahat Malam</td>
+              <td class="pid-dur">—</td>
+              <td>Istirahat</td>
+            </tr>
           </table>
         </div>
+
+        <!-- HARI 5: MINGGU -->
         <div id="day-5" class="pid-panel">
           <table class="pid-table">
-            <tr><th width="25%">Waktu (WIB)</th><th width="40%">Agenda / Materi</th><th>Keterangan</th></tr>
-            <tr><td>04.30 - 08.00</td><td>Subuh, Kaji Diri Pagi (IoT), &amp; Sarapan</td><td>Muhasabah penutup</td></tr>
-            <tr><td>08.00 - 09.45</td><td><strong>Materi 10:</strong> Grand Design Perkaderan Pimpinan</td><td>Robi' Alighan Hanantaqi, M.H.</td></tr>
-            <tr><td>09.45 - 10.15</td><td>Post-Test Hari 5</td><td>Evaluasi Materi 10</td></tr>
-            <tr><td>10.15 - 11.30</td><td><strong>Simulasi Blok 4:</strong> Pengesahan Kontrak RTL Kolektif</td><td>Komitmen pasca-PID</td></tr>
-            <tr><td>11.30 - 12.30</td><td>Closing Ceremony PID PC IMM Surabaya</td><td>Pengumuman kelulusan</td></tr>
+            <tr>
+              <th width="20%">Waktu (WIB)</th>
+              <th width="36%">Agenda / Kegiatan</th>
+              <th width="10%" style="text-align:center;">Durasi</th>
+              <th width="34%">Keterangan &amp; Focus Output</th>
+            </tr>
+            <tr>
+              <td>04.30–06.00</td>
+              <td>Sholat Subuh Berjamaah &amp; Kaji Diri Pagi</td>
+              <td class="pid-dur">90'</td>
+              <td>Penutupan ibadah kolektif</td>
+            </tr>
+            <tr>
+              <td>06.00–08.00</td>
+              <td>MCK, Sarapan Pagi, &amp; Operasi Semut (Packing)</td>
+              <td class="pid-dur">120'</td>
+              <td>Pembersihan lokasi &amp; persiapan pulang</td>
+            </tr>
+            <tr class="hl-materi">
+              <td><strong>08.00–09.30</strong></td>
+              <td><strong>Materi: Grand Design Perkaderan Pimpinan</strong><br><small style="color:#7A0000;">Robi' Alighan Hanantaqi, M.H.</small></td>
+              <td class="pid-dur">90'</td>
+              <td><strong>Orientasi metodologi &amp; kerangka pikir Grand Design Perkaderan Cabang</strong></td>
+            </tr>
+            <tr>
+              <td>09.30–09.45</td>
+              <td>Ice Breaking Session</td>
+              <td class="pid-dur">15'</td>
+              <td>Peregangan &amp; penyegaran forum</td>
+            </tr>
+            <tr>
+              <td>09.45–10.15</td>
+              <td>Post-Test Hari 5</td>
+              <td class="pid-dur">30'</td>
+              <td>Evaluasi pemahaman materi hari kelima</td>
+            </tr>
+            <tr class="hl-materi">
+              <td><strong>10.15–11.30</strong></td>
+              <td><strong>Simulasi Blok 4: Pengesahan Kontrak RTL Kolektif</strong></td>
+              <td class="pid-dur">75'</td>
+              <td><strong>Pembacaan komitmen bersama &amp; penyusunan jadwal perumusan Grand Design Cabang pasca-PID</strong></td>
+            </tr>
+            <tr class="hl-materi">
+              <td><strong>11.30–12.30</strong></td>
+              <td><strong>Closing Ceremony PID PC IMM Kota Surabaya</strong></td>
+              <td class="pid-dur">60'</td>
+              <td><strong>Upacara penutupan, pengumuman kelulusan, &amp; ikrar instruktur</strong></td>
+            </tr>
+            <tr>
+              <td>12.30–Selesai</td>
+              <td>Makan Siang, Check-out, &amp; Kepulangan</td>
+              <td class="pid-dur">—</td>
+              <td>Selesai</td>
+            </tr>
           </table>
         </div>
       </div>
@@ -567,19 +960,19 @@
       <div class="pid-grid-4">
         <div class="pid-profile">
           <img src="https://lh3.googleusercontent.com/d/1dC5F1I4ucXmkZLM0Q0OXfAdqtaC6boZk" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1dC5F1I4ucXmkZLM0Q0OXfAdqtaC6boZk&sz=w600';" alt="Dr. Phil. Moh. Rokib, SS., MA.">
-          <div class="pid-p-info"><span class="pid-role gold">Materi 1</span><h4>Dr. Phil. Moh. Rokib, SS., MA.</h4><p>Sistem Perkaderan Muhammadiyah</p></div>
+          <div class="pid-p-info"><span class="pid-role gold">Materi 1</span><h4>Dr. Phil. Moh. Rokib, SS., MA.</h4><p>Memahami Sistem Perkaderan Muhammadiyah</p></div>
         </div>
         <div class="pid-profile">
           <img src="https://lh3.googleusercontent.com/d/16pLm9SvS6O1pRvsvewGY8AsWoGOz2NUG" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=16pLm9SvS6O1pRvsvewGY8AsWoGOz2NUG&sz=w600';" alt="Humanika Dian Nusantara, S.Ag., M.Pd.">
-          <div class="pid-p-info"><span class="pid-role gold">Materi 2</span><h4>Humanika Dian Nusantara, S.Ag., M.Pd.</h4><p>Sistem Perkaderan Ikatan</p></div>
+          <div class="pid-p-info"><span class="pid-role gold">Materi 2</span><h4>Humanika Dian Nusantara, S.Ag., M.Pd.</h4><p>Urgensi Sistem Perkaderan Ikatan (SPI) dalam Perkaderan</p></div>
         </div>
         <div class="pid-profile">
           <img src="https://lh3.googleusercontent.com/d/15aPpHqvZsBZpW9K2EuqOSDXMGsfRIuta" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=15aPpHqvZsBZpW9K2EuqOSDXMGsfRIuta&sz=w600';" alt="Mahbub Junaidi, S.Ag.">
-          <div class="pid-p-info"><span class="pid-role gold">Materi 3</span><h4>Mahbub Junaidi, S.Ag.</h4><p>Keinstrukturan: Dari Identitas ke Peran</p></div>
+          <div class="pid-p-info"><span class="pid-role gold">Materi 3</span><h4>Mahbub Junaidi, S.Ag.</h4><p>Keinstrukturan – Dari Identitas ke Peran</p></div>
         </div>
         <div class="pid-profile">
           <img src="https://via.placeholder.com/300x320/7A0000/D4AF37?text=Materi+4" alt="Pemateri Materi 4">
-          <div class="pid-p-info"><span class="pid-role gold">Materi 4</span><h4>Dalam Konfirmasi</h4><p>Pemetaan Kader</p></div>
+          <div class="pid-p-info"><span class="pid-role gold">Materi 4</span><h4>Dalam Konfirmasi</h4><p>Pemetaan Kader – Membaca Psikologi &amp; Potensi</p></div>
         </div>
         <div class="pid-profile">
           <img src="https://via.placeholder.com/300x320/7A0000/D4AF37?text=Fawwaz+Syafril" alt="Fawwaz Syafril Dirana, S.Psi.">
@@ -587,23 +980,23 @@
         </div>
         <div class="pid-profile">
           <img src="https://via.placeholder.com/300x320/7A0000/D4AF37?text=Nur+Fairuz" alt="Nur Fairuz Faizatul M.">
-          <div class="pid-p-info"><span class="pid-role gold">Materi 6</span><h4>Nur Fairuz Faizatul M.</h4><p>Desain Pelatihan</p></div>
+          <div class="pid-p-info"><span class="pid-role gold">Materi 6</span><h4>Nur Fairuz Faizatul M.</h4><p>Desain Pelatihan Berbasis Canvas TNA</p></div>
         </div>
         <div class="pid-profile">
           <img src="https://lh3.googleusercontent.com/d/1Lg7RAJkZJ22cxf_8DoRhuU3nN8b0WeP8" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1Lg7RAJkZJ22cxf_8DoRhuU3nN8b0WeP8&sz=w600';" alt="Dikky Syadqomullah, S.H.I., M.Hes.">
-          <div class="pid-p-info"><span class="pid-role gold">Materi 7</span><h4>Dikky Syadqomullah, S.H.I., M.Hes.</h4><p>Penyusunan Kurikulum</p></div>
+          <div class="pid-p-info"><span class="pid-role gold">Materi 7</span><h4>Dikky Syadqomullah, S.H.I., M.Hes.</h4><p>Kontekstualisasi Kurikulum Perkaderan</p></div>
         </div>
         <div class="pid-profile">
           <img src="https://via.placeholder.com/300x320/7A0000/D4AF37?text=Dr.+Nur+Maslikhatun" alt="Dr. Nur Maslikhatun Nisa', M.Pd.">
-          <div class="pid-p-info"><span class="pid-role gold">Materi 8</span><h4>Dr. Nur Maslikhatun Nisa', M.Pd.</h4><p>Microteaching</p></div>
+          <div class="pid-p-info"><span class="pid-role gold">Materi 8</span><h4>Dr. Nur Maslikhatun Nisa', M.Pd.</h4><p>Microteaching dan Manajemen Kelas</p></div>
         </div>
         <div class="pid-profile">
           <img src="https://via.placeholder.com/300x320/7A0000/D4AF37?text=Ajeng+Linda" alt="Ajeng Linda Liswandari, M.Pd.">
-          <div class="pid-p-info"><span class="pid-role gold">Materi 9</span><h4>Ajeng Linda Liswandari, M.Pd.</h4><p>Monitoring dan Evaluasi</p></div>
+          <div class="pid-p-info"><span class="pid-role gold">Materi 9</span><h4>Ajeng Linda Liswandari, M.Pd.</h4><p>Skema Monitoring dan Evaluasi</p></div>
         </div>
         <div class="pid-profile">
           <img src="https://via.placeholder.com/300x320/7A0000/D4AF37?text=Robi'+Alighan" alt="Robi' Alighan Hanantaqi, M.H.">
-          <div class="pid-p-info"><span class="pid-role gold">Materi 10</span><h4>Robi' Alighan Hanantaqi, M.H.</h4><p>Grand Design Perkaderan</p></div>
+          <div class="pid-p-info"><span class="pid-role gold">Materi 10</span><h4>Robi' Alighan Hanantaqi, M.H.</h4><p>Grand Design Perkaderan Pimpinan</p></div>
         </div>
       </div>
     </div>
