@@ -222,6 +222,13 @@
     .pid-btn-maroon { background: #7A0000; color: #ffffff; margin-bottom: 8px; }
     .pid-btn-gold { background: #D4AF37; color: #111111; }
 
+    /* QR BOX */
+    .pid-qr { text-align: center; }
+    .pid-qr img {
+      width: 140px; height: 140px; border: 3px solid #7A0000;
+      border-radius: 10px; padding: 4px; margin: 10px auto; display: block;
+    }
+
     /* SUB-MENU RUANG IOT */
     .iot-nav-grid {
       display: grid;
@@ -342,14 +349,22 @@
       border-radius: 50%;
       display: inline-block;
     }
-    .tj-ghunnah { color: #D97706; font-weight: 700; }
-    .tj-ikhfa { color: #DC2626; font-weight: 700; }
-    .tj-idgham { color: #7C3AED; font-weight: 700; }
-    .tj-qalqalah { color: #2563EB; font-weight: 700; }
-    .tj-mad { color: #059669; font-weight: 700; }
-    .tj-izhar { color: #0D9488; font-weight: 700; }
+    .tj-ghunnah { color: #D97706; font-weight: 700; } /* Oranye */
+    .tj-ikhfa { color: #DC2626; font-weight: 700; }   /* Merah */
+    .tj-idgham { color: #7C3AED; font-weight: 700; }  /* Ungu */
+    .tj-qalqalah { color: #2563EB; font-weight: 700; }/* Biru */
+    .tj-mad { color: #059669; font-weight: 700; }     /* Hijau */
+    .tj-izhar { color: #0D9488; font-weight: 700; }   /* Tosca/Teal */
 
     /* AYAT & BACAAN SHALAT HPT */
+    .pid-ayat-box {
+      border: 1px solid #E2E8F0; border-right: 4px solid #7A0000; border-radius: 8px;
+      padding: 14px; margin-bottom: 12px; background: #FFFDFB;
+    }
+    .pid-ayat-tag {
+      display: inline-block; font-size: 11.5px; font-weight: 800; color: #7A0000;
+      background: #FEE2E2; padding: 3px 10px; border-radius: 20px; margin-bottom: 10px;
+    }
     .pid-arabic {
       font-family: 'Amiri', serif; font-size: 22px; line-height: 2.15;
       text-align: right; direction: rtl; color: #0F172A; margin-bottom: 10px;
@@ -371,9 +386,12 @@
       margin-bottom: 8px;
       line-height: 1.55;
     }
+    .pid-makna-imm strong {
+      color: #7A0000;
+    }
     .pid-tj-note { font-size: 11.5px; color: #475569; background: #F1F5F9; padding: 8px 10px; border-radius: 6px; }
 
-    /* ACCORDION HPT */
+    /* ACCORDION / TABS HPT */
     .hpt-item {
       border: 1px solid #E2E8F0;
       border-radius: 9px;
@@ -860,6 +878,7 @@
       <div class="pid-sec-title">🕌 Ruang Imam of Training (IoT)</div>
       <div class="pid-sec-sub">Ketuk salah satu tombol di bawah ini untuk membuka panduan masing-masing agenda pembinaan IoT.</div>
 
+      <!-- 6 TOMBOL NAVIGASI SUB-HALAMAN IOT -->
       <div class="iot-nav-grid">
         <button type="button" class="iot-menu-card active" onclick="openIotSub('iot-sub-kelompok', this)">
           <span class="iot-menu-icon">👥</span>
@@ -906,9 +925,13 @@
         </div>
 
         <div class="pid-grid-2">
+          <!-- KELOMPOK 1 -->
           <div class="iot-group-card">
             <div class="iot-group-head">
-              <div><span class="pid-role gold" style="margin-bottom:4px;">Kelompok 1</span><h4>Besti Mas Zai</h4></div>
+              <div>
+                <span class="pid-role gold" style="margin-bottom:4px;">Kelompok 1</span>
+                <h4>Besti Mas Zai</h4>
+              </div>
               <a href="https://wa.me/6285198359747" target="_blank" class="iot-wa-badge">💬 +62 851-9835-9747</a>
             </div>
             <ul class="iot-member-list">
@@ -922,9 +945,13 @@
             </ul>
           </div>
 
+          <!-- KELOMPOK 2 -->
           <div class="iot-group-card">
             <div class="iot-group-head">
-              <div><span class="pid-role gold" style="margin-bottom:4px;">Kelompok 2</span><h4>Besti Mbak Zizi</h4></div>
+              <div>
+                <span class="pid-role gold" style="margin-bottom:4px;">Kelompok 2</span>
+                <h4>Besti Mbak Zizi</h4>
+              </div>
               <a href="https://wa.me/6282132169317" target="_blank" class="iot-wa-badge">💬 +62 821-3216-9317</a>
             </div>
             <ul class="iot-member-list">
@@ -938,9 +965,13 @@
             </ul>
           </div>
 
+          <!-- KELOMPOK 3 -->
           <div class="iot-group-card">
             <div class="iot-group-head">
-              <div><span class="pid-role gold" style="margin-bottom:4px;">Kelompok 3</span><h4>Besti Mbak Shelby</h4></div>
+              <div>
+                <span class="pid-role gold" style="margin-bottom:4px;">Kelompok 3</span>
+                <h4>Besti Mbak Shelby</h4>
+              </div>
               <a href="https://wa.me/6281335788478" target="_blank" class="iot-wa-badge">💬 +62 813-3578-8478</a>
             </div>
             <ul class="iot-member-list">
@@ -955,9 +986,13 @@
             </ul>
           </div>
 
+          <!-- KELOMPOK 4 -->
           <div class="iot-group-card">
             <div class="iot-group-head">
-              <div><span class="pid-role gold" style="margin-bottom:4px;">Kelompok 4</span><h4>Besti Mbak Ekky</h4></div>
+              <div>
+                <span class="pid-role gold" style="margin-bottom:4px;">Kelompok 4</span>
+                <h4>Besti Mbak Ekky</h4>
+              </div>
               <a href="https://wa.me/6285755496916" target="_blank" class="iot-wa-badge">💬 +62 857-5549-6916</a>
             </div>
             <ul class="iot-member-list">
@@ -972,9 +1007,13 @@
             </ul>
           </div>
 
+          <!-- KELOMPOK 5 -->
           <div class="iot-group-card">
             <div class="iot-group-head">
-              <div><span class="pid-role gold" style="margin-bottom:4px;">Kelompok 5</span><h4>Besti Mas Iqbal</h4></div>
+              <div>
+                <span class="pid-role gold" style="margin-bottom:4px;">Kelompok 5</span>
+                <h4>Besti Mas Iqbal</h4>
+              </div>
               <a href="https://wa.me/62882009311099" target="_blank" class="iot-wa-badge">💬 +62 882-0093-11099</a>
             </div>
             <ul class="iot-member-list">
@@ -1004,6 +1043,7 @@
           <p style="font-size:11.5px; color:#7A0000; font-weight:700; margin-top:8px;">👉 Ketuk nama surat/ayat di bawah ini untuk membuka teks Arab bertajwid, terjemahan, makna perkaderan IMM, dan rincian tajwidnya:</p>
         </div>
 
+        <!-- LEGENDA WARNA TAJWID -->
         <div class="tj-legend">
           <span class="tj-badge-item"><span class="tj-dot" style="background:#D97706;"></span><span class="tj-ghunnah">Oranye: Ghunnah (Dengung)</span></span>
           <span class="tj-badge-item"><span class="tj-dot" style="background:#DC2626;"></span><span class="tj-ikhfa">Merah: Ikhfa Haqiqi</span></span>
@@ -1013,6 +1053,7 @@
           <span class="tj-badge-item"><span class="tj-dot" style="background:#0D9488;"></span><span class="tj-izhar">Tosca: Izhar Halqi</span></span>
         </div>
 
+        <!-- AYAT 1: AL-BAQARAH 30 -->
         <div class="hpt-item">
           <button type="button" class="hpt-header" onclick="toggleHpt(this)">
             <span>1. QS. Al-Baqarah (2) : 30 — Khalifah Fil Ardh</span><span>▼</span>
@@ -1037,6 +1078,7 @@
           </div>
         </div>
 
+        <!-- AYAT 2: AL-AHZAB 21 -->
         <div class="hpt-item">
           <button type="button" class="hpt-header" onclick="toggleHpt(this)">
             <span>2. QS. Al-Ahzab (33) : 21 — Uswatun Hasanah</span><span>▼</span>
@@ -1061,6 +1103,7 @@
           </div>
         </div>
 
+        <!-- AYAT 3: AN-NISA 9 -->
         <div class="hpt-item">
           <button type="button" class="hpt-header" onclick="toggleHpt(this)">
             <span>3. QS. An-Nisa' (4) : 9 — Tanggung Jawab Regenerasi</span><span>▼</span>
@@ -1083,6 +1126,7 @@
           </div>
         </div>
 
+        <!-- AYAT 4: AL-'ASHR -->
         <div class="hpt-item" style="margin-bottom:0;">
           <button type="button" class="hpt-header" onclick="toggleHpt(this)">
             <span>4. QS. Al-'Ashr (103) : 1-3 — Trilogi Iman, Ilmu &amp; Amal</span><span>▼</span>
@@ -1113,8 +1157,11 @@
           <p style="font-size:12px; color:#475569;">Ketuk tiap bagian bacaan shalat di bawah ini untuk membuka teks Arab, transliterasi Latin, dan artinya sesuai Himpunan Putusan Tarjih (HPT).</p>
         </div>
 
+        <!-- HPT 1: DOA IFTITAH -->
         <div class="hpt-item">
-          <button type="button" class="hpt-header" onclick="toggleHpt(this)"><span>1. Do'a Iftitah</span><span>▼</span></button>
+          <button type="button" class="hpt-header" onclick="toggleHpt(this)">
+            <span>1. Do'a Iftitah</span><span>▼</span>
+          </button>
           <div class="hpt-body open">
             <div class="pid-arabic">اَللّهُمَّ باَعِدْ بَيْنِى وَبَيْنَ خَطَاياَيَ كَمَا باَعَدْتَ بَيْنَ الْمَشْرِقِ وَالْمَغْرِبِ . اَللّهُمَّ نَقِّنِى مِنَ الْخَطَاياَ كَماَ يُنَقَّى الثَّوْبُ اْلأَبْيَضُ مِنَ الدَّنَسِ . اَللّهُمَّ اغْسِلْ خَطَاياَيَ باِلْماَءِ وَالثَّلْجِ وَالْبَرَدِ.</div>
             <div class="pid-latin">Allaahumma baa'id bainii wabaina khothooyaaya kamaa baa'adta bainal masyriqi wal maghrib. Allaahumma naqqinii minal khothooyaa kamaa yunaqqots tsaubul abyadhu minaddanas. Allaahummaghsil khothooyaaya bil maa-i wats tsalji wal barad.</div>
@@ -1122,8 +1169,11 @@
           </div>
         </div>
 
+        <!-- HPT 2: RUKU & SUJUD -->
         <div class="hpt-item">
-          <button type="button" class="hpt-header" onclick="toggleHpt(this)"><span>2. Do'a Ruku' / Sujud</span><span>▼</span></button>
+          <button type="button" class="hpt-header" onclick="toggleHpt(this)">
+            <span>2. Do'a Ruku' / Sujud</span><span>▼</span>
+          </button>
           <div class="hpt-body">
             <div class="pid-arabic">سُبْحَانَكَ اللّهُمَّ رَبَّناَ وَبِحَمْدِكَ اَللّهُمَّ اغْفِرْلِى</div>
             <div class="pid-latin">Subhaanaka allaahumma robbanaa wabihamdika allaahummaghfirlii.</div>
@@ -1131,8 +1181,11 @@
           </div>
         </div>
 
+        <!-- HPT 3: I'TIDAL -->
         <div class="hpt-item">
-          <button type="button" class="hpt-header" onclick="toggleHpt(this)"><span>3. Do'a I'tidal</span><span>▼</span></button>
+          <button type="button" class="hpt-header" onclick="toggleHpt(this)">
+            <span>3. Do'a I'tidal</span><span>▼</span>
+          </button>
           <div class="hpt-body">
             <div class="pid-arabic">رَبَّنَا وَلَكَ اْلحَمْدُ حَمْدًا كَثِيْرًا طَيِّبًا مُبَارَكًا فِيْهِ</div>
             <div class="pid-latin">Robbanaa walakal hamdu hamdan katsiiran thayyiban mubaarokan fiihi.</div>
@@ -1140,8 +1193,11 @@
           </div>
         </div>
 
+        <!-- HPT 4: DUDUK ANTARA DUA SUJUD -->
         <div class="hpt-item">
-          <button type="button" class="hpt-header" onclick="toggleHpt(this)"><span>4. Do'a Duduk di Antara Dua Sujud</span><span>▼</span></button>
+          <button type="button" class="hpt-header" onclick="toggleHpt(this)">
+            <span>4. Do'a Duduk di Antara Dua Sujud</span><span>▼</span>
+          </button>
           <div class="hpt-body">
             <div class="pid-arabic">اَللّهُمَّ اغْفِرْلِى وَارْحَمْنِى وَاجْبُرْنِى وَاهْدِنِى وَارْزُقْنِى</div>
             <div class="pid-latin">Allaahummaghfirlii warhamnii wajburnii wahdinii warzuqnii.</div>
@@ -1149,8 +1205,11 @@
           </div>
         </div>
 
+        <!-- HPT 5: TASYAHUD AWAL -->
         <div class="hpt-item">
-          <button type="button" class="hpt-header" onclick="toggleHpt(this)"><span>5. Bacaan Tasyahud Awal</span><span>▼</span></button>
+          <button type="button" class="hpt-header" onclick="toggleHpt(this)">
+            <span>5. Bacaan Tasyahud Awal</span><span>▼</span>
+          </button>
           <div class="hpt-body">
             <div class="pid-arabic">اَلتَّحِيَّاتُ لِلّهِ وَالصَّلَوَاتُ وَالطَّيِّباَتُ. اَلسَّلاَمُ عَلَيْكَ أَيُّهاَ النَّبِيُّ وَرَحْمَةُ اللهِ وَبَرَكاَتُهُ. اَلسَّلاَمُ عَلَيْناَ وَعَلَى عِباَدِاللهِ الصَّالِحِيْنَ. أَشْهَدُ اَنْ لاَاِلَهَ اِلاَّ اللهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُوْلُهُ.</div>
             <div class="pid-latin">Attahiyyaatu lillaahi washsholawaatu waththoyyibaat. Assalaamu 'alaika ayyuhannabiyyu warohmatullaahi wabarokaatuh. Assalaamu 'alainaa wa 'alaa 'ibaadillaahish shoolihiin. Asyhadu an laa ilaaha illallaah wa asyhadu anna muhammadan 'abduhu warosuuluh.</div>
@@ -1158,8 +1217,11 @@
           </div>
         </div>
 
+        <!-- HPT 6: DOA SETELAH TASYAHUD AWAL -->
         <div class="hpt-item">
-          <button type="button" class="hpt-header" onclick="toggleHpt(this)"><span>6. Do'a Setelah Tasyahud Awal</span><span>▼</span></button>
+          <button type="button" class="hpt-header" onclick="toggleHpt(this)">
+            <span>6. Do'a Setelah Tasyahud Awal</span><span>▼</span>
+          </button>
           <div class="hpt-body">
             <div class="pid-arabic">اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْماً كَثِيراً وَلاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ. فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ وَارْحَمْنِي، إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ</div>
             <div class="pid-latin">Allahumma innii dzolamtu nafsii dzulman katsiiro, wa laa yaghfirudz dzunuuba illaa anta, faghfir lii maghfirotan min 'indika warhamnii, innaka antal ghofuurur rohiim.</div>
@@ -1167,8 +1229,11 @@
           </div>
         </div>
 
+        <!-- HPT 7: TASYAHUD AKHIR -->
         <div class="hpt-item">
-          <button type="button" class="hpt-header" onclick="toggleHpt(this)"><span>7. Bacaan Tasyahud Akhir (Tasyahud + Shalawat)</span><span>▼</span></button>
+          <button type="button" class="hpt-header" onclick="toggleHpt(this)">
+            <span>7. Bacaan Tasyahud Akhir (Tasyahud + Shalawat)</span><span>▼</span>
+          </button>
           <div class="hpt-body">
             <div class="pid-arabic">اَلتَّحِيَّاتُ لِلّهِ وَالصَّلَوَاتُ وَالطَّيِّباَتُ. اَلسَّلاَمُ عَلَيْكَ أَيُّهاَ النَّبِيُّ وَرَحْمَةُ اللهِ وَبَرَكاَتُهُ. اَلسَّلاَمُ عَلَيْناَ وَعَلَى عِباَدِاللهِ الصَّالِحِيْنَ. أَشْهَدُ اَنْ لاَاِلَهَ اِلاَّ اللهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُوْلُهُ. اَللّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى الِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيْمَ وَالِ إِبْرَاهِيْمَ وَبَارِكْ عَلَى مُحَمَّدٍ وَالِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَى إِبْرَاهِيْمَ وَالِ إِبْرَاهِيْمَ. إِنَّكَ حَمِيْدٌ مَجِيْدٌ.</div>
             <div class="pid-latin">Attahiyyaatu lillaahi washsholawaatu waththoyyibaat. Assalaamu 'alaika ayyuhannabiyyu warohmatullaahi wabarokaatuh. Assalaamu 'alainaa wa 'alaa 'ibaadillaahish shoolihiin. Asyhadu an laa ilaaha illallaah wa asyhadu anna muhammadan 'abduhu warosuuluh. Allaahumma sholli 'alaa Muhammad wa 'alaa aali Muhammad, kamaa shollaita 'alaa Ibroohiim wa aali Ibroohiim. Wabaarik 'alaa Muhammad wa aali Muhammad, kamaa baarokta 'alaa Ibroohiim wa aali Ibroohiim. Innaka hamiidum majiid.</div>
@@ -1176,8 +1241,11 @@
           </div>
         </div>
 
+        <!-- HPT 8: DOA SETELAH TASYAHUD AKHIR -->
         <div class="hpt-item" style="margin-bottom:0;">
-          <button type="button" class="hpt-header" onclick="toggleHpt(this)"><span>8. Do'a Setelah Tasyahud Akhir</span><span>▼</span></button>
+          <button type="button" class="hpt-header" onclick="toggleHpt(this)">
+            <span>8. Do'a Setelah Tasyahud Akhir</span><span>▼</span>
+          </button>
           <div class="hpt-body">
             <div class="pid-arabic">اَللّهُمَّ إِنِّى أَعُوْذُبِكَ مِنْ عَذَابِ جَهَنَّمَ، وَمِنْ عَذَابِ الْقَبْرِ، وَمِنْ فِتْنَةِ الْمَحْياَ وَالْمَمَاتِ، وَمِنْ شَرِّ فِتْنَةِ الْمَسِيْحِ الدَّجَّالِ</div>
             <div class="pid-latin">Allaahumma innii a'uudzubika min 'adzaabi jahannam, wamin 'adzaabil qobri, wamin fitnatil mahyaa wal mamaati, wamin syarri fitnatil masiihid dajjaal.</div>
@@ -1186,7 +1254,7 @@
         </div>
       </div>
 
-      <!-- SUB 4: KONSEP TASLIM -->
+      <!-- SUB 4: KONSEP TASLIM (TAUSHIYAH 5 MENIT) -->
       <div id="iot-sub-taslim" class="iot-subpage">
         <div class="pid-grid-2">
           <div class="pid-card" style="border-top:4px solid #7A0000;">
@@ -1222,6 +1290,7 @@
 
       <!-- SUB 5: DRAMA SIRAH NABAWI -->
       <div id="iot-sub-drama" class="iot-subpage">
+        <!-- PEMBAGIAN 5 TEMA KELOMPOK -->
         <div class="pid-card" style="background:#FFFDF9; border-left:4px solid #D4AF37;">
           <h3 style="color:#7A0000; font-size:15px; margin-bottom:8px;">🎭 Pembagian Tema Drama Sirah Nabawi Tiap Kelompok</h3>
           <div class="pid-grid-3">
@@ -1233,6 +1302,7 @@
           </div>
         </div>
 
+        <!-- ATURAN LENGKAP & PENILAIAN DRAMA -->
         <div class="pid-grid-2">
           <div class="pid-card" style="margin-bottom:0;">
             <h4 style="color:#7A0000; font-size:13.5px; margin-bottom:6px;">A. Ketentuan Peserta &amp; Penyusunan Naskah</h4>
@@ -1289,6 +1359,7 @@
           </div>
         </div>
       </div>
+
     </div>
   </div>
 
@@ -1298,6 +1369,7 @@
       <div class="pid-sec-title">💬 Alur Pembelajaran &amp; Simulasi Praktik PID (4 Blok)</div>
       <div class="pid-sec-sub">Pelatihan Instruktur Dasar (PID) tidak dirancang sebagai kuliah satu arah, melainkan alur simulasi berjenjang dalam 4 blok praktik utama. Ketuk salah satu tombol blok di bawah untuk membuka panduan lengkapnya.</div>
 
+      <!-- PENGANTAR SINGKAT -->
       <div class="pid-tema-box" style="margin-bottom:14px;">
         <h3>🧭 Arsitektur Learning by Doing PID 2026</h3>
         <p style="font-size:12px; color:#334155;">
@@ -1305,6 +1377,7 @@
         </p>
       </div>
 
+      <!-- 4 TOMBOL SIMULASI BLOK -->
       <div class="iot-nav-grid" style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));">
         <button type="button" class="iot-menu-card active" onclick="openSimSub('sim-blok-1', this)">
           <span class="iot-menu-icon">1️⃣</span>
@@ -1337,16 +1410,18 @@
           <span class="pid-role gold" style="margin-bottom:8px;">Materi SPM, SPI, dan Keinstrukturan</span>
           <h3 style="color:#7A0000; font-size:16.5px; font-weight:800; margin-bottom:8px;">Blok 1: FGD Profil Instruktur Dasar yang Ideal</h3>
 
+          <!-- BOX PENGUMPULAN HASIL FGD 1 -->
           <div style="background:#FFFDF9; border:1px solid #F5E6B3; border-left:4px solid #D4AF37; border-radius:8px; padding:12px; margin-bottom:14px;">
             <div style="font-size:12.5px; font-weight:800; color:#7A0000; margin-bottom:4px;">📂 Pengumpulan Lembar Kerja Kelompok (FGD Blok 1)</div>
             <p style="font-size:11.5px; color:#475569; margin-bottom:8px;">Unggah dokumen hasil diskusi dan perbaikan kelompok Anda ke folder resmi panitia melalui tautan di bawah ini:</p>
             <a href="https://drive.google.com/drive/folders/1ngu93SVH99ksn1RRcgFooZmVB4KIMLcs?usp=drive_link" target="_blank" rel="noopener noreferrer" class="pid-btn pid-btn-maroon" style="margin-bottom:0;">📤 Tautan Pengumpulan Hasil FGD 1</a>
           </div>
 
+          <!-- 1. GAMBARAN UMUM & 6 DOMAIN UTAMA -->
           <div style="margin-bottom:16px;">
             <h4 style="color:#7A0000; font-size:14px; font-weight:800; margin-bottom:6px; border-bottom:1.5px solid #F1F5F9; padding-bottom:4px;">1. Gambaran Umum &amp; Enam Domain Awal</h4>
             <p style="font-size:12px; color:#334155; margin-bottom:8px;">
-              Dalam proses perkaderan, instruktur berperan penting membantu kader belajar, berkembang, dan menemukan potensinya. Berdasarkan pembacaan jawaban dari <strong>60 peserta</strong> mengenai sosok instruktur ideal sebelum FGD dilaksanakan, gagasan yang sering muncul dikelompokkan menjadi <strong>enam domain utama</strong>:
+              Dalam proses perkaderan, instruktur berperan penting membantu kader belajar, berkembang, dan menemukan potensinya. Berdasarkan pembacaan jawaban dari <strong>60 peserta</strong> mengenai sosok instruktur ideal sebelum FGD dilaksanakan, gagasan yang sering muncul dikelompokkan menjadi <strong>enam domain utama</strong> (sebagai gambaran awal untuk diuji dan disempurnakan bersama):
             </p>
             <div class="pid-grid-3" style="margin-top:8px;">
               <div class="pid-sirah"><h5>1. Integritas &amp; Keteladanan</h5><p>Konsistensi moral, sikap amanah, dan keteladanan nyata dalam keseharian kader.</p></div>
@@ -1358,8 +1433,13 @@
             </div>
           </div>
 
+          <!-- 2. TIGA PERTANYAAN KUNCI DALAM FGD -->
           <div style="margin-bottom:16px;">
             <h4 style="color:#7A0000; font-size:14px; font-weight:800; margin-bottom:6px; border-bottom:1.5px solid #F1F5F9; padding-bottom:4px;">2. Tiga Pertanyaan Utama Setiap Kelompok</h4>
+            <p style="font-size:12px; color:#334155; margin-bottom:10px;">
+              Setiap kelompok mendapatkan <strong>satu domain</strong> untuk dibahas bukan dari definisi buku, melainkan dari pemahaman dan pengalaman nyata perkaderan IMM melalui tiga pertanyaan berjenjang:
+            </p>
+
             <div class="pid-grid-3">
               <div style="background:#FFFDF9; border:1px solid #E2E8F0; border-top:3px solid #7A0000; border-radius:8px; padding:12px;">
                 <span class="pid-role" style="margin-bottom:6px;">Langkah A • Definisi</span>
@@ -1394,10 +1474,65 @@
             </div>
           </div>
 
+          <!-- 3. ALUR KEGIATAN 6 TAHAP -->
+          <div style="margin-bottom:16px;">
+            <h4 style="color:#7A0000; font-size:14px; font-weight:800; margin-bottom:6px; border-bottom:1.5px solid #F1F5F9; padding-bottom:4px;">3. Alur Kegiatan FGD (6 Tahapan)</h4>
+            <div class="pid-grid-2">
+              <div class="pid-sirah">
+                <h5>Tahap 1 — Pengantar</h5>
+                <p>Fasilitator memaparkan tujuan FGD dan 6 domain rumusan dari jawaban 60 peserta. Fokus peserta: menguji apakah enam domain ini telah memotret hal penting bagi Instruktur Dasar serta merumuskan bentuk konkretnya.</p>
+              </div>
+              <div class="pid-sirah">
+                <h5>Tahap 2 — Diskusi Kelompok</h5>
+                <p>Peserta dibagi menjadi <strong>6 kelompok</strong> (1 kelompok = 1 domain). Kelompok membedah <strong>A. Definisi → B. Kompetensi → C. Indikator Perilaku</strong> dan menuangkannya ke dalam lembar kerja kelompok.</p>
+              </div>
+              <div class="pid-sirah">
+                <h5>Tahap 3 — Presentasi Singkat</h5>
+                <p>Tiap kelompok mempresentasikan hasil diskusinya dengan alur padat: <strong>Definisi → Kompetensi → Indikator Perilaku</strong>. Kelompok lain berperan aktif sebagai pemberi masukan kritis.</p>
+              </div>
+              <div class="pid-sirah">
+                <h5>Tahap 4 — Feedback Antar-Kelompok</h5>
+                <p>Kelompok lain menguji paparan dengan 3 pertanyaan: (1) <em>Apakah definisinya sudah jelas?</em> (2) <em>Adakah kemampuan penting yang terlewat?</em> (3) <em>Apakah indikator perilakunya benar-benar bisa diamati saat perkaderan?</em></p>
+              </div>
+              <div class="pid-sirah">
+                <h5>Tahap 5 — Perbaikan Hasil Kelompok</h5>
+                <p>Berdasarkan masukan forum, kelompok menyempurnakan rumusan lembar kerjanya melalui siklus: <strong>Diskusi → Presentasi → Masukan → Perbaikan</strong>.</p>
+              </div>
+              <div class="pid-sirah">
+                <h5>Tahap 6 — Menyatukan Hasil (Sintesis)</h5>
+                <p>Keenam domain disatukan untuk memperoleh potret utuh mengenai definisi, kompetensi, dan indikator perilaku <strong>Instruktur Dasar Ideal</strong> sesuai kebutuhan kader IMM di tingkat cabang.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. PRINSIP PENTING DALAM DISKUSI -->
+          <div style="margin-bottom:16px;">
+            <h4 style="color:#7A0000; font-size:14px; font-weight:800; margin-bottom:6px; border-bottom:1.5px solid #F1F5F9; padding-bottom:4px;">4. Empat Prinsip Penting Selama Diskusi</h4>
+            <div class="pid-grid-2">
+              <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:10px;">
+                <strong style="color:#7A0000; font-size:12px;">1. Jangan mencari jawaban paling “sempurna”</strong>
+                <p style="font-size:11.5px; color:#475569; margin-top:3px;">Tidak ada satu orang yang paling benar; yang dicari adalah rumusan paling masuk akal dan disepakati bersama.</p>
+              </div>
+              <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:10px;">
+                <strong style="color:#7A0000; font-size:12px;">2. Gunakan pengalaman nyata di lapangan</strong>
+                <p style="font-size:11.5px; color:#475569; margin-top:3px;">Gali pengalaman bertemu instruktur yang membuat kader bertumbuh maupun yang justru menghambat proses belajar.</p>
+              </div>
+              <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:10px;">
+                <strong style="color:#7A0000; font-size:12px;">3. Hindari label sifat yang terlalu umum</strong>
+                <p style="font-size:11.5px; color:#475569; margin-top:3px;">Jika muncul kata <em>religius, humanis, kritis, komunikatif, demokratis, inspiratif, tegas</em>, selalu kejar dengan: <strong>“Bentuk perilakunya seperti apa?”</strong></p>
+              </div>
+              <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:10px;">
+                <strong style="color:#7A0000; font-size:12px;">4. Bedakan “instruktur baik” vs “instruktur ideal”</strong>
+                <p style="font-size:11.5px; color:#475569; margin-top:3px;">Instruktur baik mungkin pandai berceramah, tetapi instruktur ideal mampu menjalankan peran pendampingan hingga kader benar-benar bertumbuh.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. HASIL YANG INGIN DICAPAI -->
           <div class="pid-fgd">
             <h4>🎯 Target Akhir &amp; Alur Struktur Output FGD Blok 1</h4>
             <p style="margin-bottom:8px;">
-              Menyepakati acuan bersama untuk melihat, mengembangkan, dan mengevaluasi kompetensi Instruktur Dasar di tingkat cabang dengan alur konkret:
+              Kita tidak sedang mencari instruktur yang “sempurna”, melainkan menyepakati acuan bersama untuk melihat, mengembangkan, dan mengevaluasi kompetensi Instruktur Dasar di tingkat cabang dengan alur konkret:
             </p>
             <div style="background:#ffffff; border:1px solid #F5E6B3; border-radius:8px; padding:10px; text-align:center; font-size:11.5px; font-weight:800; color:#7A0000; line-height:1.8;">
               Profil Instruktur Dasar yang Ideal &nbsp;➔&nbsp; 6 Domain Utama &nbsp;➔&nbsp; Definisi Setiap Domain &nbsp;➔&nbsp; Kompetensi yang Dibutuhkan &nbsp;➔&nbsp; Indikator Perilaku yang Dapat Diamati
@@ -1412,7 +1547,7 @@
           <span class="pid-role gold" style="margin-bottom:8px;">Materi 4–5: Pemetaan Kader &amp; Strategi Pendampingan Kader</span>
           <h3 style="color:#7A0000; font-size:16px; font-weight:800; margin-bottom:8px;">Blok 2: Praktik Pendampingan Personal (Roleplay Berbasis Asesmen Trias &amp; Hasil Screening)</h3>
           <p style="font-size:12.5px; color:#334155; margin-bottom:8px;">
-            Sebelum simulasi dimulai, peserta mengakses data profil dirinya maupun rekan pasangannya melalui dokumen <strong>Bahan Simulasi Blok 2</strong>:
+            Seorang instruktur tidak hanya bertugas berbicara di depan kelas, tetapi juga mendampingi perkembangan kader secara tepat sasaran berdasarkan data. Sebelum simulasi dimulai, peserta mengakses data profil dirinya maupun rekan pasangannya melalui dokumen <strong>Bahan Simulasi Blok 2</strong> yang menghimpun:
           </p>
           <ul style="font-size:12px; color:#334155; padding-left:18px; line-height:1.65; margin-bottom:10px;">
             <li><strong>Data Formulir Data Diri:</strong> Meliputi <strong>Gaya Belajar</strong> (Visual, Auditori, atau Kinestetik), <strong>Kecerdasan Majemuk</strong> (<em>Multiple Intelligences</em>), dan <strong>Minat Bakat/Karier</strong> (Kode RIASEC).</li>
@@ -1421,12 +1556,24 @@
 
           <div style="background:#FFFDF9; border:1px solid #F5E6B3; border-left:4px solid #D4AF37; border-radius:8px; padding:12px; margin-bottom:12px;">
             <div style="font-size:12.5px; font-weight:800; color:#7A0000; margin-bottom:4px;">📂 Akses Berkas Bahan Simulasi Blok 2</div>
+            <p style="font-size:11.5px; color:#475569; margin-bottom:8px;">Buka dokumen rekapitulasi Data Formulir Diri &amp; Hasil Screening peserta sebelum memulai sesi <em>pair coaching</em>:</p>
             <a href="https://drive.google.com/file/d/1NtqUMPDu2M1wVXLRy5-kWcuvdtVuL4df/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="pid-btn pid-btn-maroon" style="margin-bottom:0;">📄 Buka Dokumen Bahan Simulasi Blok 2</a>
           </div>
 
+          <p style="font-size:12.5px; color:#334155; margin-bottom:8px;">
+            Di dalam kelas, data riil tersebut digunakan untuk praktik simulasi berpasangan (<em>pair coaching</em>) dengan rekan dari latar belakang kampus atau daerah yang berbeda. Setiap pasangan bergantian menjadi instruktur dan kader selama <strong>20 menit</strong> (<strong>15 menit praktik</strong> dan <strong>5 menit umpan balik</strong>) untuk melatih tiga keterampilan inti:
+          </p>
+          <ul style="font-size:12px; color:#334155; padding-left:18px; line-height:1.65; margin-bottom:10px;">
+            <li><strong>Menjelaskan Materi Berbasis Skor Terendah (Peer Teaching):</strong> Menjelaskan konsep dasar pada ranah kompetensi yang memperoleh poin paling rendah dari hasil <em>screening</em> rekan pasangannya (apakah pada aspek <strong>Keislaman</strong>, <strong>Kemuhammadiyahan</strong>, atau <strong>Ke-IMM-an</strong>) dengan menyesuaikan metode penyampaiannya pada gaya belajar kader.</li>
+            <li><strong>Membangun Obrolan Bermakna (Engaging Conversation):</strong> Membuka dialog pendampingan yang menyentuh potensi kecerdasan majemuk kader berdasarkan data formulir diri.</li>
+            <li><strong>Mengarahkan Peran Kader (Career/Field Direction):</strong> Memberikan saran penempatan bidang gerakan di organisasi berdasarkan kecenderungan minat bakat (Kode RIASEC) kader.</li>
+          </ul>
+          <p style="font-size:12.5px; color:#334155; margin-bottom:12px;">
+            Setelah sesi berakhir, rekan yang berperan sebagai kader memberikan penilaian langsung menggunakan <strong>Skala 3 Tingkat</strong> (<code>1 = Belum Sesuai</code>, <code>2 = Sesuai</code>, <code>3 = Sangat Baik</code>) beserta catatan bukti nyata selama simulasi berlangsung.
+          </p>
           <div class="pid-fgd">
             <h4>💡 Contoh Penerapan Lapangan (Studi Kasus Blok 2)</h4>
-            <p>Setiap pasangan bergantian menjadi instruktur dan kader selama <strong>20 menit</strong> (<strong>15 menit praktik</strong> dan <strong>5 menit umpan balik</strong>) menggunakan <strong>Skala 3 Tingkat</strong> (<code>1 = Belum Sesuai</code>, <code>2 = Sesuai</code>, <code>3 = Sangat Baik</code>).</p>
+            <p>Peserta A mengecek berkas <strong>Bahan Simulasi Blok 2</strong> milik pasangannya (Peserta B). Dari formulir data diri diketahui Peserta B memiliki gaya belajar <strong>Visual</strong>, kecerdasan <strong>Interpersonal</strong>, dan kode minat <strong>Social-Enterprising</strong>; sementara dari hasil <em>screening</em> terlihat poin terendahnya ada pada ranah <strong>Kemuhammadiyahan</strong>. Selama 15 menit, Peserta A mempraktikkan <em>peer teaching</em> dengan menggambarkan peta sejarah dan ideologi Kemuhammadiyahan secara visual di kertas (bukan sekadar berceramah), membangun dialog interaktif, lalu menyarankan Peserta B aktif di <strong>Bidang Hikmah</strong> atau <strong>Sosial Pemberdayaan Masyarakat (SPM)</strong> di komisariatnya. Peserta B kemudian memberikan skor penilaian beserta catatan umpan balik nyata atas pendampingan tersebut.</p>
           </div>
         </div>
       </div>
@@ -1436,19 +1583,38 @@
         <div class="pid-card" style="border-top:4px solid #7A0000; margin-bottom:0;">
           <span class="pid-role gold" style="margin-bottom:8px;">Materi Desain Pelatihan, Penyusunan Kurikulum, &amp; Microteaching</span>
           <h3 style="color:#7A0000; font-size:16px; font-weight:800; margin-bottom:8px;">Blok 3: Simulasi Estafet Manajemen Forum DAD Mini</h3>
+          <p style="font-size:12.5px; color:#334155; margin-bottom:10px;">
+            Memasuki blok ketiga, peserta berlatih mengelola siklus lengkap sebuah forum perkaderan—mulai dari memetakan kebutuhan kader, menyusun kurikulum, hingga memandu jalannya kelas. Simulasi ini dijalankan secara berantai lintas kelompok melalui tahapan berikut:
+          </p>
+
           <div class="pid-grid-3" style="margin-bottom:12px;">
             <div class="pid-sirah">
-              <h5>1. Tahap 1 — Self-TNA Kelompok</h5>
-              <p>Kelompok heterogen ("Komisariat Mini") memetakan data nyata anggota untuk menyusun <strong>Canvas TNA Kelompok</strong>.</p>
+              <h5>1. Tahap 1 — Pemetaan Kebutuhan Riil (Self-TNA / Materi 6)</h5>
+              <p>Peserta dibentuk menjadi kelompok heterogen (lintas kampus dan daerah) yang berperan sebagai sebuah <strong>"Komisariat Mini"</strong>. Setiap anggota mengumpulkan data nyata dirinya sendiri—mulai dari jurusan kuliah, gaya belajar, karakter lokal, hingga bagian materi DAD yang belum dikuasai—untuk disusun menjadi <strong>Canvas TNA (Training Needs Analysis) Kelompok</strong>.</p>
             </div>
             <div class="pid-sirah">
-              <h5>2. Tahap 2 — Random Swap Kurikulum</h5>
-              <p>Dokumen Canvas TNA ditukar antar kelompok untuk dirumuskan <strong>3 materi utama</strong> (1 ideologi &amp; 2 kapita selekta).</p>
+              <h5>2. Tahap 2 — Pertukaran &amp; Perumusan Kurikulum (Random Swap / Materi 7)</h5>
+              <p>Dokumen Canvas TNA milik Kelompok A ditukar untuk dibedah oleh Kelompok B (dan berlaku sebaliknya). Kelompok B bertugas merancang kurikulum singkat berisi <strong>tiga materi utama</strong> (<strong>1 materi ideologi</strong> dan <strong>2 materi kapita selekta/muatan lokal</strong>) yang paling tepat menjawab kebutuhan belajar Kelompok A.</p>
             </div>
             <div class="pid-sirah">
-              <h5>3. Tahap 3 — Microteaching DAD Mini</h5>
-              <p>Praktik memandu forum dengan pembagian peran <strong>MoT, IoT, Instruktur Kelas, dan Observer</strong>.</p>
+              <h5>3. Tahap 3 — Praktik Memandu Forum (Microteaching DAD Mini / Materi 8)</h5>
+              <p>Kelompok B mempraktikkan rancangan kurikulum tersebut di hadapan Kelompok A dengan membagi peran layaknya tim pengelola pelatihan sungguhan, sementara anggota Kelompok A berperan sebagai peserta DAD Mini yang bersikap dan merespons kelas sesuai profil TNA asli mereka.</p>
             </div>
+          </div>
+
+          <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:12px; margin-bottom:12px;">
+            <h4 style="color:#7A0000; font-size:13px; margin-bottom:6px;">🎭 Pembagian Peran Tim Pengelola pada Tahap 3 (Microteaching):</h4>
+            <ul style="font-size:12px; color:#334155; padding-left:18px; line-height:1.65;">
+              <li><strong>Master of Training (MoT):</strong> Mengendalikan alur acara dan menjaga ketepatan waktu forum.</li>
+              <li><strong>Instructor of Training (IoT):</strong> Mengondisikan ketertiban, kesiapan fisik, serta suasana mental peserta.</li>
+              <li><strong>Instruktur Kelas:</strong> Memandu penyampaian tiga materi secara aktif dan dialogis.</li>
+              <li><strong>Observer / Tim Monev:</strong> Mengamati keaktifan peserta, dinamika kelas, dan mencatat seluruh temuan evaluasi.</li>
+            </ul>
+          </div>
+
+          <div class="pid-fgd">
+            <h4>💡 Contoh Penerapan Lapangan (Studi Kasus Blok 3)</h4>
+            <p>Dari dokumen TNA Kelompok A, terlihat mayoritas anggotanya mahasiswa eksakta yang kritis namun awam soal gerakan sosial Muhammadiyah. Kelompok B yang menerima berkas tersebut lalu merumuskan silabus berisi materi <strong>Teologi Al-Ma'un (Ideologi)</strong> serta <strong>Analisis Sosial Kota</strong> dan <strong>Advokasi Kebijakan Kampus (Kapita Selekta)</strong>. Saat <em>microteaching</em>, MoT Kelompok B mengatur alur diskusi agar tajam dan berbasis data, sementara anggota Kelompok A merespons kritis layaknya karakter asli mereka di TNA.</p>
           </div>
         </div>
       </div>
@@ -1458,14 +1624,37 @@
         <div class="pid-card" style="border-top:4px solid #7A0000; margin-bottom:0;">
           <span class="pid-role gold" style="margin-bottom:8px;">Materi Monitoring dan Evaluasi (Monev)</span>
           <h3 style="color:#7A0000; font-size:16px; font-weight:800; margin-bottom:8px;">Blok 4: Audit Evaluasi Forum Berbasis Data (Evaluasi CIPP)</h3>
+          <p style="font-size:12.5px; color:#334155; margin-bottom:10px;">
+            Pada blok keempat ini, fokus pembelajaran diarahkan pada kemampuan instruktur dalam menilai keberhasilan sebuah forum perkaderan secara objektif dan terukur, bukan sekadar mengandalkan perasaan atau asumsi bahwa acara telah berjalan lancar.
+          </p>
+          <p style="font-size:12.5px; color:#334155; margin-bottom:8px;">
+            Setiap kelompok meninjau ulang seluruh berkas jejak proses dari simulasi Blok 3—mulai dari dokumen TNA awal, rancangan silabus tiga materi, hingga catatan lapangan dari Observer—menggunakan instrumen <strong>Ceklis Evaluasi CIPP</strong>:
+          </p>
           <div class="pid-grid-2" style="margin-bottom:12px;">
-            <div class="pid-sirah"><h5>1. Context (Konteks)</h5><p>Meninjau keakuratan pemetaan kebutuhan awal (TNA).</p></div>
-            <div class="pid-sirah"><h5>2. Input (Masukan)</h5><p>Meninjau ketepatan pemilihan 3 materi, kesiapan media, dan peran pengelola.</p></div>
-            <div class="pid-sirah"><h5>3. Process (Proses)</h5><p>Meninjau dinamika kelas, metode penyampaian, dan manajemen waktu.</p></div>
-            <div class="pid-sirah"><h5>4. Product (Hasil)</h5><p>Meninjau tingkat pemahaman dan umpan balik peserta DAD Mini.</p></div>
+            <div class="pid-sirah">
+              <h5>1. Context (Konteks)</h5>
+              <p>Meninjau kembali apakah pemetaan kebutuhan awal (TNA) sudah akurat membaca masalah peserta.</p>
+            </div>
+            <div class="pid-sirah">
+              <h5>2. Input (Masukan)</h5>
+              <p>Meninjau ketepatan pemilihan tiga materi, kesiapan media, serta pembagian peran tim pengelola (MoT, IoT, Instruktur).</p>
+            </div>
+            <div class="pid-sirah">
+              <h5>3. Process (Proses)</h5>
+              <p>Meninjau dinamika kelas, efektivitas metode penyampaian, dan ketepatan manajemen waktu saat <em>microteaching</em> berlangsung.</p>
+            </div>
+            <div class="pid-sirah">
+              <h5>4. Product (Hasil)</h5>
+              <p>Meninjau tingkat pemahaman peserta serta umpan balik dari anggota kelompok yang berperan sebagai peserta DAD Mini.</p>
+            </div>
+          </div>
+          <div class="pid-fgd">
+            <h4>💡 Contoh Penerapan Lapangan (Studi Kasus Blok 4)</h4>
+            <p>Kelompok B membedah catatan Observer dari simulasi sebelumnya. Ditemukan bahwa secara <strong>Context</strong> dan <strong>Input</strong> materi sudah tepat, tetapi pada aspek <strong>Process</strong>, MoT terlalu longgar mengatur waktu sehingga materi ketiga terpotong dan pemahaman peserta (<strong>Product</strong>) pada sesi terakhir menurun. Kelompok B lalu merumuskan rekomendasi perbaikan teknis manajemen waktu untuk simulasi atau DAD sesungguhnya.</p>
           </div>
         </div>
       </div>
+
     </div>
   </div>
 
@@ -1484,9 +1673,15 @@
           <button type="button" class="pid-tab-btn" onclick="pidDay(this, 'day-5')">Minggu (6 Des)</button>
         </div>
 
+        <!-- HARI 1: RABU MALAM -->
         <div id="day-1" class="pid-panel active">
           <table class="pid-table">
-            <tr><th width="20%">Waktu (WIB)</th><th width="36%">Agenda / Kegiatan</th><th width="10%" style="text-align:center;">Durasi</th><th width="34%">Keterangan &amp; Focus Output</th></tr>
+            <tr>
+              <th width="20%">Waktu (WIB)</th>
+              <th width="36%">Agenda / Kegiatan</th>
+              <th width="10%" style="text-align:center;">Durasi</th>
+              <th width="34%">Keterangan &amp; Focus Output</th>
+            </tr>
             <tr><td>16.00–18.00</td><td>Check-in Peserta &amp; Registrasi</td><td class="pid-dur">120'</td><td>Verifikasi berkas &amp; pembagian pemondokan</td></tr>
             <tr><td>18.00–19.30</td><td>Ishoma (Sholat Maghrib, Isya &amp; Makan Malam)</td><td class="pid-dur">90'</td><td>Istirahat &amp; pemondokan</td></tr>
             <tr><td>19.30–20.15</td><td>Opening Ceremony PID PC IMM Kota Surabaya</td><td class="pid-dur">45'</td><td>Pembukaan resmi &amp; sambutan-sambutan</td></tr>
@@ -1498,9 +1693,15 @@
           </table>
         </div>
 
+        <!-- HARI 2: KAMIS -->
         <div id="day-2" class="pid-panel">
           <table class="pid-table">
-            <tr><th width="20%">Waktu (WIB)</th><th width="36%">Agenda / Kegiatan</th><th width="10%" style="text-align:center;">Durasi</th><th width="34%">Keterangan &amp; Focus Output</th></tr>
+            <tr>
+              <th width="20%">Waktu (WIB)</th>
+              <th width="36%">Agenda / Kegiatan</th>
+              <th width="10%" style="text-align:center;">Durasi</th>
+              <th width="34%">Keterangan &amp; Focus Output</th>
+            </tr>
             <tr><td>04.30–06.00</td><td>Sholat Subuh Berjamaah &amp; Bina Suasana</td><td class="pid-dur">90'</td><td>Penguatan spiritualitas pagi</td></tr>
             <tr><td>06.00–08.00</td><td>MCK, Olahraga Pagi, &amp; Sarapan</td><td class="pid-dur">120'</td><td>Kesiapan fisik</td></tr>
             <tr class="hl-materi"><td><strong>08.00–09.30</strong></td><td><strong>Simulasi Blok 1: FGD “Instruktur Persona Canvas”</strong></td><td class="pid-dur">90'</td><td><strong>Konsensus indikator baku profil instruktur ideal Surabaya</strong></td></tr>
@@ -1521,9 +1722,15 @@
           </table>
         </div>
 
+        <!-- HARI 3: JUMAT -->
         <div id="day-3" class="pid-panel">
           <table class="pid-table">
-            <tr><th width="20%">Waktu (WIB)</th><th width="36%">Agenda / Kegiatan</th><th width="10%" style="text-align:center;">Durasi</th><th width="34%">Keterangan &amp; Focus Output</th></tr>
+            <tr>
+              <th width="20%">Waktu (WIB)</th>
+              <th width="36%">Agenda / Kegiatan</th>
+              <th width="10%" style="text-align:center;">Durasi</th>
+              <th width="34%">Keterangan &amp; Focus Output</th>
+            </tr>
             <tr><td>04.30–06.00</td><td>Sholat Subuh Berjamaah &amp; Bina Suasana</td><td class="pid-dur">90'</td><td>Pengondisian forum</td></tr>
             <tr><td>06.00–08.00</td><td>MCK &amp; Sarapan Pagi</td><td class="pid-dur">120'</td><td>Kesiapan harian</td></tr>
             <tr class="hl-materi"><td><strong>08.00–09.30</strong></td><td><strong>Materi: Strategi Pendampingan Kader</strong><br><small style="color:#7A0000;">Dimas Anugrah Robby, M.Pd.</small></td><td class="pid-dur">90'</td><td><strong>Teknik Active Listening, konseling dasar, &amp; pencegahan drop-out kader</strong></td></tr>
@@ -1543,9 +1750,15 @@
           </table>
         </div>
 
+        <!-- HARI 4: SABTU -->
         <div id="day-4" class="pid-panel">
           <table class="pid-table">
-            <tr><th width="20%">Waktu (WIB)</th><th width="36%">Agenda / Kegiatan</th><th width="10%" style="text-align:center;">Durasi</th><th width="34%">Keterangan &amp; Focus Output</th></tr>
+            <tr>
+              <th width="20%">Waktu (WIB)</th>
+              <th width="36%">Agenda / Kegiatan</th>
+              <th width="10%" style="text-align:center;">Durasi</th>
+              <th width="34%">Keterangan &amp; Focus Output</th>
+            </tr>
             <tr><td>04.30–06.00</td><td>Sholat Subuh Berjamaah &amp; Bina Suasana</td><td class="pid-dur">90'</td><td>Pengondisian forum</td></tr>
             <tr><td>06.00–08.00</td><td>MCK &amp; Sarapan Pagi</td><td class="pid-dur">120'</td><td>Kesiapan fisik</td></tr>
             <tr class="hl-materi"><td><strong>08.00–09.30</strong></td><td><strong>FGD Briefing Tiap Kelompok: Persiapan Simulasi Blok 3 Tahap 3</strong></td><td class="pid-dur">90'</td><td><strong>Persiapan kelompok untuk pelaksanaan Microteaching DAD Mini</strong></td></tr>
@@ -1565,9 +1778,15 @@
           </table>
         </div>
 
+        <!-- HARI 5: MINGGU -->
         <div id="day-5" class="pid-panel">
           <table class="pid-table">
-            <tr><th width="20%">Waktu (WIB)</th><th width="36%">Agenda / Kegiatan</th><th width="10%" style="text-align:center;">Durasi</th><th width="34%">Keterangan &amp; Focus Output</th></tr>
+            <tr>
+              <th width="20%">Waktu (WIB)</th>
+              <th width="36%">Agenda / Kegiatan</th>
+              <th width="10%" style="text-align:center;">Durasi</th>
+              <th width="34%">Keterangan &amp; Focus Output</th>
+            </tr>
             <tr><td>04.30–06.00</td><td>Sholat Subuh Berjamaah &amp; Kaji Diri Pagi</td><td class="pid-dur">90'</td><td>Penutupan ibadah kolektif</td></tr>
             <tr><td>06.00–08.00</td><td>MCK, Sarapan Pagi, &amp; Operasi Semut (Packing)</td><td class="pid-dur">120'</td><td>Pembersihan lokasi &amp; persiapan pulang</td></tr>
             <tr class="hl-materi"><td><strong>08.00–09.30</strong></td><td><strong>Materi: Grand Design Perkaderan Pimpinan</strong><br><small style="color:#7A0000;">Robi' Alighan Hanantaqi, M.H.</small></td><td class="pid-dur">90'</td><td><strong>Orientasi metodologi &amp; kerangka pikir Grand Design Perkaderan Cabang</strong></td></tr>
@@ -1588,16 +1807,46 @@
       <div class="pid-sec-title">🎓 Jajaran Pemateri PID 2026 (10 Materi Pokok)</div>
       <div class="pid-sec-sub">Narasumber pengampu 10 materi pokok perkaderan berdasarkan SPI 2025.</div>
       <div class="pid-grid-4">
-        <div class="pid-profile"><img src="https://lh3.googleusercontent.com/d/1dC5F1I4ucXmkZLM0Q0OXfAdqtaC6boZk" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1dC5F1I4ucXmkZLM0Q0OXfAdqtaC6boZk&sz=w600';" alt="Dr. Phil. Moh. Rokib, SS., MA."><div class="pid-p-info"><span class="pid-role gold">Materi 1</span><h4>Dr. Phil. Moh. Rokib, SS., MA.</h4><p>Memahami Sistem Perkaderan Muhammadiyah</p></div></div>
-        <div class="pid-profile"><img src="https://lh3.googleusercontent.com/d/16pLm9SvS6O1pRvsvewGY8AsWoGOz2NUG" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=16pLm9SvS6O1pRvsvewGY8AsWoGOz2NUG&sz=w600';" alt="Humanika Dian Nusantara, S.Ag., M.Pd."><div class="pid-p-info"><span class="pid-role gold">Materi 2</span><h4>Humanika Dian Nusantara, S.Ag., M.Pd.</h4><p>Urgensi Sistem Perkaderan Ikatan (SPI) dalam Perkaderan</p></div></div>
-        <div class="pid-profile"><img src="https://lh3.googleusercontent.com/d/15aPpHqvZsBZpW9K2EuqOSDXMGsfRIuta" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=15aPpHqvZsBZpW9K2EuqOSDXMGsfRIuta&sz=w600';" alt="Mahbub Junaidi, S.Ag."><div class="pid-p-info"><span class="pid-role gold">Materi 3</span><h4>Mahbub Junaidi, S.Ag.</h4><p>Keinstrukturan – Dari Identitas ke Peran</p></div></div>
-        <div class="pid-profile"><img src="https://lh3.googleusercontent.com/d/1WpjNmaCbQBUFq025jdkpeI0l-SDrJTIM" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1WpjNmaCbQBUFq025jdkpeI0l-SDrJTIM&sz=w600';" alt="M. Ainuddin Al Afghani"><div class="pid-p-info"><span class="pid-role gold">Materi 4</span><h4>M. Ainuddin Al Afghani</h4><p>Pemetaan Kader – Membaca Psikologi &amp; Potensi</p></div></div>
-        <div class="pid-profile"><img src="https://lh3.googleusercontent.com/d/1FZs51_TgcTAkKToCNIqbuxvmOo6S81eN" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1FZs51_TgcTAkKToCNIqbuxvmOo6S81eN&sz=w600';" alt="Dimas Anugrah Robby, M.Pd."><div class="pid-p-info"><span class="pid-role gold">Materi 5</span><h4>Dimas Anugrah Robby, M.Pd.</h4><p>Strategi Pendampingan Kader</p></div></div>
-        <div class="pid-profile"><img src="https://lh3.googleusercontent.com/d/1U0wTbU36KaIxYkRUrsVxkU_KqUR-GZZq" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1U0wTbU36KaIxYkRUrsVxkU_KqUR-GZZq&sz=w600';" alt="Nur Fairuz Faizatul M."><div class="pid-p-info"><span class="pid-role gold">Materi 6</span><h4>Nur Fairuz Faizatul M.</h4><p>Desain Pelatihan Berbasis Canvas TNA</p></div></div>
-        <div class="pid-profile"><img src="https://lh3.googleusercontent.com/d/1352CeIUvJOYVdU986OfQjUdWvpDlPswt" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1352CeIUvJOYVdU986OfQjUdWvpDlPswt&sz=w600';" alt="Dr. H. Thoat Stiawan, S.H.I., M.H.I"><div class="pid-p-info"><span class="pid-role gold">Materi 7</span><h4>Dr. H. Thoat Stiawan, S.H.I., M.H.I</h4><p>Kontekstualisasi Kurikulum Perkaderan</p></div></div>
-        <div class="pid-profile"><img src="https://lh3.googleusercontent.com/d/1Lpsoa-2B2ncTaX916K8DRDxDv3S6dSwM" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1Lpsoa-2B2ncTaX916K8DRDxDv3S6dSwM&sz=w600';" alt="Dr. Nur Maslikhatun Nisa', M.Pd."><div class="pid-p-info"><span class="pid-role gold">Materi 8</span><h4>Dr. Nur Maslikhatun Nisa', M.Pd.</h4><p>Microteaching dan Manajemen Kelas</p></div></div>
-        <div class="pid-profile"><img src="https://lh3.googleusercontent.com/d/1b3tzFmoJBIJiCgAVvk1IBuyTjUow2rVn" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1b3tzFmoJBIJiCgAVvk1IBuyTjUow2rVn&sz=w600';" alt="Ajeng Linda Liswandari, M.Pd."><div class="pid-p-info"><span class="pid-role gold">Materi 9</span><h4>Ajeng Linda Liswandari, M.Pd.</h4><p>Skema Monitoring dan Evaluasi</p></div></div>
-        <div class="pid-profile"><img src="https://lh3.googleusercontent.com/d/1fYIzpkqtJrmgC3A1ptaP-6exYZnKwYr1" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1fYIzpkqtJrmgC3A1ptaP-6exYZnKwYr1&sz=w600';" alt="Robi' Alighan Hanantaqi, M.H."><div class="pid-p-info"><span class="pid-role gold">Materi 10</span><h4>Robi' Alighan Hanantaqi, M.H.</h4><p>Grand Design Perkaderan Pimpinan</p></div></div>
+        <div class="pid-profile">
+          <img src="https://lh3.googleusercontent.com/d/1dC5F1I4ucXmkZLM0Q0OXfAdqtaC6boZk" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1dC5F1I4ucXmkZLM0Q0OXfAdqtaC6boZk&sz=w600';" alt="Dr. Phil. Moh. Rokib, SS., MA.">
+          <div class="pid-p-info"><span class="pid-role gold">Materi 1</span><h4>Dr. Phil. Moh. Rokib, SS., MA.</h4><p>Memahami Sistem Perkaderan Muhammadiyah</p></div>
+        </div>
+        <div class="pid-profile">
+          <img src="https://lh3.googleusercontent.com/d/16pLm9SvS6O1pRvsvewGY8AsWoGOz2NUG" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=16pLm9SvS6O1pRvsvewGY8AsWoGOz2NUG&sz=w600';" alt="Humanika Dian Nusantara, S.Ag., M.Pd.">
+          <div class="pid-p-info"><span class="pid-role gold">Materi 2</span><h4>Humanika Dian Nusantara, S.Ag., M.Pd.</h4><p>Urgensi Sistem Perkaderan Ikatan (SPI) dalam Perkaderan</p></div>
+        </div>
+        <div class="pid-profile">
+          <img src="https://lh3.googleusercontent.com/d/15aPpHqvZsBZpW9K2EuqOSDXMGsfRIuta" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=15aPpHqvZsBZpW9K2EuqOSDXMGsfRIuta&sz=w600';" alt="Mahbub Junaidi, S.Ag.">
+          <div class="pid-p-info"><span class="pid-role gold">Materi 3</span><h4>Mahbub Junaidi, S.Ag.</h4><p>Keinstrukturan – Dari Identitas ke Peran</p></div>
+        </div>
+        <div class="pid-profile">
+          <img src="https://lh3.googleusercontent.com/d/1WpjNmaCbQBUFq025jdkpeI0l-SDrJTIM" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1WpjNmaCbQBUFq025jdkpeI0l-SDrJTIM&sz=w600';" alt="M. Ainuddin Al Afghani">
+          <div class="pid-p-info"><span class="pid-role gold">Materi 4</span><h4>M. Ainuddin Al Afghani</h4><p>Pemetaan Kader – Membaca Psikologi &amp; Potensi</p></div>
+        </div>
+        <div class="pid-profile">
+          <img src="https://lh3.googleusercontent.com/d/1FZs51_TgcTAkKToCNIqbuxvmOo6S81eN" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1FZs51_TgcTAkKToCNIqbuxvmOo6S81eN&sz=w600';" alt="Dimas Anugrah Robby, M.Pd.">
+          <div class="pid-p-info"><span class="pid-role gold">Materi 5</span><h4>Dimas Anugrah Robby, M.Pd.</h4><p>Strategi Pendampingan Kader</p></div>
+        </div>
+        <div class="pid-profile">
+          <img src="https://lh3.googleusercontent.com/d/1U0wTbU36KaIxYkRUrsVxkU_KqUR-GZZq" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1U0wTbU36KaIxYkRUrsVxkU_KqUR-GZZq&sz=w600';" alt="Nur Fairuz Faizatul M.">
+          <div class="pid-p-info"><span class="pid-role gold">Materi 6</span><h4>Nur Fairuz Faizatul M.</h4><p>Desain Pelatihan Berbasis Canvas TNA</p></div>
+        </div>
+        <div class="pid-profile">
+          <img src="https://lh3.googleusercontent.com/d/1352CeIUvJOYVdU986OfQjUdWvpDlPswt" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1352CeIUvJOYVdU986OfQjUdWvpDlPswt&sz=w600';" alt="Dr. H. Thoat Stiawan, S.H.I., M.H.I">
+          <div class="pid-p-info"><span class="pid-role gold">Materi 7</span><h4>Dr. H. Thoat Stiawan, S.H.I., M.H.I</h4><p>Kontekstualisasi Kurikulum Perkaderan</p></div>
+        </div>
+        <div class="pid-profile">
+          <img src="https://lh3.googleusercontent.com/d/1Lpsoa-2B2ncTaX916K8DRDxDv3S6dSwM" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1Lpsoa-2B2ncTaX916K8DRDxDv3S6dSwM&sz=w600';" alt="Dr. Nur Maslikhatun Nisa', M.Pd.">
+          <div class="pid-p-info"><span class="pid-role gold">Materi 8</span><h4>Dr. Nur Maslikhatun Nisa', M.Pd.</h4><p>Microteaching dan Manajemen Kelas</p></div>
+        </div>
+        <div class="pid-profile">
+          <img src="https://lh3.googleusercontent.com/d/1b3tzFmoJBIJiCgAVvk1IBuyTjUow2rVn" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1b3tzFmoJBIJiCgAVvk1IBuyTjUow2rVn&sz=w600';" alt="Ajeng Linda Liswandari, M.Pd.">
+          <div class="pid-p-info"><span class="pid-role gold">Materi 9</span><h4>Ajeng Linda Liswandari, M.Pd.</h4><p>Skema Monitoring dan Evaluasi</p></div>
+        </div>
+        <div class="pid-profile">
+          <img src="https://lh3.googleusercontent.com/d/1fYIzpkqtJrmgC3A1ptaP-6exYZnKwYr1" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1fYIzpkqtJrmgC3A1ptaP-6exYZnKwYr1&sz=w600';" alt="Robi' Alighan Hanantaqi, M.H.">
+          <div class="pid-p-info"><span class="pid-role gold">Materi 10</span><h4>Robi' Alighan Hanantaqi, M.H.</h4><p>Grand Design Perkaderan Pimpinan</p></div>
+        </div>
       </div>
     </div>
   </div>
@@ -1608,29 +1857,90 @@
       <div class="pid-sec-title">🛡️ Line Up Korps Instruktur Bertugas</div>
       <div class="pid-sec-sub">Susunan lengkap tim pengawal forum PID PC IMM Kota Surabaya 2026 (20 Personel).</div>
       <div class="pid-grid-4">
-        <div class="pid-profile"><img src="https://lh3.googleusercontent.com/d/1PXRxN_i7-ASUrfAe-Lcpiz5h-rt8nwzg" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1PXRxN_i7-ASUrfAe-Lcpiz5h-rt8nwzg&sz=w600';" alt="Jullyo Fredi Bobic"><div class="pid-p-info"><span class="pid-role gold">Master of Training (MoT)</span><h4>Jullyo Fredi Bobic</h4><p>Pengendali Utama Forum</p></div></div>
-        <div class="pid-profile"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='320' viewBox='0 0 300 320'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%237A0000'/><stop offset='100%' stop-color='%233A0000'/></linearGradient></defs><rect width='300' height='320' fill='url(%23g)'/><circle cx='150' cy='125' r='54' fill='none' stroke='%23D4AF37' stroke-width='3'/><text x='150' y='138' font-family='sans-serif' font-size='32' font-weight='800' fill='%23D4AF37' text-anchor='middle'>NM</text><text x='150' y='225' font-family='sans-serif' font-size='12' font-weight='700' fill='%23F8FAFC' text-anchor='middle'>KORPS INSTRUKTUR</text><text x='150' y='245' font-family='sans-serif' font-size='11' fill='%23D4AF37' text-anchor='middle'>PC IMM KOTA SURABAYA</text></svg>" alt="Nasrum Minallah"><div class="pid-p-info"><span class="pid-role gold">Secretary of Training (SoT)</span><h4>Nasrum Minallah</h4><p>Sekretaris &amp; Administrasi Forum</p></div></div>
-        <div class="pid-profile"><img src="https://lh3.googleusercontent.com/d/1xnJ9BpFmfH-wm_tlKD1wbO-31xBSzsdY" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1xnJ9BpFmfH-wm_tlKD1wbO-31xBSzsdY&sz=w600';" alt="Muhammad Bimo Wijoyo"><div class="pid-p-info"><span class="pid-role gold">Koordinator Tim Monev</span><h4>Muhammad Bimo Wijoyo</h4><p>Koordinator Monitoring &amp; Evaluasi</p></div></div>
-        <div class="pid-profile"><img src="https://lh3.googleusercontent.com/d/1rHvTNFo_H-muqKmwcPg-3-ke_jHVlK0H" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1rHvTNFo_H-muqKmwcPg-3-ke_jHVlK0H&sz=w600';" alt="Itsna Aprilia Nur"><div class="pid-p-info"><span class="pid-role">Tim Monev</span><h4>Itsna Aprilia Nur</h4><p>Monitoring &amp; Evaluasi</p></div></div>
-        <div class="pid-profile"><img src="https://lh3.googleusercontent.com/d/1McIOr1zBtFSb9KcqLpuaysfGFmvKd-BB" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1McIOr1zBtFSb9KcqLpuaysfGFmvKd-BB&sz=w600';" alt="Nuris Ersa Fiqliyah"><div class="pid-p-info"><span class="pid-role">Tim Monev</span><h4>Nuris Ersa Fiqliyah</h4><p>Monitoring &amp; Evaluasi</p></div></div>
-        <div class="pid-profile"><img src="https://lh3.googleusercontent.com/d/178JasVQn4oQu5QWeRgyiWoXgun1tAiSs" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=178JasVQn4oQu5QWeRgyiWoXgun1tAiSs&sz=w600';" alt="Arina Maziza"><div class="pid-p-info"><span class="pid-role">Tim Monev</span><h4>Arina Maziza</h4><p>Monitoring &amp; Evaluasi</p></div></div>
-        <div class="pid-profile"><img src="https://lh3.googleusercontent.com/d/1SCWS5cpD-TeRSLoHGQ6i6dT4XJnwqV0H" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1SCWS5cpD-TeRSLoHGQ6i6dT4XJnwqV0H&sz=w600';" alt="Muhammad Iqbal Bagus Syaputra"><div class="pid-p-info"><span class="pid-role gold">Koordinator IoT</span><h4>Muhammad Iqbal Bagus Syaputra</h4><p>Koordinator Imam of Training</p></div></div>
-        <div class="pid-profile"><img src="https://lh3.googleusercontent.com/d/1u0OpXZGb-dta5yOshgyDVxvP0YiNSXMr" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1u0OpXZGb-dta5yOshgyDVxvP0YiNSXMr&sz=w600';" alt="Ekky Nur Arvia Fahma"><div class="pid-p-info"><span class="pid-role">Imam of Training (IoT)</span><h4>Ekky Nur Arvia Fahma</h4><p>Pengawal Spiritualitas &amp; Ibadah</p></div></div>
-        <div class="pid-profile"><img src="https://lh3.googleusercontent.com/d/1NAdprWqk9Aoso9ERCWJkqO3m00c8Rlf3" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1NAdprWqk9Aoso9ERCWJkqO3m00c8Rlf3&sz=w600';" alt="Septi Nur Azizah"><div class="pid-p-info"><span class="pid-role">Imam of Training (IoT)</span><h4>Septi Nur Azizah</h4><p>Pengawal Spiritualitas &amp; Ibadah</p></div></div>
-        <div class="pid-profile"><img src="https://lh3.googleusercontent.com/d/1erI61_dCfI4di7Yb4yJnTyeIrokK0h5P" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1erI61_dCfI4di7Yb4yJnTyeIrokK0h5P&sz=w600';" alt="Hudzaifa Anaufal Qudus"><div class="pid-p-info"><span class="pid-role">Imam of Training (IoT)</span><h4>Hudzaifa Anaufal Qudus</h4><p>Pengawal Spiritualitas &amp; Ibadah</p></div></div>
-        <div class="pid-profile"><img src="https://lh3.googleusercontent.com/d/1Cte41Tf8yK6bauEYrwRsiSJpUJqaAsso" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1Cte41Tf8yK6bauEYrwRsiSJpUJqaAsso&sz=w600';" alt="Shelbi Aisyah"><div class="pid-p-info"><span class="pid-role">Imam of Training (IoT)</span><h4>Shelbi Aisyah</h4><p>Pengawal Spiritualitas &amp; Ibadah</p></div></div>
-        <div class="pid-profile"><img src="https://lh3.googleusercontent.com/d/1_8iL8to4uH1DsPwz2h1vPtiTH0lqj6Do" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1_8iL8to4uH1DsPwz2h1vPtiTH0lqj6Do&sz=w600';" alt="Nirzam Fahruh Irgy Al Hafidz"><div class="pid-p-info"><span class="pid-role">Instruktur Kelas</span><h4>Nirzam Fahruh Irgy Al Hafidz</h4><p>Fasilitator Kelompok &amp; FGD</p></div></div>
-        <div class="pid-profile"><img src="https://lh3.googleusercontent.com/d/1pg7gy-dS0vYgR9a5xWMLFRdKs-J_3JHp" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1pg7gy-dS0vYgR9a5xWMLFRdKs-J_3JHp&sz=w600';" alt="Muhammad Rifqi Ferdiansyah"><div class="pid-p-info"><span class="pid-role">Instruktur Kelas</span><h4>Muhammad Rifqi Ferdiansyah</h4><p>Fasilitator Kelompok &amp; FGD</p></div></div>
-        <div class="pid-profile"><img src="https://lh3.googleusercontent.com/d/1c56cKvDa3Vt11ex3iWTWAEh9ZkXFaRWt" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1c56cKvDa3Vt11ex3iWTWAEh9ZkXFaRWt&sz=w600';" alt="Muhammad Sayyid Mushaddaq"><div class="pid-p-info"><span class="pid-role">Instruktur Kelas</span><h4>Muhammad Sayyid Mushaddaq</h4><p>Fasilitator Kelompok &amp; FGD</p></div></div>
-        <div class="pid-profile"><img src="https://lh3.googleusercontent.com/d/1U9pwhek3iAmIrnAJUl0h-6ozK7JRdCmt" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1U9pwhek3iAmIrnAJUl0h-6ozK7JRdCmt&sz=w600';" alt="Amizy Nova Airu A. K."><div class="pid-p-info"><span class="pid-role">Instruktur Kelas</span><h4>Amizy Nova Airu A. K.</h4><p>Fasilitator Kelompok &amp; FGD</p></div></div>
-        <div class="pid-profile"><img src="https://lh3.googleusercontent.com/d/1xP7WZaDFUBNzyUYcph5kji8YwHjsgR_q" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1xP7WZaDFUBNzyUYcph5kji8YwHjsgR_q&sz=w600';" alt="Gastiadirrijal Raja"><div class="pid-p-info"><span class="pid-role">Instruktur Kelas</span><h4>Gastiadirrijal Raja</h4><p>Fasilitator Kelompok &amp; FGD</p></div></div>
-        <div class="pid-profile"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='320' viewBox='0 0 300 320'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%237A0000'/><stop offset='100%' stop-color='%233A0000'/></linearGradient></defs><rect width='300' height='320' fill='url(%23g)'/><circle cx='150' cy='125' r='54' fill='none' stroke='%23D4AF37' stroke-width='3'/><text x='150' y='138' font-family='sans-serif' font-size='32' font-weight='800' fill='%23D4AF37' text-anchor='middle'>MGM</text><text x='150' y='225' font-family='sans-serif' font-size='12' font-weight='700' fill='%23F8FAFC' text-anchor='middle'>KORPS INSTRUKTUR</text><text x='150' y='245' font-family='sans-serif' font-size='11' fill='%23D4AF37' text-anchor='middle'>PC IMM KOTA SURABAYA</text></svg>" alt="Muhammad Galang Maulana"><div class="pid-p-info"><span class="pid-role">Instruktur Kelas</span><h4>Muhammad Galang Maulana</h4><p>Fasilitator Kelompok &amp; FGD</p></div></div>
-        <div class="pid-profile"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='320' viewBox='0 0 300 320'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%237A0000'/><stop offset='100%' stop-color='%233A0000'/></linearGradient></defs><rect width='300' height='320' fill='url(%23g)'/><circle cx='150' cy='125' r='54' fill='none' stroke='%23D4AF37' stroke-width='3'/><text x='150' y='138' font-family='sans-serif' font-size='32' font-weight='800' fill='%23D4AF37' text-anchor='middle'>MNP</text><text x='150' y='225' font-family='sans-serif' font-size='12' font-weight='700' fill='%23F8FAFC' text-anchor='middle'>KORPS INSTRUKTUR</text><text x='150' y='245' font-family='sans-serif' font-size='11' fill='%23D4AF37' text-anchor='middle'>PC IMM KOTA SURABAYA</text></svg>" alt="M. Nadlil Pratama"><div class="pid-p-info"><span class="pid-role">Instruktur Kelas</span><h4>M. Nadlil Pratama</h4><p>Fasilitator Kelompok &amp; FGD</p></div></div>
-        <div class="pid-profile"><img src="https://lh3.googleusercontent.com/d/1q4exQRNQyDo_b1PhFCqke5XnLzPZ0KRI" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1q4exQRNQyDo_b1PhFCqke5XnLzPZ0KRI&sz=w600';" alt="M. Danis Benevolensa"><div class="pid-p-info"><span class="pid-role">Instruktur Data dan Media</span><h4>M. Danis Benevolensa</h4><p>Pengelola Data, Publikasi &amp; Dokumentasi</p></div></div>
-        <div class="pid-profile"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='320' viewBox='0 0 300 320'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%237A0000'/><stop offset='100%' stop-color='%233A0000'/></linearGradient></defs><rect width='300' height='320' fill='url(%23g)'/><circle cx='150' cy='125' r='54' fill='none' stroke='%23D4AF37' stroke-width='3'/><text x='150' y='138' font-family='sans-serif' font-size='32' font-weight='800' fill='%23D4AF37' text-anchor='middle'>ASEP</text><text x='150' y='225' font-family='sans-serif' font-size='12' font-weight='700' fill='%23F8FAFC' text-anchor='middle'>KORPS INSTRUKTUR</text><text x='150' y='245' font-family='sans-serif' font-size='11' fill='%23D4AF37' text-anchor='middle'>PC IMM KOTA SURABAYA</text></svg>" alt="Adi Swandana E. P."><div class="pid-p-info"><span class="pid-role gold">Orangnya Absurd</span><h4>Adi Swandana E. P.</h4><p>Elemen Kejutan &amp; Dinamika Forum</p></div></div>
+        <div class="pid-profile">
+          <img src="https://lh3.googleusercontent.com/d/1PXRxN_i7-ASUrfAe-Lcpiz5h-rt8nwzg" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1PXRxN_i7-ASUrfAe-Lcpiz5h-rt8nwzg&sz=w600';" alt="Jullyo Fredi Bobic">
+          <div class="pid-p-info"><span class="pid-role gold">Master of Training (MoT)</span><h4>Jullyo Fredi Bobic</h4><p>Pengendali Utama Forum</p></div>
+        </div>
+        <div class="pid-profile">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='320' viewBox='0 0 300 320'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%237A0000'/><stop offset='100%' stop-color='%233A0000'/></linearGradient></defs><rect width='300' height='320' fill='url(%23g)'/><circle cx='150' cy='125' r='54' fill='none' stroke='%23D4AF37' stroke-width='3'/><text x='150' y='138' font-family='sans-serif' font-size='32' font-weight='800' fill='%23D4AF37' text-anchor='middle'>NM</text><text x='150' y='225' font-family='sans-serif' font-size='12' font-weight='700' fill='%23F8FAFC' text-anchor='middle'>KORPS INSTRUKTUR</text><text x='150' y='245' font-family='sans-serif' font-size='11' fill='%23D4AF37' text-anchor='middle'>PC IMM KOTA SURABAYA</text></svg>" alt="Nasrum Minallah">
+          <div class="pid-p-info"><span class="pid-role gold">Secretary of Training (SoT)</span><h4>Nasrum Minallah</h4><p>Sekretaris &amp; Administrasi Forum</p></div>
+        </div>
+        <div class="pid-profile">
+          <img src="https://lh3.googleusercontent.com/d/1xnJ9BpFmfH-wm_tlKD1wbO-31xBSzsdY" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1xnJ9BpFmfH-wm_tlKD1wbO-31xBSzsdY&sz=w600';" alt="Muhammad Bimo Wijoyo">
+          <div class="pid-p-info"><span class="pid-role gold">Koordinator Tim Monev</span><h4>Muhammad Bimo Wijoyo</h4><p>Koordinator Monitoring &amp; Evaluasi</p></div>
+        </div>
+        <div class="pid-profile">
+          <img src="https://lh3.googleusercontent.com/d/1rHvTNFo_H-muqKmwcPg-3-ke_jHVlK0H" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1rHvTNFo_H-muqKmwcPg-3-ke_jHVlK0H&sz=w600';" alt="Itsna Aprilia Nur">
+          <div class="pid-p-info"><span class="pid-role">Tim Monev</span><h4>Itsna Aprilia Nur</h4><p>Monitoring &amp; Evaluasi</p></div>
+        </div>
+        <div class="pid-profile">
+          <img src="https://lh3.googleusercontent.com/d/1McIOr1zBtFSb9KcqLpuaysfGFmvKd-BB" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1McIOr1zBtFSb9KcqLpuaysfGFmvKd-BB&sz=w600';" alt="Nuris Ersa Fiqliyah">
+          <div class="pid-p-info"><span class="pid-role">Tim Monev</span><h4>Nuris Ersa Fiqliyah</h4><p>Monitoring &amp; Evaluasi</p></div>
+        </div>
+        <div class="pid-profile">
+          <img src="https://lh3.googleusercontent.com/d/178JasVQn4oQu5QWeRgyiWoXgun1tAiSs" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=178JasVQn4oQu5QWeRgyiWoXgun1tAiSs&sz=w600';" alt="Arina Maziza">
+          <div class="pid-p-info"><span class="pid-role">Tim Monev</span><h4>Arina Maziza</h4><p>Monitoring &amp; Evaluasi</p></div>
+        </div>
+        <div class="pid-profile">
+          <img src="https://lh3.googleusercontent.com/d/1SCWS5cpD-TeRSLoHGQ6i6dT4XJnwqV0H" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1SCWS5cpD-TeRSLoHGQ6i6dT4XJnwqV0H&sz=w600';" alt="Muhammad Iqbal Bagus Syaputra">
+          <div class="pid-p-info"><span class="pid-role gold">Koordinator IoT</span><h4>Muhammad Iqbal Bagus Syaputra</h4><p>Koordinator Imam of Training</p></div>
+        </div>
+        <div class="pid-profile">
+          <img src="https://lh3.googleusercontent.com/d/1u0OpXZGb-dta5yOshgyDVxvP0YiNSXMr" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1u0OpXZGb-dta5yOshgyDVxvP0YiNSXMr&sz=w600';" alt="Ekky Nur Arvia Fahma">
+          <div class="pid-p-info"><span class="pid-role">Imam of Training (IoT)</span><h4>Ekky Nur Arvia Fahma</h4><p>Pengawal Spiritualitas &amp; Ibadah</p></div>
+        </div>
+        <div class="pid-profile">
+          <img src="https://lh3.googleusercontent.com/d/1NAdprWqk9Aoso9ERCWJkqO3m00c8Rlf3" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1NAdprWqk9Aoso9ERCWJkqO3m00c8Rlf3&sz=w600';" alt="Septi Nur Azizah">
+          <div class="pid-p-info"><span class="pid-role">Imam of Training (IoT)</span><h4>Septi Nur Azizah</h4><p>Pengawal Spiritualitas &amp; Ibadah</p></div>
+        </div>
+        <div class="pid-profile">
+          <img src="https://lh3.googleusercontent.com/d/1erI61_dCfI4di7Yb4yJnTyeIrokK0h5P" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1erI61_dCfI4di7Yb4yJnTyeIrokK0h5P&sz=w600';" alt="Hudzaifa Anaufal Qudus">
+          <div class="pid-p-info"><span class="pid-role">Imam of Training (IoT)</span><h4>Hudzaifa Anaufal Qudus</h4><p>Pengawal Spiritualitas &amp; Ibadah</p></div>
+        </div>
+        <div class="pid-profile">
+          <img src="https://lh3.googleusercontent.com/d/1Cte41Tf8yK6bauEYrwRsiSJpUJqaAsso" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1Cte41Tf8yK6bauEYrwRsiSJpUJqaAsso&sz=w600';" alt="Shelbi Aisyah">
+          <div class="pid-p-info"><span class="pid-role">Imam of Training (IoT)</span><h4>Shelbi Aisyah</h4><p>Pengawal Spiritualitas &amp; Ibadah</p></div>
+        </div>
+        <div class="pid-profile">
+          <img src="https://lh3.googleusercontent.com/d/1_8iL8to4uH1DsPwz2h1vPtiTH0lqj6Do" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1_8iL8to4uH1DsPwz2h1vPtiTH0lqj6Do&sz=w600';" alt="Nirzam Fahruh Irgy Al Hafidz">
+          <div class="pid-p-info"><span class="pid-role">Instruktur Kelas</span><h4>Nirzam Fahruh Irgy Al Hafidz</h4><p>Fasilitator Kelompok &amp; FGD</p></div>
+        </div>
+        <div class="pid-profile">
+          <img src="https://lh3.googleusercontent.com/d/1pg7gy-dS0vYgR9a5xWMLFRdKs-J_3JHp" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1pg7gy-dS0vYgR9a5xWMLFRdKs-J_3JHp&sz=w600';" alt="Muhammad Rifqi Ferdiansyah">
+          <div class="pid-p-info"><span class="pid-role">Instruktur Kelas</span><h4>Muhammad Rifqi Ferdiansyah</h4><p>Fasilitator Kelompok &amp; FGD</p></div>
+        </div>
+        <div class="pid-profile">
+          <img src="https://lh3.googleusercontent.com/d/1c56cKvDa3Vt11ex3iWTWAEh9ZkXFaRWt" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1c56cKvDa3Vt11ex3iWTWAEh9ZkXFaRWt&sz=w600';" alt="Muhammad Sayyid Mushaddaq">
+          <div class="pid-p-info"><span class="pid-role">Instruktur Kelas</span><h4>Muhammad Sayyid Mushaddaq</h4><p>Fasilitator Kelompok &amp; FGD</p></div>
+        </div>
+        <div class="pid-profile">
+          <img src="https://lh3.googleusercontent.com/d/1U9pwhek3iAmIrnAJUl0h-6ozK7JRdCmt" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1U9pwhek3iAmIrnAJUl0h-6ozK7JRdCmt&sz=w600';" alt="Amizy Nova Airu A. K.">
+          <div class="pid-p-info"><span class="pid-role">Instruktur Kelas</span><h4>Amizy Nova Airu A. K.</h4><p>Fasilitator Kelompok &amp; FGD</p></div>
+        </div>
+        <div class="pid-profile">
+          <img src="https://lh3.googleusercontent.com/d/1xP7WZaDFUBNzyUYcph5kji8YwHjsgR_q" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1xP7WZaDFUBNzyUYcph5kji8YwHjsgR_q&sz=w600';" alt="Gastiadirrijal Raja">
+          <div class="pid-p-info"><span class="pid-role">Instruktur Kelas</span><h4>Gastiadirrijal Raja</h4><p>Fasilitator Kelompok &amp; FGD</p></div>
+        </div>
+        <div class="pid-profile">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='320' viewBox='0 0 300 320'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%237A0000'/><stop offset='100%' stop-color='%233A0000'/></linearGradient></defs><rect width='300' height='320' fill='url(%23g)'/><circle cx='150' cy='125' r='54' fill='none' stroke='%23D4AF37' stroke-width='3'/><text x='150' y='138' font-family='sans-serif' font-size='32' font-weight='800' fill='%23D4AF37' text-anchor='middle'>MGM</text><text x='150' y='225' font-family='sans-serif' font-size='12' font-weight='700' fill='%23F8FAFC' text-anchor='middle'>KORPS INSTRUKTUR</text><text x='150' y='245' font-family='sans-serif' font-size='11' fill='%23D4AF37' text-anchor='middle'>PC IMM KOTA SURABAYA</text></svg>" alt="Muhammad Galang Maulana">
+          <div class="pid-p-info"><span class="pid-role">Instruktur Kelas</span><h4>Muhammad Galang Maulana</h4><p>Fasilitator Kelompok &amp; FGD</p></div>
+        </div>
+        <div class="pid-profile">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='320' viewBox='0 0 300 320'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%237A0000'/><stop offset='100%' stop-color='%233A0000'/></linearGradient></defs><rect width='300' height='320' fill='url(%23g)'/><circle cx='150' cy='125' r='54' fill='none' stroke='%23D4AF37' stroke-width='3'/><text x='150' y='138' font-family='sans-serif' font-size='32' font-weight='800' fill='%23D4AF37' text-anchor='middle'>MNP</text><text x='150' y='225' font-family='sans-serif' font-size='12' font-weight='700' fill='%23F8FAFC' text-anchor='middle'>KORPS INSTRUKTUR</text><text x='150' y='245' font-family='sans-serif' font-size='11' fill='%23D4AF37' text-anchor='middle'>PC IMM KOTA SURABAYA</text></svg>" alt="M. Nadlil Pratama">
+          <div class="pid-p-info"><span class="pid-role">Instruktur Kelas</span><h4>M. Nadlil Pratama</h4><p>Fasilitator Kelompok &amp; FGD</p></div>
+        </div>
+        <div class="pid-profile">
+          <img src="https://lh3.googleusercontent.com/d/1q4exQRNQyDo_b1PhFCqke5XnLzPZ0KRI" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1q4exQRNQyDo_b1PhFCqke5XnLzPZ0KRI&sz=w600';" alt="M. Danis Benevolensa">
+          <div class="pid-p-info"><span class="pid-role">Instruktur Data dan Media</span><h4>M. Danis Benevolensa</h4><p>Pengelola Data, Publikasi &amp; Dokumentasi</p></div>
+        </div>
+        <div class="pid-profile">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='320' viewBox='0 0 300 320'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%237A0000'/><stop offset='100%' stop-color='%233A0000'/></linearGradient></defs><rect width='300' height='320' fill='url(%23g)'/><circle cx='150' cy='125' r='54' fill='none' stroke='%23D4AF37' stroke-width='3'/><text x='150' y='138' font-family='sans-serif' font-size='32' font-weight='800' fill='%23D4AF37' text-anchor='middle'>ASEP</text><text x='150' y='225' font-family='sans-serif' font-size='12' font-weight='700' fill='%23F8FAFC' text-anchor='middle'>KORPS INSTRUKTUR</text><text x='150' y='245' font-family='sans-serif' font-size='11' fill='%23D4AF37' text-anchor='middle'>PC IMM KOTA SURABAYA</text></svg>" alt="Adi Swandana E. P.">
+          <div class="pid-p-info"><span class="pid-role gold">Orangnya Absurd</span><h4>Adi Swandana E. P.</h4><p>Elemen Kejutan &amp; Dinamika Forum</p></div>
+        </div>
       </div>
     </div>
   </div>
+
 
   <!-- TOAST & MODAL JADWAL INSTRUKTUR -->
   <div id="jdw-toast-container"></div>
@@ -1658,38 +1968,39 @@
   <!-- HALAMAN 8: JADWAL BERTUGAS INSTRUKTUR -->
   <div id="page-jadwal" class="pid-page jdw-wrap">
     <div class="pid-container">
-      <div class="pid-sec-title">🗓️ Jadwal Bertugas Instruktur — PIDSBY2026</div>
-      <div class="pid-sec-sub">Input kesanggupan waktu bertugas per shift (Pagi, Siang, Sore, Malam) dan pantau rekap publik seluruh 20 instruktur.</div>
+      <div class="pid-sec-title">🗓️ Jadwal Bertugas &amp; Waktu Luang Instruktur — PIDSBY2026</div>
+      <div class="pid-sec-sub">Setiap instruktur dapat mengisi waktu luangnya langsung dari HP masing-masing. Hasil rekap otomatis menggabungkan seluruh isian instruktur secara real-time.</div>
 
+      <!-- HEADER BANNER & TAB SWITCHER -->
       <div class="jdw-header-bar">
         <div>
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
             <span style="background:rgba(212,175,55,0.22); color:#FDE68A; border:1px solid rgba(212,175,55,0.45); padding:2px 8px; border-radius:6px; font-size:10.5px; font-weight:800;">PIDSBY2026</span>
             <span style="font-size:11.5px; color:#FDE68A;">2 – 6 Desember 2026 • PDM Kota Surabaya</span>
           </div>
-          <h3 style="font-size:17px; font-weight:800; color:#ffffff;">Sistem Penjadwalan Instruktur Bertugas</h3>
+          <h3 style="font-size:17px; font-weight:800; color:#ffffff;">Sistem Pemetaan Waktu Luang &amp; Jadwal Instruktur</h3>
         </div>
 
         <div class="jdw-tab-switcher">
           <button type="button" id="jdw-tab-btn-input" class="jdw-tab-btn active" onclick="jdwSwitchTab('input')">
             <i data-lucide="calendar-check-2" style="width:15px; height:15px;"></i>
-            <span>1. Input Ketersediaan</span>
+            <span>1. Isi Waktu Luang</span>
           </button>
           <button type="button" id="jdw-tab-btn-rekap" class="jdw-tab-btn" onclick="jdwSwitchTab('rekap')">
             <i data-lucide="users" style="width:15px; height:15px;"></i>
-            <span>2. Rekap Jadwal Publik</span>
+            <span>2. Rekap Semua Instruktur</span>
             <span id="jdw-badge-total-slots" style="background:rgba(255,255,255,0.2); padding:1px 6px; border-radius:999px; font-size:10.5px;">0</span>
           </button>
         </div>
       </div>
 
-      <!-- STATUS SINKRONISASI PUBLIK ANTAR PENGUNJUNG -->
+      <!-- STATUS SINKRONISASI ANTAR GAWAI -->
       <div class="jdw-card" style="padding:10px 14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; background:#FFFDF9;">
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <span id="jdw-sync-status" style="font-size:11.5px; font-weight:800; padding:4px 10px; border-radius:999px; border:1px solid #FDE68A; background:#FEF3C7; color:#92400E;">🔄 Memuat data publik...</span>
-          <span style="font-size:11px; color:#64748B;">Hasil rekap tersimpan ke server publik dan tampil untuk semua pengunjung web.</span>
+          <span id="jdw-sync-status" style="font-size:11.5px; font-weight:800; padding:4px 10px; border-radius:999px; border:1px solid #FDE68A; background:#FEF3C7; color:#92400E;">🔄 Menghubungkan sinkronisasi...</span>
+          <span style="font-size:11px; color:#64748B;">Setiap isian di HP otomatis digabung (auto-merge) tanpa menimpa data instruktur lain.</span>
         </div>
-        <button type="button" onclick="jdwFetchPublicState(false)" class="jdw-btn jdw-btn-slate" style="padding:5px 10px; font-size:11px;">
+        <button type="button" onclick="jdwFetchCloudState(false)" class="jdw-btn jdw-btn-slate" style="padding:5px 10px; font-size:11px;">
           <i data-lucide="refresh-cw" style="width:13px; height:13px;"></i>
           <span>Segarkan Data</span>
         </button>
@@ -1699,50 +2010,64 @@
       <div class="jdw-card" style="padding:13px 15px;">
         <div style="display:flex; align-items:center; gap:7px; font-size:12.5px; font-weight:800; color:#7A0000;">
           <i data-lucide="clock" style="width:16px; height:16px;"></i>
-          <span>Pembagian 4 Shift Waktu Bertugas (1 Shift dapat diisi banyak instruktur):</span>
+          <span>Pembagian 4 Shift Waktu Luang / Bertugas:</span>
         </div>
         <div class="jdw-shift-legend">
-          <div class="jdw-shift-pill" style="background:#FFFBEB; border:1px solid #FDE68A; color:#92400E;"><span>🌅 Pagi</span><span>03.00–08.00</span></div>
-          <div class="jdw-shift-pill" style="background:#F0F9FF; border:1px solid #BAE6FD; color:#075985;"><span>☀️ Siang</span><span>08.00–13.00</span></div>
-          <div class="jdw-shift-pill" style="background:#FFF7ED; border:1px solid #FED7AA; color:#9A3412;"><span>🌇 Sore</span><span>13.00–19.00</span></div>
-          <div class="jdw-shift-pill" style="background:#EEF2FF; border:1px solid #C7D2FE; color:#3730A3;"><span>🌙 Malam</span><span>19.00–03.00</span></div>
+          <div class="jdw-shift-pill" style="background:#FFFBEB; border:1px solid #FDE68A; color:#92400E;">
+            <span>🌅 Pagi</span><span>03.00–08.00</span>
+          </div>
+          <div class="jdw-shift-pill" style="background:#F0F9FF; border:1px solid #BAE6FD; color:#075985;">
+            <span>☀️ Siang</span><span>08.00–13.00</span>
+          </div>
+          <div class="jdw-shift-pill" style="background:#FFF7ED; border:1px solid #FED7AA; color:#9A3412;">
+            <span>🌇 Sore</span><span>13.00–19.00</span>
+          </div>
+          <div class="jdw-shift-pill" style="background:#EEF2FF; border:1px solid #C7D2FE; color:#3730A3;">
+            <span>🌙 Malam</span><span>19.00–03.00</span>
+          </div>
         </div>
       </div>
 
-      <!-- VIEW 1: INPUT KETERSEDIAAN INSTRUKTUR -->
+      <!-- ============================================================= -->
+      <!-- VIEW 1: INPUT KETERSEDIAAN INSTRUKTUR                         -->
+      <!-- ============================================================= -->
       <div id="jdw-view-input">
+        <!-- STEP 1: PILIH INSTRUKTUR -->
         <div class="jdw-card">
           <div style="padding:14px 16px; border-bottom:1px solid #E2E8F0; background:linear-gradient(to right, #FDF2F4, #FFFBEB, #FFFFFF); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
             <div>
               <div style="display:flex; align-items:center; gap:8px;">
                 <span style="width:22px; height:22px; border-radius:50%; background:#7A0000; color:#ffffff; font-size:11px; font-weight:800; display:inline-flex; align-items:center; justify-content:center;">1</span>
-                <h4 style="font-size:14.5px; font-weight:800; color:#0F172A;">Pilih Nama &amp; Warna Identitas Instruktur</h4>
+                <h4 style="font-size:14.5px; font-weight:800; color:#0F172A;">Pilih Nama Anda (Dari HP Masing-Masing)</h4>
               </div>
-              <p style="font-size:11.5px; color:#475569; margin-top:3px;">Klik nama Anda di bawah ini, lalu ketuk kotak waktu (Pagi / Siang / Sore / Malam) pada hari yang Anda sanggupi.</p>
+              <p style="font-size:11.5px; color:#475569; margin-top:3px;">Ketuk nama Anda di bawah ini, lalu pilih hari &amp; jam luang yang Anda sanggupi bertugas.</p>
             </div>
             <div style="width:100%; max-width:240px; position:relative;">
               <input type="text" id="jdw-search-instructor" oninput="jdwRenderInstructorSelector()" placeholder="🔍 Cari nama instruktur..." class="jdw-input" />
             </div>
           </div>
 
+          <!-- BANNER MODE AKTIF -->
           <div style="background:#0F172A; color:#ffffff; padding:10px 16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <span style="font-size:11px; text-transform:uppercase; letter-spacing:0.5px; color:#94A3B8; font-weight:700;">Mode Pengisian Aktif:</span>
+              <span style="font-size:11px; text-transform:uppercase; letter-spacing:0.5px; color:#94A3B8; font-weight:700;">Sedang Mengisi Sebagai:</span>
               <div id="jdw-active-instructor-pill" style="display:inline-flex; align-items:center; gap:6px; padding:4px 11px; border-radius:999px; font-size:12px; font-weight:800;"></div>
             </div>
-            <span style="font-size:11px; color:#CBD5E1;">Ketuk kotak shift di bawah untuk menambah / membatalkan kesanggupan</span>
+            <span style="font-size:11px; color:#CBD5E1;">Ketuk kotak waktu di bawah untuk menandai / membatalkan waktu luang</span>
           </div>
 
+          <!-- GRID 20 INSTRUKTUR -->
           <div id="jdw-instructor-grid" class="jdw-inst-grid"></div>
         </div>
 
+        <!-- STEP 2: MATRIKS JADWAL HARI & 4 SHIFT -->
         <div class="jdw-card" style="margin-bottom:0;">
           <div style="padding:14px 16px; border-bottom:1px solid #E2E8F0; background:#F8FAFC; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
             <div style="display:flex; align-items:center; gap:8px;">
               <span style="width:22px; height:22px; border-radius:50%; background:#7A0000; color:#ffffff; font-size:11px; font-weight:800; display:inline-flex; align-items:center; justify-content:center;">2</span>
               <div>
-                <h4 style="font-size:14.5px; font-weight:800; color:#0F172A;">Matriks Kesanggupan Waktu Bertugas</h4>
-                <p style="font-size:11.5px; color:#64748B;">Klik kotak waktu untuk menandai atau menghapus kesanggupan instruktur aktif.</p>
+                <h4 style="font-size:14.5px; font-weight:800; color:#0F172A;">Pilih Hari &amp; Shift Waktu Luang Anda</h4>
+                <p style="font-size:11.5px; color:#64748B;">Anda juga dapat langsung melihat siapa saja rekan instruktur yang sudah mengisi di tiap shift.</p>
               </div>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:8px;">
@@ -1752,7 +2077,7 @@
               </button>
               <button type="button" onclick="jdwSwitchTab('rekap')" class="jdw-btn jdw-btn-gold">
                 <i data-lucide="layout-list" style="width:14px; height:14px;"></i>
-                <span>Lihat Rekap Bertugas</span>
+                <span>Lihat Rekap Lengkap</span>
               </button>
             </div>
           </div>
@@ -1761,13 +2086,16 @@
         </div>
       </div>
 
-      <!-- VIEW 2: REKAP & FILTER JADWAL BERTUGAS -->
+      <!-- ============================================================= -->
+      <!-- VIEW 2: REKAP & FILTER JADWAL BERTUGAS                        -->
+      <!-- ============================================================= -->
       <div id="jdw-view-rekap" style="display:none;">
+        <!-- PANEL FILTER & EKSPOR -->
         <div class="jdw-card" style="padding:16px;">
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; border-bottom:1px solid #F1F5F9; padding-bottom:12px; margin-bottom:14px;">
             <div>
-              <h4 style="font-size:15px; font-weight:800; color:#0F172A;">📋 Rekapitulasi Instruktur Bertugas per Hari &amp; Waktu</h4>
-              <p style="font-size:12px; color:#64748B; margin-top:2px;">Hasil input jadwal tampil secara publik untuk seluruh pengunjung web dan instruktur.</p>
+              <h4 style="font-size:15px; font-weight:800; color:#0F172A;">📋 Rekap Waktu Luang &amp; Jadwal Bertugas Instruktur</h4>
+              <p style="font-size:12px; color:#64748B; margin-top:2px;">Menampilkan gabungan pengisian dari seluruh HP instruktur per hari, per waktu shift, dan per individu.</p>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:6px;">
               <button type="button" onclick="jdwCopyWhatsAppSummary()" class="jdw-btn jdw-btn-emerald">
@@ -1790,6 +2118,10 @@
             </div>
           </div>
 
+          <!-- RINGKASAN PARTISIPASI PENGISIAN -->
+          <div id="jdw-participation-banner" style="background:#FFFDF9; border:1px solid #FDE68A; border-radius:10px; padding:10px 12px; margin-bottom:14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; font-size:12px;"></div>
+
+          <!-- FILTER CONTROLS -->
           <div class="pid-grid-3">
             <div>
               <label style="display:block; font-size:10.5px; font-weight:800; text-transform:uppercase; color:#64748B; margin-bottom:4px;">Filter Hari Pelatihan</label>
@@ -1816,20 +2148,33 @@
           </div>
         </div>
 
+        <!-- TABEL MATRIKS RINGKAS LINTAS HARI & SHIFT (SIAPA LUANG KAPAN) -->
+        <div class="jdw-card">
+          <div style="padding:13px 16px; border-bottom:1px solid #E2E8F0; background:#F8FAFC; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+            <div>
+              <h4 style="font-size:14.5px; font-weight:800; color:#7A0000;">🗂️ Peta Visual Waktu Luang 20 Instruktur (Lintas Hari)</h4>
+              <p style="font-size:11.5px; color:#64748B;">Geser tabel ke samping pada layar HP untuk melihat keseluruhan ketersediaan waktu setiap instruktur (PG=Pagi, SG=Siang, SR=Sore, ML=Malam).</p>
+            </div>
+          </div>
+          <div id="jdw-visual-matrix-wrap" style="overflow-x:auto; padding:12px;"></div>
+        </div>
+
+        <!-- OUTPUT REKAP PER HARI & SHIFT -->
         <div id="jdw-rekap-cards-container"></div>
 
+        <!-- RINCIAN WAKTU LUANG PER MASING-MASING INSTRUKTUR -->
         <div class="jdw-card" style="margin-bottom:0;">
           <div style="padding:14px 16px; border-bottom:1px solid #E2E8F0; background:#F8FAFC; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
             <div>
-              <h4 style="font-size:14.5px; font-weight:800; color:#0F172A;">📊 Rekap Total Kesanggupan per Instruktur</h4>
-              <p style="font-size:11.5px; color:#64748B;">Memantau pemerataan jumlah sesi bertugas dari seluruh 20 instruktur.</p>
+              <h4 style="font-size:14.5px; font-weight:800; color:#0F172A;">👤 Rincian Waktu Luang per Masing-Masing Instruktur</h4>
+              <p style="font-size:11.5px; color:#64748B;">Menampilkan daftar hari dan shift spesifik yang telah diisi oleh tiap instruktur dari HP mereka.</p>
             </div>
             <button type="button" onclick="jdwConfirmResetAll()" class="jdw-btn jdw-btn-danger">
               <i data-lucide="rotate-ccw" style="width:13px; height:13px;"></i>
               <span>Reset Semua Jadwal</span>
             </button>
           </div>
-          <div id="jdw-instructor-stats-grid" class="pid-grid-4" style="padding:14px;"></div>
+          <div id="jdw-instructor-stats-grid" class="pid-grid-2" style="padding:14px;"></div>
         </div>
       </div>
 
@@ -1845,61 +2190,48 @@
 </div>
 
 <script>
-  window.toggleDrawer = function() {
-    var d = document.getElementById('pid-drawer');
-    var o = document.getElementById('pid-overlay');
-    if (d) d.classList.toggle('open');
-    if (o) o.classList.toggle('open');
-  };
-
-  window.openPage = function(pageId, labelText, btnEl) {
+  function toggleDrawer() {
+    document.getElementById('pid-drawer').classList.toggle('open');
+    document.getElementById('pid-overlay').classList.toggle('open');
+  }
+  function openPage(pageId, labelText, btnEl) {
     var pages = document.querySelectorAll('.pid-page');
     for (var i = 0; i < pages.length; i++) { pages[i].classList.remove('active'); }
-    var target = document.getElementById(pageId);
-    if (target) target.classList.add('active');
+    document.getElementById(pageId).classList.add('active');
     var menuItems = document.querySelectorAll('.pid-menu-item');
     for (var j = 0; j < menuItems.length; j++) { menuItems[j].classList.remove('active'); }
     if (btnEl) { btnEl.classList.add('active'); }
-    var lbl = document.getElementById('current-page-label');
-    if (lbl) lbl.textContent = labelText;
-    window.toggleDrawer();
+    document.getElementById('current-page-label').textContent = labelText;
+    toggleDrawer();
     if (window.lucide && typeof window.lucide.createIcons === 'function') { window.lucide.createIcons(); }
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  window.openPageById = function(pageId, labelText) {
+  }
+  function openPageById(pageId, labelText) {
     var pages = document.querySelectorAll('.pid-page');
     for (var i = 0; i < pages.length; i++) { pages[i].classList.remove('active'); }
-    var target = document.getElementById(pageId);
-    if (target) target.classList.add('active');
+    document.getElementById(pageId).classList.add('active');
     var menuItems = document.querySelectorAll('.pid-menu-item');
     for (var j = 0; j < menuItems.length; j++) {
       menuItems[j].classList.remove('active');
-      var attr = menuItems[j].getAttribute('onclick') || '';
-      if (attr.indexOf(pageId) !== -1) { menuItems[j].classList.add('active'); }
+      if (menuItems[j].getAttribute('onclick').indexOf(pageId) !== -1) { menuItems[j].classList.add('active'); }
     }
-    var lbl = document.getElementById('current-page-label');
-    if (lbl) lbl.textContent = labelText;
+    document.getElementById('current-page-label').textContent = labelText;
     if (window.lucide && typeof window.lucide.createIcons === 'function') { window.lucide.createIcons(); }
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  window.openIotSub = function(subId, btnEl) {
+  }
+  function openIotSub(subId, btnEl) {
     var subs = document.querySelectorAll('.iot-subpage');
     for (var i = 0; i < subs.length; i++) { subs[i].classList.remove('active'); }
-    var target = document.getElementById(subId);
-    if (target) target.classList.add('active');
+    document.getElementById(subId).classList.add('active');
     var cards = document.querySelectorAll('.iot-menu-card');
     for (var j = 0; j < cards.length; j++) { cards[j].classList.remove('active'); }
     if (btnEl) { btnEl.classList.add('active'); }
-  };
-
-  window.toggleHpt = function(headerBtn) {
-    var body = headerBtn ? headerBtn.nextElementSibling : null;
-    if (body) body.classList.toggle('open');
-  };
-
-  window.openSimSub = function(subId, btnEl) {
+  }
+  function toggleHpt(headerBtn) {
+    var body = headerBtn.nextElementSibling;
+    body.classList.toggle('open');
+  }
+  function openSimSub(subId, btnEl) {
     var subs = document.querySelectorAll('.sim-subpage');
     for (var i = 0; i < subs.length; i++) {
       subs[i].classList.remove('active');
@@ -1916,9 +2248,8 @@
       for (var j = 0; j < cards.length; j++) { cards[j].classList.remove('active'); }
     }
     if (btnEl) { btnEl.classList.add('active'); }
-  };
-
-  window.pidDay = function(btnEl, dayId) {
+  }
+  function pidDay(btnEl, dayId) {
     var panels = document.querySelectorAll('.pid-panel');
     for (var i = 0; i < panels.length; i++) { panels[i].classList.remove('active'); }
     var target = document.getElementById(dayId);
@@ -1926,495 +2257,925 @@
     var tabs = document.querySelectorAll('.pid-tab-btn');
     for (var j = 0; j < tabs.length; j++) { tabs[j].classList.remove('active'); }
     if (btnEl) { btnEl.classList.add('active'); }
+  }
+
+  // =========================================================================
+  // LOGIKA JADWAL BERTUGAS & WAKTU LUANG INSTRUKTUR - AUTO-MERGE CLOUD SYNC
+  // =========================================================================
+  const JDW_INSTRUCTORS = [
+    { id: 1,  name: "Jullyo Fredi Bobic",            bg: "#800020", lightBg: "#fdf2f4", border: "#f4a8b8" },
+    { id: 2,  name: "Nasrum Minallah",               bg: "#b45309", lightBg: "#fffbeb", border: "#fcd34d" },
+    { id: 3,  name: "Muhammad Bimo Wijoyo",          bg: "#1d4ed8", lightBg: "#eff6ff", border: "#93c5fd" },
+    { id: 4,  name: "Itsna Aprilia Nur",             bg: "#be185d", lightBg: "#fdf2f8", border: "#f9a8d4" },
+    { id: 5,  name: "Nuris Ersa Fiqliyah",           bg: "#047857", lightBg: "#ecfdf5", border: "#6ee7b7" },
+    { id: 6,  name: "Arina Maziza",                  bg: "#6d28d9", lightBg: "#f5f3ff", border: "#c4b5fd" },
+    { id: 7,  name: "Muhammad Iqbal Bagus Syaputra", bg: "#0e7490", lightBg: "#ecfeff", border: "#67e8f9" },
+    { id: 8,  name: "Ekky Nur Arvia Fahma",          bg: "#c2410c", lightBg: "#fff7ed", border: "#fdba74" },
+    { id: 9,  name: "Septi Nur Azizah",              bg: "#a21caf", lightBg: "#fdf4ff", border: "#f0abfc" },
+    { id: 10, name: "Hudzaifa Anaufal Qudus",        bg: "#15803d", lightBg: "#f0fdf4", border: "#86efac" },
+    { id: 11, name: "Shelbi Aisyah",                 bg: "#e11d48", lightBg: "#fff1f2", border: "#fda4af" },
+    { id: 12, name: "Nirzam Fahruh Irgy Al Hafidz",  bg: "#3730a3", lightBg: "#eef2ff", border: "#a5b4fc" },
+    { id: 13, name: "Muhammad Rifqi Ferdiansyah",    bg: "#0f766e", lightBg: "#f0fdfa", border: "#5eead4" },
+    { id: 14, name: "Muhammad Sayyid Mushaddaq",     bg: "#4d7c0f", lightBg: "#f7fee7", border: "#bef264" },
+    { id: 15, name: "Amizy Nova Airu A. K.",         bg: "#9333ea", lightBg: "#faf5ff", border: "#d8b4fe" },
+    { id: 16, name: "Gastiadirrijal Raja",           bg: "#0369a1", lightBg: "#f0f9ff", border: "#7dd3fc" },
+    { id: 17, name: "Muhammad Galang Maulana",       bg: "#9a3412", lightBg: "#fff7ed", border: "#fed7aa" },
+    { id: 18, name: "M. Nadlil Pratama",             bg: "#334155", lightBg: "#f8fafc", border: "#cbd5e1" },
+    { id: 19, name: "M. Danis Benevolensa",          bg: "#4338ca", lightBg: "#eef2ff", border: "#c7d2fe" },
+    { id: 20, name: "Adi Swandana E. P.",            bg: "#ca8a04", lightBg: "#fefce8", border: "#fde047" }
+  ];
+
+  const JDW_SHIFTS = [
+    { key: "pagi",  label: "Pagi",  short: "PG", time: "03.00–08.00", badgeBg: "#FEF3C7", badgeColor: "#92400E" },
+    { key: "siang", label: "Siang", short: "SG", time: "08.00–13.00", badgeBg: "#E0F2FE", badgeColor: "#075985" },
+    { key: "sore",  label: "Sore",  short: "SR", time: "13.00–19.00", badgeBg: "#FFEDD5", badgeColor: "#9A3412" },
+    { key: "malam", label: "Malam", short: "ML", time: "19.00–03.00", badgeBg: "#E0E7FF", badgeColor: "#3730A3" }
+  ];
+
+  const JDW_STORAGE_KEY = "pidsby2026_instructor_schedule_v3";
+  const JDW_SYNC_URL = "https://kvdb.io/A9xP3mK7vR2nL8wQ5tJ4bY/pidsby2026-jadwal-merge-v3";
+
+  const JDW_DEFAULT_DAYS = [
+    { id: "day-1", title: "Hari ke-1 (Rabu, 2 Des)", subtitle: "Check-in, Opening & Materi 1" },
+    { id: "day-2", title: "Hari ke-2 (Kamis, 3 Des)", subtitle: "Materi 2–4 & Simulasi Blok 1" },
+    { id: "day-3", title: "Hari ke-3 (Jumat, 4 Des)", subtitle: "Materi 5–7 & Simulasi Blok 2–3" },
+    { id: "day-4", title: "Hari ke-4 (Sabtu, 5 Des)", subtitle: "Microteaching DAD Mini & Simulasi Blok 4" },
+    { id: "day-5", title: "Hari ke-5 (Minggu, 6 Des)", subtitle: "Grand Design, RTL Kolektif & Closing" }
+  ];
+
+  // Struktur byInstructor menyimpan data per ID instruktur agar tidak saling menimpa antar HP:
+  // { [instructorId]: { slots: ["day-1|pagi", "day-2|malam"], updatedAt: 1733180000 } }
+  let jdwState = {
+    selectedInstructorId: 1,
+    days: JSON.parse(JSON.stringify(JDW_DEFAULT_DAYS)),
+    byInstructor: {},
+    assignments: {},
+    daysUpdatedAt: 0
   };
 
-  // =========================================================================
-  // LOGIKA JADWAL BERTUGAS INSTRUKTUR (PIDSBY2026) — PUBLIC SHARED SYNC
-  // =========================================================================
-  (function() {
-    var JDW_INSTRUCTORS = [
-      { id: 1,  name: "Jullyo Fredi Bobic",            bg: "#800020", lightBg: "#fdf2f4" },
-      { id: 2,  name: "Nasrum Minallah",               bg: "#b45309", lightBg: "#fffbeb" },
-      { id: 3,  name: "Muhammad Bimo Wijoyo",          bg: "#1d4ed8", lightBg: "#eff6ff" },
-      { id: 4,  name: "Itsna Aprilia Nur",             bg: "#be185d", lightBg: "#fdf2f8" },
-      { id: 5,  name: "Nuris Ersa Fiqliyah",           bg: "#047857", lightBg: "#ecfdf5" },
-      { id: 6,  name: "Arina Maziza",                  bg: "#6d28d9", lightBg: "#f5f3ff" },
-      { id: 7,  name: "Muhammad Iqbal Bagus Syaputra", bg: "#0e7490", lightBg: "#ecfeff" },
-      { id: 8,  name: "Ekky Nur Arvia Fahma",          bg: "#c2410c", lightBg: "#fff7ed" },
-      { id: 9,  name: "Septi Nur Azizah",              bg: "#a21caf", lightBg: "#fdf4ff" },
-      { id: 10, name: "Hudzaifa Anaufal Qudus",        bg: "#15803d", lightBg: "#f0fdf4" },
-      { id: 11, name: "Shelbi Aisyah",                 bg: "#e11d48", lightBg: "#fff1f2" },
-      { id: 12, name: "Nirzam Fahruh Irgy Al Hafidz",  bg: "#3730a3", lightBg: "#eef2ff" },
-      { id: 13, name: "Muhammad Rifqi Ferdiansyah",    bg: "#0f766e", lightBg: "#f0fdfa" },
-      { id: 14, name: "Muhammad Sayyid Mushaddaq",     bg: "#4d7c0f", lightBg: "#f7fee7" },
-      { id: 15, name: "Amizy Nova Airu A. K.",         bg: "#9333ea", lightBg: "#faf5ff" },
-      { id: 16, name: "Gastiadirrijal Raja",           bg: "#0369a1", lightBg: "#f0f9ff" },
-      { id: 17, name: "Muhammad Galang Maulana",       bg: "#9a3412", lightBg: "#fff7ed" },
-      { id: 18, name: "M. Nadlil Pratama",             bg: "#334155", lightBg: "#f8fafc" },
-      { id: 19, name: "M. Danis Benevolensa",          bg: "#4338ca", lightBg: "#eef2ff" },
-      { id: 20, name: "Adi Swandana E. P.",            bg: "#ca8a04", lightBg: "#fefce8" }
-    ];
+  let jdwIsSyncing = false;
+  let jdwPollTimer = null;
 
-    var JDW_SHIFTS = [
-      { key: "pagi",  label: "Pagi",  time: "03.00–08.00", badgeBg: "#FEF3C7", badgeColor: "#92400E" },
-      { key: "siang", label: "Siang", time: "08.00–13.00", badgeBg: "#E0F2FE", badgeColor: "#075985" },
-      { key: "sore",  label: "Sore",  time: "13.00–19.00", badgeBg: "#FFEDD5", badgeColor: "#9A3412" },
-      { key: "malam", label: "Malam", time: "19.00–03.00", badgeBg: "#E0E7FF", badgeColor: "#3730A3" }
-    ];
+  function jdwSetSyncStatus(status, text) {
+    var el = document.getElementById("jdw-sync-status");
+    if (!el) return;
+    if (status === "syncing") {
+      el.style.background = "#FEF3C7";
+      el.style.color = "#92400E";
+      el.style.borderColor = "#FDE68A";
+      el.innerHTML = "🔄 " + (text || "Menyinkronkan antar gawai...");
+    } else if (status === "online") {
+      el.style.background = "#DCFCE7";
+      el.style.color = "#166534";
+      el.style.borderColor = "#86EFAC";
+      el.innerHTML = "☁️ " + (text || "Tersinkron Live (Semua HP)");
+    } else {
+      el.style.background = "#FEE2E2";
+      el.style.color = "#991B1B";
+      el.style.borderColor = "#FECACA";
+      el.innerHTML = "⚠️ " + (text || "Mode Lokal (Cek Koneksi Internet)");
+    }
+  }
 
-    var JDW_STORAGE_KEY = "pidsby2026_instructor_schedule_public_v5";
-    // Endpoint publik Key-Value tanpa login agar semua pengunjung web dapat membaca & menulis rekap secara bersama
-    var JDW_PUBLIC_API = "https://kvdb.io/A2x9P4kLm8Q7wRzN3vB6tY/pidsby2026_jadwal_instruktur_v1";
+  function jdwRebuildAssignmentsFromByInstructor() {
+    var map = {};
+    jdwState.days.forEach(function(day) {
+      map[day.id] = { pagi: [], siang: [], sore: [], malam: [] };
+    });
 
-    var JDW_DEFAULT_DAYS = [
-      { id: "day-1", title: "Hari ke-1 (Rabu, 2 Des)", subtitle: "Check-in, Opening & Materi 1" },
-      { id: "day-2", title: "Hari ke-2 (Kamis, 3 Des)", subtitle: "Materi 2–4 & Simulasi Blok 1" },
-      { id: "day-3", title: "Hari ke-3 (Jumat, 4 Des)", subtitle: "Materi 5–7 & Simulasi Blok 2–3" },
-      { id: "day-4", title: "Hari ke-4 (Sabtu, 5 Des)", subtitle: "Microteaching DAD Mini & Simulasi Blok 4" },
-      { id: "day-5", title: "Hari ke-5 (Minggu, 6 Des)", subtitle: "Grand Design, RTL Kolektif & Closing" }
-    ];
+    JDW_INSTRUCTORS.forEach(function(inst) {
+      var rec = jdwState.byInstructor[String(inst.id)];
+      if (rec && Array.isArray(rec.slots)) {
+        rec.slots.forEach(function(token) {
+          var parts = String(token).split("|");
+          var dId = parts[0];
+          var sKey = parts[1];
+          if (map[dId] && Array.isArray(map[dId][sKey])) {
+            if (map[dId][sKey].indexOf(inst.id) === -1) {
+              map[dId][sKey].push(inst.id);
+            }
+          }
+        });
+      }
+    });
 
-    var jdwState = {
-      selectedInstructorId: 1,
-      days: JSON.parse(JSON.stringify(JDW_DEFAULT_DAYS)),
-      assignments: {},
-      slotOps: {},
-      dayOps: {}
-    };
+    jdwState.assignments = map;
+  }
 
-    var jdwModalConfirmCallback = null;
-    var jdwIsSyncing = false;
-    var jdwPendingPush = false;
+  function jdwMergeRemotePayload(remote) {
+    if (!remote || typeof remote !== "object") return false;
+    var hasChanges = false;
 
-    function jdwSetSyncStatus(status, text) {
-      var el = document.getElementById("jdw-sync-status");
-      if (!el) return;
-      if (status === "syncing") {
-        el.style.background = "#FEF3C7";
-        el.style.color = "#92400E";
-        el.style.borderColor = "#FDE68A";
-        el.innerHTML = "🔄 " + (text || "Menyinkronkan data publik...");
-      } else if (status === "online") {
-        el.style.background = "#DCFCE7";
-        el.style.color = "#166534";
-        el.style.borderColor = "#86EFAC";
-        el.innerHTML = "🟢 " + (text || "Rekap Publik Aktif (Semua Pengunjung)");
-      } else {
-        el.style.background = "#FEF3C7";
-        el.style.color = "#92400E";
-        el.style.borderColor = "#FDE68A";
-        el.innerHTML = "💾 " + (text || "Tersimpan Lokal (Menunggu Koneksi)");
+    if (Array.isArray(remote.days) && remote.days.length > 0) {
+      var remoteDaysTime = Number(remote.daysUpdatedAt || 0);
+      if (remoteDaysTime > jdwState.daysUpdatedAt) {
+        jdwState.days = remote.days;
+        jdwState.daysUpdatedAt = remoteDaysTime;
+        hasChanges = true;
       }
     }
 
-    function jdwRebuildFromOps() {
-      var dayMap = {};
-      JDW_DEFAULT_DAYS.forEach(function(d, idx) {
-        dayMap[d.id] = {
-          id: d.id,
-          title: d.title,
-          subtitle: d.subtitle,
-          order: idx + 1,
-          deleted: false,
-          ts: 0
-        };
-      });
+    if (remote.byInstructor && typeof remote.byInstructor === "object") {
+      Object.keys(remote.byInstructor).forEach(function(instKey) {
+        var rItem = remote.byInstructor[instKey];
+        var lItem = jdwState.byInstructor[instKey];
+        if (!rItem || !Array.isArray(rItem.slots)) return;
 
-      Object.keys(jdwState.dayOps).forEach(function(dayId) {
-        var op = jdwState.dayOps[dayId];
-        if (!op) return;
-        if (!dayMap[dayId]) {
-          dayMap[dayId] = {
-            id: dayId,
-            title: op.title || dayId,
-            subtitle: op.subtitle || "",
-            order: op.order || 99,
-            deleted: !!op.deleted,
-            ts: op.ts || 0
+        var rTime = Number(rItem.updatedAt || 0);
+        var lTime = lItem ? Number(lItem.updatedAt || 0) : -1;
+
+        if (rTime > lTime) {
+          jdwState.byInstructor[instKey] = {
+            slots: rItem.slots.slice(),
+            updatedAt: rTime
           };
-        } else if ((op.ts || 0) >= (dayMap[dayId].ts || 0)) {
-          if (op.title) dayMap[dayId].title = op.title;
-          if (typeof op.subtitle === "string") dayMap[dayId].subtitle = op.subtitle;
-          if (typeof op.deleted === "boolean") dayMap[dayId].deleted = op.deleted;
-          if (op.order) dayMap[dayId].order = op.order;
-          dayMap[dayId].ts = op.ts || 0;
+          hasChanges = true;
         }
       });
-
-      var activeDays = Object.keys(dayMap)
-        .map(function(k) { return dayMap[k]; })
-        .filter(function(d) { return !d.deleted; })
-        .sort(function(a, b) { return (a.order - b.order) || String(a.id).localeCompare(String(b.id)); });
-
-      if (activeDays.length === 0) {
-        activeDays = JSON.parse(JSON.stringify(JDW_DEFAULT_DAYS));
-      }
-      jdwState.days = activeDays;
-
-      var newAssignments = {};
-      jdwState.days.forEach(function(d) {
-        newAssignments[d.id] = { pagi: [], siang: [], sore: [], malam: [] };
-      });
-
-      var sortedSlotKeys = Object.keys(jdwState.slotOps).sort(function(a, b) {
-        return (jdwState.slotOps[a].ts || 0) - (jdwState.slotOps[b].ts || 0);
-      });
-
-      sortedSlotKeys.forEach(function(key) {
-        var op = jdwState.slotOps[key];
-        if (!op || !op.active) return;
-        var parts = key.split("__");
-        if (parts.length !== 3) return;
-        var dayId = parts[0];
-        var shiftKey = parts[1];
-        var instId = Number(parts[2]);
-        if (newAssignments[dayId] && Array.isArray(newAssignments[dayId][shiftKey])) {
-          if (newAssignments[dayId][shiftKey].indexOf(instId) === -1) {
-            newAssignments[dayId][shiftKey].push(instId);
-          }
-        }
-      });
-
-      jdwState.assignments = newAssignments;
     }
 
-    function jdwLoadLocalCache() {
+    jdwRebuildAssignmentsFromByInstructor();
+    return hasChanges;
+  }
+
+  function jdwLoadLocalCache() {
+    try {
+      const saved = localStorage.getItem(JDW_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && Array.isArray(parsed.days) && parsed.days.length > 0) {
+          jdwState.days = parsed.days;
+        }
+        if (parsed && typeof parsed.byInstructor === "object" && parsed.byInstructor !== null) {
+          jdwState.byInstructor = parsed.byInstructor;
+        }
+        if (parsed && parsed.selectedInstructorId) {
+          jdwState.selectedInstructorId = parsed.selectedInstructorId;
+        }
+        if (parsed && parsed.daysUpdatedAt) {
+          jdwState.daysUpdatedAt = parsed.daysUpdatedAt;
+        }
+      }
+    } catch (e) {
+      console.error("Gagal memuat cache lokal:", e);
+    }
+    jdwRebuildAssignmentsFromByInstructor();
+  }
+
+  function jdwSaveLocalCache() {
+    try {
+      localStorage.setItem(JDW_STORAGE_KEY, JSON.stringify({
+        selectedInstructorId: jdwState.selectedInstructorId,
+        days: jdwState.days,
+        byInstructor: jdwState.byInstructor,
+        daysUpdatedAt: jdwState.daysUpdatedAt
+      }));
+    } catch (e) {
+      console.error("Gagal menyimpan cache lokal:", e);
+    }
+  }
+
+  async function jdwFetchCloudState(silent) {
+    if (jdwIsSyncing) return;
+    jdwIsSyncing = true;
+    if (!silent) jdwSetSyncStatus("syncing", "Mengambil data terbaru dari semua HP...");
+    try {
+      const res = await fetch(JDW_SYNC_URL + "?t=" + Date.now(), {
+        method: "GET",
+        cache: "no-store"
+      });
+      if (res.ok) {
+        const text = await res.text();
+        if (text && text.trim().startsWith("{")) {
+          const remote = JSON.parse(text);
+          const changed = jdwMergeRemotePayload(remote);
+          jdwSaveLocalCache();
+          if (changed) {
+            jdwRefreshAllViews();
+          }
+          var needPushBack = false;
+          Object.keys(jdwState.byInstructor).forEach(function(k) {
+            var lT = Number((jdwState.byInstructor[k] && jdwState.byInstructor[k].updatedAt) || 0);
+            var rT = Number((remote.byInstructor && remote.byInstructor[k] && remote.byInstructor[k].updatedAt) || 0);
+            if (lT > rT) needPushBack = true;
+          });
+          if (needPushBack) {
+            await jdwPushMergedCloudState();
+          }
+        } else if (Object.keys(jdwState.byInstructor).length > 0) {
+          await jdwPushMergedCloudState();
+        }
+        const nowStr = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        jdwSetSyncStatus("online", "Live Sync Aktif • " + nowStr);
+      } else if (res.status === 404) {
+        if (Object.keys(jdwState.byInstructor).length > 0) {
+          await jdwPushMergedCloudState();
+        }
+        jdwSetSyncStatus("online", "Live Sync Siap (Semua HP)");
+      } else {
+        jdwSetSyncStatus("offline", "Gangguan server sync (" + res.status + ")");
+      }
+    } catch (err) {
+      jdwSetSyncStatus("offline", "Mode Offline / Koneksi lambat");
+    } finally {
+      jdwIsSyncing = false;
+    }
+  }
+
+  async function jdwPushMergedCloudState() {
+    jdwSetSyncStatus("syncing", "Menyimpan & menggabungkan data...");
+    try {
       try {
-        var saved = localStorage.getItem(JDW_STORAGE_KEY);
-        if (saved) {
-          var parsed = JSON.parse(saved);
-          if (parsed && parsed.selectedInstructorId) jdwState.selectedInstructorId = parsed.selectedInstructorId;
-          if (parsed && typeof parsed.slotOps === "object" && parsed.slotOps !== null) jdwState.slotOps = parsed.slotOps;
-          if (parsed && typeof parsed.dayOps === "object" && parsed.dayOps !== null) jdwState.dayOps = parsed.dayOps;
+        const checkRes = await fetch(JDW_SYNC_URL + "?t=" + Date.now(), { method: "GET", cache: "no-store" });
+        if (checkRes.ok) {
+          const txt = await checkRes.text();
+          if (txt && txt.trim().startsWith("{")) {
+            jdwMergeRemotePayload(JSON.parse(txt));
+          }
         }
       } catch (e) {}
-      jdwRebuildFromOps();
+
+      const payload = JSON.stringify({
+        days: jdwState.days,
+        daysUpdatedAt: jdwState.daysUpdatedAt,
+        byInstructor: jdwState.byInstructor
+      });
+
+      const res = await fetch(JDW_SYNC_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=UTF-8" },
+        body: payload
+      });
+
+      if (res.ok) {
+        jdwSaveLocalCache();
+        const nowStr = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        jdwSetSyncStatus("online", "Tersimpan & Tergabung Live • " + nowStr);
+      } else {
+        jdwSetSyncStatus("offline", "Gagal unggah ke server");
+      }
+    } catch (err) {
+      jdwSetSyncStatus("offline", "Tersimpan di HP (Offline)");
+    }
+  }
+
+  function jdwGetInstructorById(id) {
+    return JDW_INSTRUCTORS.find(function(inst) { return inst.id === Number(id); }) || JDW_INSTRUCTORS[0];
+  }
+
+  function jdwGetInitials(name) {
+    var parts = name.replace(/\./g, "").trim().split(/\s+/);
+    if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+    return (parts[0][0] + parts[1][0]).toUpperCase();
+  }
+
+  function jdwShowToast(message) {
+    var container = document.getElementById("jdw-toast-container");
+    if (!container) return;
+    var toast = document.createElement("div");
+    toast.className = "jdw-toast";
+    toast.innerHTML = '<span>' + message + '</span><button type="button" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94A3B8;font-weight:800;cursor:pointer;">✕</button>';
+    container.appendChild(toast);
+    setTimeout(function() {
+      if (toast.parentElement) toast.remove();
+    }, 3000);
+  }
+
+  var jdwModalConfirmCallback = null;
+
+  function jdwOpenModal(opts) {
+    var modal = document.getElementById("jdw-custom-modal");
+    document.getElementById("jdw-modal-title").textContent = opts.title || "Konfirmasi";
+    document.getElementById("jdw-modal-desc").textContent = opts.desc || "";
+
+    var inputWrap = document.getElementById("jdw-modal-input-wrap");
+    var inputEl = document.getElementById("jdw-modal-input");
+    if (opts.showInput) {
+      inputWrap.style.display = "block";
+      document.getElementById("jdw-modal-input-label").textContent = opts.inputLabel || "Input";
+      inputEl.placeholder = opts.inputPlaceholder || "";
+      inputEl.value = opts.inputValue || "";
+    } else {
+      inputWrap.style.display = "none";
     }
 
-    function jdwSaveLocalCache() {
-      try {
-        localStorage.setItem(JDW_STORAGE_KEY, JSON.stringify({
-          selectedInstructorId: jdwState.selectedInstructorId,
-          slotOps: jdwState.slotOps,
-          dayOps: jdwState.dayOps
-        }));
-      } catch (e) {}
+    var confirmBtn = document.getElementById("jdw-modal-confirm");
+    confirmBtn.textContent = opts.confirmText || "Simpan";
+    confirmBtn.className = opts.isDanger ? "jdw-btn jdw-btn-danger" : "jdw-btn jdw-btn-maroon";
+
+    jdwModalConfirmCallback = opts.onConfirm;
+    modal.classList.add("open");
+    if (opts.showInput) setTimeout(function() { inputEl.focus(); }, 50);
+  }
+
+  function jdwCloseModal() {
+    var modal = document.getElementById("jdw-custom-modal");
+    modal.classList.remove("open");
+    jdwModalConfirmCallback = null;
+  }
+
+  document.getElementById("jdw-modal-cancel").addEventListener("click", jdwCloseModal);
+  document.getElementById("jdw-modal-confirm").addEventListener("click", function() {
+    var val = document.getElementById("jdw-modal-input").value.trim();
+    if (jdwModalConfirmCallback) jdwModalConfirmCallback(val);
+    jdwCloseModal();
+  });
+
+  function jdwSwitchTab(tabName) {
+    var viewInput = document.getElementById("jdw-view-input");
+    var viewRekap = document.getElementById("jdw-view-rekap");
+    var btnInput = document.getElementById("jdw-tab-btn-input");
+    var btnRekap = document.getElementById("jdw-tab-btn-rekap");
+
+    if (tabName === "input") {
+      viewInput.style.display = "block";
+      viewRekap.style.display = "none";
+      btnInput.classList.add("active");
+      btnRekap.classList.remove("active");
+      jdwRenderScheduleMatrix();
+    } else {
+      viewInput.style.display = "none";
+      viewRekap.style.display = "block";
+      btnRekap.classList.add("active");
+      btnInput.classList.remove("active");
+      jdwPopulateFilterOptions();
+      jdwRenderRekapView();
+    }
+    jdwFetchCloudState(true);
+    if (window.lucide) lucide.createIcons();
+  }
+
+  function jdwSelectInstructor(id) {
+    jdwState.selectedInstructorId = id;
+    jdwSaveLocalCache();
+    jdwRenderInstructorSelector();
+    jdwRenderScheduleMatrix();
+  }
+
+  function jdwGetInstructorSlots(instructorId) {
+    var rec = jdwState.byInstructor[String(instructorId)];
+    if (!rec || !Array.isArray(rec.slots)) return [];
+    var validDayIds = jdwState.days.map(function(d) { return d.id; });
+    return rec.slots.filter(function(tok) {
+      var dId = String(tok).split("|")[0];
+      return validDayIds.indexOf(dId) !== -1;
+    });
+  }
+
+  function jdwGetInstructorShiftCount(instructorId) {
+    return jdwGetInstructorSlots(instructorId).length;
+  }
+
+  function jdwUpdateTotalBadge() {
+    var total = 0;
+    JDW_INSTRUCTORS.forEach(function(inst) {
+      total += jdwGetInstructorShiftCount(inst.id);
+    });
+    var badge = document.getElementById("jdw-badge-total-slots");
+    if (badge) badge.textContent = total;
+  }
+
+  function jdwRefreshAllViews() {
+    jdwRebuildAssignmentsFromByInstructor();
+    jdwUpdateTotalBadge();
+    jdwRenderInstructorSelector();
+    jdwRenderScheduleMatrix();
+    if (document.getElementById("jdw-view-rekap").style.display !== "none") {
+      jdwPopulateFilterOptions();
+      jdwRenderRekapView();
+    }
+  }
+
+  function jdwRenderInstructorSelector() {
+    var grid = document.getElementById("jdw-instructor-grid");
+    var pill = document.getElementById("jdw-active-instructor-pill");
+    var query = (document.getElementById("jdw-search-instructor").value || "").toLowerCase().trim();
+    var activeInst = jdwGetInstructorById(jdwState.selectedInstructorId);
+    var activeCount = jdwGetInstructorShiftCount(activeInst.id);
+
+    pill.style.backgroundColor = activeInst.bg;
+    pill.style.color = "#ffffff";
+    pill.innerHTML = '<span style="background:rgba(255,255,255,0.22);padding:1px 6px;border-radius:999px;font-size:10px;">' + jdwGetInitials(activeInst.name) + '</span><span>' + activeInst.name + '</span><span style="opacity:0.85;font-size:10.5px;">(' + activeCount + ' waktu luang)</span>';
+
+    var filtered = JDW_INSTRUCTORS.filter(function(inst) {
+      return inst.name.toLowerCase().indexOf(query) !== -1;
+    });
+
+    if (filtered.length === 0) {
+      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:20px;font-size:12px;color:#64748B;">Tidak ada nama instruktur yang cocok dengan "' + query + '".</div>';
+      return;
     }
 
-    function jdwMergeRemotePayload(remote) {
-      if (!remote || typeof remote !== "object") return false;
-      var changed = false;
+    grid.innerHTML = filtered.map(function(inst) {
+      var isSelected = inst.id === jdwState.selectedInstructorId;
+      var count = jdwGetInstructorShiftCount(inst.id);
+      var styleAttr = isSelected
+        ? 'background:' + inst.lightBg + '; border-color:' + inst.bg + ';'
+        : '';
+      return '<button type="button" onclick="jdwSelectInstructor(' + inst.id + ')" class="jdw-inst-btn ' + (isSelected ? 'selected' : '') + '" style="' + styleAttr + '">' +
+        '<div style="display:flex;align-items:center;gap:8px;min-width:0;">' +
+          '<span class="jdw-avatar" style="background:' + inst.bg + ';">' + jdwGetInitials(inst.name) + '</span>' +
+          '<span style="font-size:11.5px;font-weight:700;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + inst.name + '</span>' +
+        '</div>' +
+        '<span style="font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;background:' + (count > 0 ? inst.bg : '#F1F5F9') + ';color:' + (count > 0 ? '#ffffff' : '#64748B') + ';flex-shrink:0;">' + count + '</span>' +
+      '</button>';
+    }).join("");
+  }
 
-      if (remote.slotOps && typeof remote.slotOps === "object") {
-        Object.keys(remote.slotOps).forEach(function(key) {
-          var rOp = remote.slotOps[key];
-          var lOp = jdwState.slotOps[key];
-          if (rOp && (!lOp || Number(rOp.ts || 0) > Number(lOp.ts || 0))) {
-            jdwState.slotOps[key] = { active: !!rOp.active, ts: Number(rOp.ts || 0) };
-            changed = true;
-          }
-        });
+  async function jdwToggleAssignment(dayId, shiftKey) {
+    var instId = jdwState.selectedInstructorId;
+    var instKey = String(instId);
+    var inst = jdwGetInstructorById(instId);
+    var token = dayId + "|" + shiftKey;
+
+    if (!jdwState.byInstructor[instKey]) {
+      jdwState.byInstructor[instKey] = { slots: [], updatedAt: Date.now() };
+    }
+
+    var slots = jdwState.byInstructor[instKey].slots;
+    var idx = slots.indexOf(token);
+    var dayObj = jdwState.days.find(function(d) { return d.id === dayId; });
+    var shiftObj = JDW_SHIFTS.find(function(s) { return s.key === shiftKey; });
+
+    if (idx === -1) {
+      slots.push(token);
+      jdwShowToast('✅ Waktu luang <strong>' + inst.name + '</strong> dicatat: ' + dayObj.title + ' (' + shiftObj.label + ')');
+    } else {
+      slots.splice(idx, 1);
+      jdwShowToast('🗑️ Waktu luang <strong>' + inst.name + '</strong> dihapus: ' + dayObj.title + ' (' + shiftObj.label + ')');
+    }
+
+    jdwState.byInstructor[instKey].updatedAt = Date.now();
+    jdwRebuildAssignmentsFromByInstructor();
+    jdwSaveLocalCache();
+    jdwUpdateTotalBadge();
+    jdwRenderInstructorSelector();
+    jdwRenderScheduleMatrix();
+
+    await jdwPushMergedCloudState();
+    jdwRefreshAllViews();
+  }
+
+  async function jdwRemoveSpecificInstructor(event, dayId, shiftKey, instId) {
+    event.stopPropagation();
+    var instKey = String(instId);
+    var token = dayId + "|" + shiftKey;
+    if (!jdwState.byInstructor[instKey]) return;
+
+    var slots = jdwState.byInstructor[instKey].slots;
+    var idx = slots.indexOf(token);
+    if (idx !== -1) {
+      var inst = jdwGetInstructorById(instId);
+      slots.splice(idx, 1);
+      jdwState.byInstructor[instKey].updatedAt = Date.now();
+      jdwRebuildAssignmentsFromByInstructor();
+      jdwSaveLocalCache();
+      jdwUpdateTotalBadge();
+      jdwRenderInstructorSelector();
+      jdwRenderScheduleMatrix();
+      jdwShowToast('🗑️ Waktu luang <strong>' + inst.name + '</strong> dihapus');
+      await jdwPushMergedCloudState();
+      jdwRefreshAllViews();
+    }
+  }
+
+  function jdwRenderScheduleMatrix() {
+    jdwRebuildAssignmentsFromByInstructor();
+    var container = document.getElementById("jdw-schedule-matrix-container");
+    var activeInst = jdwGetInstructorById(jdwState.selectedInstructorId);
+
+    container.innerHTML = jdwState.days.map(function(day, index) {
+      var dayAssignments = jdwState.assignments[day.id] || { pagi: [], siang: [], sore: [], malam: [] };
+      var dayTotalCount = JDW_SHIFTS.reduce(function(acc, s) { return acc + dayAssignments[s.key].length; }, 0);
+
+      var slotsHtml = JDW_SHIFTS.map(function(shift) {
+        var assignedIds = dayAssignments[shift.key] || [];
+        var isActiveAssigned = assignedIds.indexOf(activeInst.id) !== -1;
+        var cardStyle = isActiveAssigned
+          ? 'border-color:' + activeInst.bg + '; background:' + activeInst.lightBg + ';'
+          : '';
+
+        var chipsHtml = assignedIds.length === 0
+          ? '<div style="font-size:11px;color:#94A3B8;font-style:italic;padding:6px 0;">Belum ada yang mengisi</div>'
+          : '<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;">' + assignedIds.map(function(id) {
+              var inst = jdwGetInstructorById(id);
+              return '<span class="jdw-chip" style="background:' + inst.bg + ';">' +
+                '<span>' + inst.name + '</span>' +
+                '<button type="button" class="jdw-chip-remove" onclick="jdwRemoveSpecificInstructor(event, \'' + day.id + '\', \'' + shift.key + '\', ' + inst.id + ')" title="Hapus">✕</button>' +
+              '</span>';
+            }).join("") + '</div>';
+
+        return '<div onclick="jdwToggleAssignment(\'' + day.id + '\', \'' + shift.key + '\')" class="jdw-slot-card ' + (isActiveAssigned ? 'has-active' : '') + '" style="' + cardStyle + '">' +
+          '<div>' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:4px;">' +
+              '<span style="background:' + shift.badgeBg + ';color:' + shift.badgeColor + ';padding:2px 7px;border-radius:6px;font-size:11px;font-weight:800;">' + shift.label + '</span>' +
+              '<span style="font-size:10.5px;color:#64748B;font-weight:700;">' + shift.time + '</span>' +
+            '</div>' +
+            chipsHtml +
+          '</div>' +
+          '<div style="margin-top:8px;padding-top:6px;border-top:1px dashed #E2E8F0;font-size:10.5px;font-weight:700;color:' + (isActiveAssigned ? activeInst.bg : '#64748B') + ';">' +
+            (isActiveAssigned ? '✓ Luang (' + activeInst.name.split(" ")[0] + ')' : '+ Tandai saya luang (' + assignedIds.length + ' org)') +
+          '</div>' +
+        '</div>';
+      }).join("");
+
+      var deleteDayBtn = jdwState.days.length > 1
+        ? '<button type="button" onclick="jdwConfirmDeleteDay(\'' + day.id + '\')" class="jdw-btn jdw-btn-danger" style="padding:4px 8px;font-size:10.5px;">Hapus</button>'
+        : '';
+
+      return '<div class="jdw-day-box">' +
+        '<div class="jdw-day-head">' +
+          '<div>' +
+            '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+              '<span style="background:#7A0000;color:#D4AF37;font-size:10px;font-weight:800;padding:2px 7px;border-radius:4px;">HARI ' + (index + 1) + '</span>' +
+              '<strong style="font-size:13.5px;color:#0F172A;">' + day.title + '</strong>' +
+              '<span style="font-size:11px;color:#64748B;">(' + dayTotalCount + ' isian luang)</span>' +
+            '</div>' +
+            (day.subtitle ? '<div style="font-size:11px;color:#64748B;margin-top:2px;">' + day.subtitle + '</div>' : '') +
+          '</div>' +
+          '<div style="display:flex;gap:6px;">' +
+            '<button type="button" onclick="jdwOpenEditDayModal(\'' + day.id + '\')" class="jdw-btn jdw-btn-slate" style="padding:4px 8px;font-size:10.5px;">Edit Nama Hari</button>' +
+            deleteDayBtn +
+          '</div>' +
+        '</div>' +
+        '<div class="jdw-shifts-grid">' + slotsHtml + '</div>' +
+      '</div>';
+    }).join("");
+  }
+
+  function jdwOpenAddDayModal() {
+    var nextNum = jdwState.days.length + 1;
+    jdwOpenModal({
+      title: "Tambah Hari Pelatihan",
+      desc: "Masukkan nama atau tanggal hari baru ke dalam matriks jadwal.",
+      showInput: true,
+      inputLabel: "Nama / Tanggal Hari",
+      inputPlaceholder: "Contoh: Hari ke-" + nextNum + " — Senin, 7 Des 2026",
+      inputValue: "Hari ke-" + nextNum,
+      confirmText: "Tambah Hari",
+      onConfirm: async function(val) {
+        if (!val) return;
+        var newId = "day-" + Date.now();
+        jdwState.days.push({ id: newId, title: val, subtitle: "Agenda Lanjutan PID" });
+        jdwState.daysUpdatedAt = Date.now();
+        jdwRebuildAssignmentsFromByInstructor();
+        jdwSaveLocalCache();
+        jdwRenderScheduleMatrix();
+        jdwShowToast("📅 Hari baru berhasil ditambahkan");
+        await jdwPushMergedCloudState();
       }
+    });
+  }
 
-      if (remote.dayOps && typeof remote.dayOps === "object") {
-        Object.keys(remote.dayOps).forEach(function(dayId) {
-          var rDay = remote.dayOps[dayId];
-          var lDay = jdwState.dayOps[dayId];
-          if (rDay && (!lDay || Number(rDay.ts || 0) > Number(lDay.ts || 0))) {
-            jdwState.dayOps[dayId] = {
-              title: rDay.title || dayId,
-              subtitle: rDay.subtitle || "",
-              order: Number(rDay.order || 99),
-              deleted: !!rDay.deleted,
-              ts: Number(rDay.ts || 0)
-            };
-            changed = true;
-          }
-        });
+  function jdwOpenEditDayModal(dayId) {
+    var day = jdwState.days.find(function(d) { return d.id === dayId; });
+    if (!day) return;
+    jdwOpenModal({
+      title: "Edit Nama Hari",
+      desc: "Perbarui label judul hari pelatihan ini.",
+      showInput: true,
+      inputLabel: "Judul Hari",
+      inputValue: day.title,
+      confirmText: "Simpan Perubahan",
+      onConfirm: async function(val) {
+        if (!val) return;
+        day.title = val;
+        jdwState.daysUpdatedAt = Date.now();
+        jdwSaveLocalCache();
+        jdwRenderScheduleMatrix();
+        jdwShowToast("✏️ Nama hari diperbarui");
+        await jdwPushMergedCloudState();
       }
+    });
+  }
 
-      if (changed) {
-        jdwRebuildFromOps();
+  function jdwConfirmDeleteDay(dayId) {
+    var day = jdwState.days.find(function(d) { return d.id === dayId; });
+    if (!day) return;
+    jdwOpenModal({
+      title: "Hapus Hari Ini?",
+      desc: 'Seluruh isian waktu luang pada "' + day.title + '" akan ikut terhapus.',
+      confirmText: "Ya, Hapus",
+      isDanger: true,
+      onConfirm: async function() {
+        jdwState.days = jdwState.days.filter(function(d) { return d.id !== dayId; });
+        jdwState.daysUpdatedAt = Date.now();
+        jdwRebuildAssignmentsFromByInstructor();
         jdwSaveLocalCache();
         jdwRefreshAllViews();
+        jdwShowToast("🗑️ Hari berhasil dihapus");
+        await jdwPushMergedCloudState();
       }
-      return changed;
-    }
+    });
+  }
 
-    // Ambil state terbaru dari server publik, gabungkan (CRDT), lalu simpan kembali jika ada perubahan lokal
-    window.jdwFetchPublicState = function(silent) {
-      if (jdwIsSyncing) return;
-      jdwIsSyncing = true;
-      if (!silent) jdwSetSyncStatus("syncing", "Mengambil rekap publik terbaru...");
-
-      fetch(JDW_PUBLIC_API + "?t=" + Date.now(), { method: "GET", cache: "no-store" })
-        .then(function(res) {
-          if (res.status === 404) return null;
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          return res.json();
-        })
-        .then(function(remoteData) {
-          if (remoteData) {
-            jdwMergeRemotePayload(remoteData);
-          }
-          var nowStr = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
-          jdwSetSyncStatus("online", "Rekap Publik Aktif • Update " + nowStr);
-          jdwIsSyncing = false;
-          if (jdwPendingPush) {
-            jdwPendingPush = false;
-            jdwPushPublicState();
-          }
-        })
-        .catch(function() {
-          jdwIsSyncing = false;
-          jdwSetSyncStatus("offline", "Mode Lokal (Cek Koneksi Internet)");
+  function jdwConfirmResetAll() {
+    jdwOpenModal({
+      title: "Reset Semua Jadwal?",
+      desc: "Tindakan ini akan mengosongkan seluruh isian waktu luang dari ke-20 instruktur di semua HP.",
+      confirmText: "Reset Semua",
+      isDanger: true,
+      onConfirm: async function() {
+        var now = Date.now();
+        jdwState.days = JSON.parse(JSON.stringify(JDW_DEFAULT_DAYS));
+        jdwState.daysUpdatedAt = now;
+        JDW_INSTRUCTORS.forEach(function(inst) {
+          jdwState.byInstructor[String(inst.id)] = { slots: [], updatedAt: now };
         });
-    };
-
-    function jdwPushPublicState() {
-      if (jdwIsSyncing) {
-        jdwPendingPush = true;
-        return;
+        jdwRebuildAssignmentsFromByInstructor();
+        jdwSaveLocalCache();
+        jdwRefreshAllViews();
+        jdwShowToast("🔄 Seluruh jadwal berhasil direset");
+        await jdwPushMergedCloudState();
       }
-      jdwIsSyncing = true;
-      jdwSetSyncStatus("syncing", "Menyimpan ke rekap publik...");
+    });
+  }
 
-      // Ambil dulu versi server agar perubahan instruktur lain tidak tertimpa
-      fetch(JDW_PUBLIC_API + "?t=" + Date.now(), { method: "GET", cache: "no-store" })
-        .then(function(res) { return res.ok ? res.json() : null; })
-        .catch(function() { return null; })
-        .then(function(remoteData) {
-          if (remoteData) {
-            jdwMergeRemotePayload(remoteData);
-          }
-          var payload = JSON.stringify({
-            slotOps: jdwState.slotOps,
-            dayOps: jdwState.dayOps,
-            updatedAt: Date.now()
-          });
-          return fetch(JDW_PUBLIC_API, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: payload
-          });
-        })
-        .then(function(postRes) {
-          jdwIsSyncing = false;
-          if (postRes && postRes.ok) {
-            var nowStr = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
-            jdwSetSyncStatus("online", "Tersimpan ke Publik • " + nowStr);
-          } else {
-            jdwSetSyncStatus("offline", "Tersimpan Lokal");
-          }
-          if (jdwPendingPush) {
-            jdwPendingPush = false;
-            jdwPushPublicState();
-          }
-        })
-        .catch(function() {
-          jdwIsSyncing = false;
-          jdwSetSyncStatus("offline", "Tersimpan Lokal (Offline)");
-        });
-    }
+  function jdwPopulateFilterOptions() {
+    var daySelect = document.getElementById("jdw-filter-day");
+    var instSelect = document.getElementById("jdw-filter-instructor");
+    var currentDay = daySelect.value;
+    var currentInst = instSelect.value;
 
-    function jdwPushSlotOp(dayId, shiftKey, instId, isActive) {
-      var key = dayId + "__" + shiftKey + "__" + instId;
-      jdwState.slotOps[key] = { active: isActive, ts: Date.now() };
-      jdwRebuildFromOps();
-      jdwSaveLocalCache();
-      jdwPushPublicState();
-    }
-
-    function jdwPushDayOp(dayId, payload) {
-      jdwState.dayOps[dayId] = {
-        title: payload.title,
-        subtitle: payload.subtitle || "",
-        order: payload.order || 99,
-        deleted: !!payload.deleted,
-        ts: Date.now()
-      };
-      jdwRebuildFromOps();
-      jdwSaveLocalCache();
-      jdwPushPublicState();
-    }
-
-    function jdwGetInstructorById(id) {
-      for (var i = 0; i < JDW_INSTRUCTORS.length; i++) {
-        if (JDW_INSTRUCTORS[i].id === Number(id)) return JDW_INSTRUCTORS[i];
-      }
-      return JDW_INSTRUCTORS[0];
-    }
-
-    function jdwGetInitials(name) {
-      var parts = name.replace(/\./g, "").trim().split(/\s+/);
-      if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
-      return (parts[0][0] + parts[1][0]).toUpperCase();
-    }
-
-    function jdwShowToast(message) {
-      var container = document.getElementById("jdw-toast-container");
-      if (!container) return;
-      var toast = document.createElement("div");
-      toast.className = "jdw-toast";
-      toast.innerHTML = '<span>' + message + '</span><button type="button" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94A3B8;font-weight:800;cursor:pointer;">✕</button>';
-      container.appendChild(toast);
-      setTimeout(function() { if (toast.parentElement) toast.remove(); }, 3000);
-    }
-
-    function jdwOpenModal(opts) {
-      var modal = document.getElementById("jdw-custom-modal");
-      if (!modal) return;
-      document.getElementById("jdw-modal-title").textContent = opts.title || "Konfirmasi";
-      document.getElementById("jdw-modal-desc").textContent = opts.desc || "";
-      var inputWrap = document.getElementById("jdw-modal-input-wrap");
-      var inputEl = document.getElementById("jdw-modal-input");
-      if (opts.showInput) {
-        inputWrap.style.display = "block";
-        document.getElementById("jdw-modal-input-label").textContent = opts.inputLabel || "Input";
-        inputEl.placeholder = opts.inputPlaceholder || "";
-        inputEl.value = opts.inputValue || "";
-      } else {
-        inputWrap.style.display = "none";
-      }
-      var confirmBtn = document.getElementById("jdw-modal-confirm");
-      confirmBtn.textContent = opts.confirmText || "Simpan";
-      confirmBtn.className = opts.isDanger ? "jdw-btn jdw-btn-danger" : "jdw-btn jdw-btn-maroon";
-      jdwModalConfirmCallback = opts.onConfirm;
-      modal.classList.add("open");
-      if (opts.showInput) setTimeout(function() { inputEl.focus(); }, 50);
-    }
-
-    function jdwCloseModal() {
-      var modal = document.getElementById("jdw-custom-modal");
-      if (modal) modal.classList.remove("open");
-      jdwModalConfirmCallback = null;
-    }
-
-    window.jdwSwitchTab = function(tabName) {
-      var viewInput = document.getElementById("jdw-view-input");
-      var viewRekap = document.getElementById("jdw-view-rekap");
-      var btnInput = document.getElementById("jdw-tab-btn-input");
-      var btnRekap = document.getElementById("jdw-tab-btn-rekap");
-      if (!viewInput || !viewRekap) return;
-
-      if (tabName === "input") {
-        viewInput.style.display = "block";
-        viewRekap.style.display = "none";
-        btnInput.classList.add("active");
-        btnRekap.classList.remove("active");
-        window.jdwRenderScheduleMatrix();
-      } else {
-        viewInput.style.display = "none";
-        viewRekap.style.display = "block";
-        btnRekap.classList.add("active");
-        btnInput.classList.remove("active");
-        window.jdwFetchPublicState(true);
-        window.jdwPopulateFilterOptions();
-        window.jdwRenderRekapView();
-      }
-      if (window.lucide && typeof window.lucide.createIcons === "function") window.lucide.createIcons();
-    };
-
-    window.jdwSelectInstructor = function(id) {
-      jdwState.selectedInstructorId = id;
-      jdwSaveLocalCache();
-      window.jdwRenderInstructorSelector();
-      window.jdwRenderScheduleMatrix();
-    };
-
-    function jdwGetInstructorShiftCount(instructorId) {
-      var count = 0;
-      jdwState.days.forEach(function(day) {
-        var dayData = jdwState.assignments[day.id];
-        if (!dayData) return;
-        JDW_SHIFTS.forEach(function(s) {
-          if (dayData[s.key] && dayData[s.key].indexOf(instructorId) !== -1) count++;
-        });
-      });
-      return count;
-    }
-
-    function jdwUpdateTotalBadge() {
-      var total = 0;
-      jdwState.days.forEach(function(day) {
-        var dayData = jdwState.assignments[day.id];
-        if (!dayData) return;
-        JDW_SHIFTS.forEach(function(s) {
-          total += (dayData[s.key] ? dayData[s.key].length : 0);
-        });
-      });
-      var badge = document.getElementById("jdw-badge-total-slots");
-      if (badge) badge.textContent = total;
-    }
-
-    window.jdwRenderInstructorSelector = function() {
-      var grid = document.getElementById("jdw-instructor-grid");
-      var pill = document.getElementById("jdw-active-instructor-pill");
-      var searchEl = document.getElementById("jdw-search-instructor");
-      if (!grid || !pill) return;
-
-      var query = (searchEl ? searchEl.value : "").toLowerCase().trim();
-      var activeInst = jdwGetInstructorById(jdwState.selectedInstructorId);
-      var activeCount = jdwGetInstructorShiftCount(activeInst.id);
-
-      pill.style.backgroundColor = activeInst.bg;
-      pill.style.color = "#ffffff";
-      pill.innerHTML = '<span style="background:rgba(255,255,255,0.22);padding:1px 6px;border-radius:999px;font-size:10px;">' + jdwGetInitials(activeInst.name) + '</span><span>' + activeInst.name + '</span><span style="opacity:0.85;font-size:10.5px;">(' + activeCount + ' shift)</span>';
-
-      var filtered = JDW_INSTRUCTORS.filter(function(inst) {
-        return inst.name.toLowerCase().indexOf(query) !== -1;
-      });
-
-      if (filtered.length === 0) {
-        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:20px;font-size:12px;color:#64748B;">Tidak ada nama instruktur yang cocok.</div>';
-        return;
-      }
-
-      grid.innerHTML = filtered.map(function(inst) {
-        var isSelected = inst.id === jdwState.selectedInstructorId;
-        var count = jdwGetInstructorShiftCount(inst.id);
-        var styleAttr = isSelected ? 'background:' + inst.lightBg + '; border-color:' + inst.bg + ';' : '';
-        return '<button type="button" onclick="jdwSelectInstructor(' + inst.id + ')" class="jdw-inst-btn ' + (isSelected ? 'selected' : '') + '" style="' + styleAttr + '">' +
-          '<div style="display:flex;align-items:center;gap:8px;min-width:0;">' +
-            '<span class="jdw-avatar" style="background:' + inst.bg + ';">' + jdwGetInitials(inst.name) + '</span>' +
-            '<span style="font-size:11.5px;font-weight:700;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + inst.name + '</span>' +
-          '</div>' +
-          '<span style="font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;background:' + (count > 0 ? inst.bg : '#F1F5F9') + ';color:' + (count > 0 ? '#ffffff' : '#64748B') + ';flex-shrink:0;">' + count + '</span>' +
-        '</button>';
+    daySelect.innerHTML = '<option value="ALL">Semua Hari Pelatihan</option>' +
+      jdwState.days.map(function(d) {
+        return '<option value="' + d.id + '">' + d.title + '</option>';
       }).join("");
-    };
 
-    window.jdwToggleAssignment = function(dayId, shiftKey) {
-      var instId = jdwState.selectedInstructorId;
-      var inst = jdwGetInstructorById(instId);
-      var list = (jdwState.assignments[dayId] && jdwState.assignments[dayId][shiftKey]) || [];
-      var isCurrentlyAssigned = list.indexOf(instId) !== -1;
-      var dayObj = jdwState.days.find(function(d) { return d.id === dayId; });
-      var shiftObj = JDW_SHIFTS.find(function(s) { return s.key === shiftKey; });
+    instSelect.innerHTML = '<option value="ALL">Semua Instruktur (20 Orang)</option>' +
+      JDW_INSTRUCTORS.map(function(i) {
+        return '<option value="' + i.id + '">' + i.name + '</option>';
+      }).join("");
 
-      var nextActive = !isCurrentlyAssigned;
-      jdwPushSlotOp(dayId, shiftKey, instId, nextActive);
+    if (Array.from(daySelect.options).some(function(o) { return o.value === currentDay; })) daySelect.value = currentDay;
+    if (Array.from(instSelect.options).some(function(o) { return o.value === currentInst; })) instSelect.value = currentInst;
+  }
 
-      if (nextActive) {
-        jdwShowToast('✅ <strong>' + inst.name + '</strong> ditambahkan ke ' + dayObj.title + ' (' + shiftObj.label + ')');
+  function jdwRenderRekapView() {
+    jdwRebuildAssignmentsFromByInstructor();
+    var filterDay = document.getElementById("jdw-filter-day").value;
+    var filterShift = document.getElementById("jdw-filter-shift").value;
+    var filterInst = document.getElementById("jdw-filter-instructor").value;
+
+    // 1. Banner Partisipasi Pengisian
+    var filledInstructors = JDW_INSTRUCTORS.filter(function(inst) {
+      return jdwGetInstructorShiftCount(inst.id) > 0;
+    });
+    var partBanner = document.getElementById("jdw-participation-banner");
+    if (partBanner) {
+      partBanner.innerHTML =
+        '<div><strong style="color:#7A0000;">Status Pengisian Tim:</strong> <strong>' + filledInstructors.length + ' dari ' + JDW_INSTRUCTORS.length + ' instruktur</strong> sudah menginput waktu luang dari HP masing-masing.</div>' +
+        '<span style="background:#7A0000;color:#D4AF37;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;">Total ' + JDW_INSTRUCTORS.reduce(function(a, b) { return a + jdwGetInstructorShiftCount(b.id); }, 0) + ' Slot Waktu Terisi</span>';
+    }
+
+    var filteredDays = filterDay === "ALL" ? jdwState.days : jdwState.days.filter(function(d) { return d.id === filterDay; });
+    var filteredShifts = filterShift === "ALL" ? JDW_SHIFTS : JDW_SHIFTS.filter(function(s) { return s.key === filterShift; });
+    var filteredInstructors = filterInst === "ALL" ? JDW_INSTRUCTORS : JDW_INSTRUCTORS.filter(function(i) { return String(i.id) === String(filterInst); });
+
+    // 2. Tabel Matriks Visual Lintas Hari & Shift
+    var matrixWrap = document.getElementById("jdw-visual-matrix-wrap");
+    if (matrixWrap) {
+      var headRow1 = '<th rowspan="2" style="min-width:170px;position:sticky;left:0;z-index:2;background:#7A0000;">Nama Instruktur</th>';
+      var headRow2 = '';
+      filteredDays.forEach(function(d, idx) {
+        headRow1 += '<th colspan="' + filteredShifts.length + '" style="text-align:center;border-left:1px solid rgba(255,255,255,0.25);">H' + (idx + 1) + ' • ' + d.title.replace(/^Hari ke-\d+\s*/, '') + '</th>';
+        filteredShifts.forEach(function(s) {
+          headRow2 += '<th style="text-align:center;font-size:10px;padding:4px 5px;background:#5c0716;border-left:1px solid rgba(255,255,255,0.12);">' + s.short + '</th>';
+        });
+      });
+      headRow1 += '<th rowspan="2" style="text-align:center;">Total</th>';
+
+      var bodyRows = filteredInstructors.map(function(inst) {
+        var userSlots = jdwGetInstructorSlots(inst.id);
+        var cells = filteredDays.map(function(d) {
+          return filteredShifts.map(function(s) {
+            var isAvail = userSlots.indexOf(d.id + "|" + s.key) !== -1;
+            return '<td style="text-align:center;padding:6px 4px;border-left:1px solid #E2E8F0;background:' + (isAvail ? inst.lightBg : 'transparent') + ';">' +
+              (isAvail
+                ? '<span title="' + inst.name + ' luang pada ' + d.title + ' (' + s.label + ')" style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:5px;background:' + inst.bg + ';color:#ffffff;font-size:11px;font-weight:800;">✓</span>'
+                : '<span style="color:#CBD5E1;font-size:11px;">·</span>') +
+            '</td>';
+          }).join("");
+        }).join("");
+
+        return '<tr>' +
+          '<td style="font-weight:700;color:#0F172A;position:sticky;left:0;background:#ffffff;z-index:1;border-right:1px solid #E2E8F0;white-space:nowrap;">' +
+            '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:' + inst.bg + ';margin-right:6px;"></span>' + inst.name +
+          '</td>' +
+          cells +
+          '<td style="text-align:center;font-weight:800;color:' + (userSlots.length > 0 ? '#7A0000' : '#94A3B8') + ';">' + userSlots.length + '</td>' +
+        '</tr>';
+      }).join("");
+
+      matrixWrap.innerHTML = '<table class="pid-table" style="font-size:11px;">' +
+        '<thead><tr>' + headRow1 + '</tr><tr>' + headRow2 + '</tr></thead>' +
+        '<tbody>' + bodyRows + '</tbody>' +
+      '</table>';
+    }
+
+    // 3. Kartu Rekap per Hari & Shift
+    var container = document.getElementById("jdw-rekap-cards-container");
+    container.innerHTML = filteredDays.map(function(day) {
+      var rowsHtml = filteredShifts.map(function(shift) {
+        var ids = (jdwState.assignments[day.id] && jdwState.assignments[day.id][shift.key]) ? jdwState.assignments[day.id][shift.key] : [];
+        if (filterInst !== "ALL") {
+          ids = ids.filter(function(id) { return String(id) === String(filterInst); });
+        }
+
+        var badges = ids.length === 0
+          ? '<span style="font-size:11.5px;color:#94A3B8;font-style:italic;">Belum ada instruktur yang luang pada jam ini</span>'
+          : '<div style="display:flex;flex-wrap:wrap;gap:5px;">' + ids.map(function(id) {
+              var inst = jdwGetInstructorById(id);
+              return '<span class="jdw-chip" style="background:' + inst.bg + ';">' + inst.name + '</span>';
+            }).join("") + '</div>';
+
+        return '<tr>' +
+          '<td style="width:165px;font-weight:800;"><span style="background:' + shift.badgeBg + ';color:' + shift.badgeColor + ';padding:2px 7px;border-radius:6px;font-size:11px;">' + shift.label + '</span><br><small style="color:#64748B;">' + shift.time + '</small></td>' +
+          '<td>' + badges + '</td>' +
+          '<td style="width:85px;text-align:center;font-weight:800;color:#7A0000;">' + ids.length + ' org</td>' +
+        '</tr>';
+      }).join("");
+
+      return '<div class="jdw-card">' +
+        '<div style="background:#7A0000;color:#ffffff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">' +
+          '<strong style="font-size:13.5px;color:#D4AF37;">' + day.title + '</strong>' +
+          '<span style="font-size:11px;color:#F8FAFC;">' + (day.subtitle || '') + '</span>' +
+        '</div>' +
+        '<div style="overflow-x:auto;">' +
+          '<table class="pid-table">' +
+            '<tr><th>Waktu / Shift</th><th>Instruktur yang Luang &amp; Siap Bertugas</th><th style="text-align:center;">Jumlah</th></tr>' +
+            rowsHtml +
+          '</table>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+
+    // 4. Rincian Daftar Waktu Luang per Masing-Masing Instruktur
+    var statsGrid = document.getElementById("jdw-instructor-stats-grid");
+    statsGrid.innerHTML = filteredInstructors.map(function(inst) {
+      var slots = jdwGetInstructorSlots(inst.id);
+      var badgesHtml = '';
+
+      if (slots.length === 0) {
+        badgesHtml = '<div style="font-size:11px;color:#94A3B8;font-style:italic;margin-top:6px;">Belum mengisi waktu luang</div>';
       } else {
-        jdwShowToast('🗑️ <strong>' + inst.name + '</strong> dihapus dari ' + dayObj.title + ' (' + shiftObj.label + ')');
+        var orderedLabels = [];
+        jdwState.days.forEach(function(d, dIdx) {
+          JDW_SHIFTS.forEach(function(s) {
+            if (slots.indexOf(d.id + "|" + s.key) !== -1) {
+              orderedLabels.push(
+                '<span style="display:inline-flex;align-items:center;gap:4px;background:' + s.badgeBg + ';color:' + s.badgeColor + ';border:1px solid rgba(0,0,0,0.06);padding:2px 7px;border-radius:6px;font-size:10.5px;font-weight:700;">' +
+                  'H' + (dIdx + 1) + ' • ' + s.label + ' (' + s.time + ')' +
+                '</span>'
+              );
+            }
+          });
+        });
+        badgesHtml = '<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:7px;">' + orderedLabels.join("") + '</div>';
       }
 
-      jdwRefreshAllViews();
+      return '<div style="border:1px solid #E2E8F0;border-left:4px solid ' + inst.bg + ';border-radius:10px;padding:10px 12px;background:#ffffff;">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+          '<div style="display:flex;align-items:center;gap:7px;min-width:0;">' +
+            '<span class="jdw-avatar" style="width:22px;height:22px;font-size:9.5px;background:' + inst.bg + ';">' + jdwGetInitials(inst.name) + '</span>' +
+            '<strong style="font-size:12px;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + inst.name + '</strong>' +
+          '</div>' +
+          '<span style="font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:' + (slots.length > 0 ? inst.bg : '#F1F5F9') + ';color:' + (slots.length > 0 ? '#ffffff' : '#64748B') + ';flex-shrink:0;">' + slots.length + ' waktu</span>' +
+        '</div>' +
+        badgesHtml +
+      '</div>';
+    }).join("");
+  }
+
+  function jdwCopyWhatsAppSummary() {
+    jdwRebuildAssignmentsFromByInstructor();
+    var lines = ["*REKAP WAKTU LUANG & JADWAL INSTRUKTUR — PIDSBY2026*", "PC IMM Kota Surabaya (2–6 Des 2026)", ""];
+    jdwState.days.forEach(function(day) {
+      lines.push("📅 *" + day.title + "*");
+      JDW_SHIFTS.forEach(function(shift) {
+        var ids = (jdwState.assignments[day.id] && jdwState.assignments[day.id][shift.key]) ? jdwState.assignments[day.id][shift.key] : [];
+        var names = ids.length > 0
+          ? ids.map(function(id) { return jdwGetInstructorById(id).name; }).join(", ")
+          : "_Belum ada yang mengisi_";
+        lines.push("• *" + shift.label + " (" + shift.time + "):* " + names);
+      });
+      lines.push("");
+    });
+
+    var text = lines.join("\n");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function() {
+        jdwShowToast("📋 Rekap format WhatsApp berhasil disalin!");
+      }).catch(function() {
+        jdwFallbackCopy(text);
+      });
+    } else {
+      jdwFallbackCopy(text);
+    }
+  }
+
+  function jdwFallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    jdwShowToast("📋 Rekap format WhatsApp berhasil disalin!");
+  }
+
+  function jdwExportToCSV() {
+    jdwRebuildAssignmentsFromByInstructor();
+    var rows = [["Hari", "Shift", "Waktu", "Jumlah Instruktur Luang", "Daftar Nama Instruktur"]];
+    jdwState.days.forEach(function(day) {
+      JDW_SHIFTS.forEach(function(shift) {
+        var ids = (jdwState.assignments[day.id] && jdwState.assignments[day.id][shift.key]) ? jdwState.assignments[day.id][shift.key] : [];
+        var names = ids.map(function(id) { return jdwGetInstructorById(id).name; }).join("; ");
+        rows.push([day.title, shift.label, shift.time, ids.length, names || "-"]);
+      });
+    });
+
+    var csvContent = "data:text/csv;charset=utf-8," + rows.map(function(r) {
+      return r.map(function(c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(",");
+    }).join("\n");
+
+    var encodedUri = encodeURI(csvContent);
+    var link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", "Rekap_Waktu_Luang_Instruktur_PIDSBY2026.csv");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    jdwShowToast("📊 File CSV/Excel berhasil diunduh");
+  }
+
+  function jdwExportJSON() {
+    var dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(jdwState, null, 2));
+    var link = document.createElement("a");
+    link.setAttribute("href", dataStr);
+    link.setAttribute("download", "Backup_Jadwal_PIDSBY2026.json");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    jdwShowToast("💾 Backup JSON berhasil diunduh");
+  }
+
+  function jdwImportJSON(event) {
+    var file = event.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = async function(e) {
+      try {
+        var parsed = JSON.parse(e.target.result);
+        if (parsed && Array.isArray(parsed.days)) {
+          jdwState.days = parsed.days;
+          jdwState.daysUpdatedAt = Date.now();
+          if (parsed.byInstructor && typeof parsed.byInstructor === "object") {
+            jdwState.byInstructor = parsed.byInstructor;
+          }
+          jdwRebuildAssignmentsFromByInstructor();
+          jdwSaveLocalCache();
+          jdwRefreshAllViews();
+          await jdwPushMergedCloudState();
+          jdwShowToast("✅ Data backup JSON berhasil dimuat & digabungkan");
+        } else {
+          jdwShowToast("⚠️ Format file JSON tidak valid");
+        }
+      } catch (err) {
+        jdwShowToast("⚠️ Gagal membaca file JSON");
+      }
     };
+    reader.readAsText(file);
+    event.target.value = "";
+  }
 
-    window.jdwRemoveSpecificInstructor = function(event, dayId, shiftKey, instId) {
-      event.stopPropagation();
-      var inst = jdwGetInstructorById(instId);
-      jdwPushSlotOp(dayId, shiftKey, instId, false);
+  // Inisialisasi aman saat halaman selesai dimuat
+  function initAllPidFeatures() {
+    try {
+      jdwLoadLocalCache();
       jdwRefreshAllViews();
-      jdwShowToast('🗑️ <strong>' + inst.name + '</strong> dihapus dari jadwal');
-    };
-
-    window.jdwRenderScheduleMatrix = function() {
-      var container = document.getElementById("jdw-schedule-matrix-container");
-      if (!container) return;
-      var activeInst = jdwGetInstructorById(jdwState.selectedInstructorId);
-
-      container.innerHTML = jdwState.days.map(
+      jdwFetchCloudState(false);
+      if (jdwPollTimer) clearInterval(jdwPollTimer);
+      jdwPollTimer = setInterval(function() {
+        if (!document.hidden) {
+          jdwFetchCloudState(true);
+        }
+      }, 6000);
+      document.addEventListener("visibilitychange", function() {
+        if (!document.hidden) jdwFetchCloudState(true);
+      });
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    } catch (err) {
+      console.error("Init error:", err);
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initAllPidFeatures);
+  } else {
+    initAllPidFeatures();
+  }
+</script>
+</body>
+</html>
