@@ -2216,7 +2216,35 @@
     var body = headerBtn.nextElementSibling;
     body.classList.toggle('open');
   }
-  function openSimSub(subId, bt  // =========================================================================
+  function openSimSub(subId, btnEl) {
+    var subs = document.querySelectorAll('.sim-subpage');
+    for (var i = 0; i < subs.length; i++) {
+      subs[i].classList.remove('active');
+      subs[i].style.display = 'none';
+    }
+    var target = document.getElementById(subId);
+    if (target) {
+      target.classList.add('active');
+      target.style.display = 'block';
+    }
+    var container = btnEl ? btnEl.parentElement : null;
+    if (container) {
+      var cards = container.querySelectorAll('.iot-menu-card');
+      for (var j = 0; j < cards.length; j++) { cards[j].classList.remove('active'); }
+    }
+    if (btnEl) { btnEl.classList.add('active'); }
+  }
+  function pidDay(btnEl, dayId) {
+    var panels = document.querySelectorAll('.pid-panel');
+    for (var i = 0; i < panels.length; i++) { panels[i].classList.remove('active'); }
+    var target = document.getElementById(dayId);
+    if (target) { target.classList.add('active'); }
+    var tabs = document.querySelectorAll('.pid-tab-btn');
+    for (var j = 0; j < tabs.length; j++) { tabs[j].classList.remove('active'); }
+    if (btnEl) { btnEl.classList.add('active'); }
+  }
+
+  // =========================================================================
   // LOGIKA JADWAL BERTUGAS INSTRUKTUR (PIDSBY2026) - REAL-TIME CLOUD SYNC
   // =========================================================================
   const JDW_INSTRUCTORS = [
@@ -2250,11 +2278,8 @@
   ];
 
   const JDW_STORAGE_KEY = "pidsby2026_instructor_schedule_v2";
-  const JDW_SYNC_BUCKET = "pidsby2026-korps-instruktur-surabaya-jadwal";
-  const JDW_SYNC_ENDPOINTS = [
-    "https://kvdb.io/Dr8K7mP2xQvN9wL4tJ6bY1/" + JDW_SYNC_BUCKET,
-    "https://keyvalue.immanuel.co/api/KeyVal/GetValue/pidsby2026imm/" + JDW_SYNC_BUCKET
-  ];
+  const JDW_SYNC_BUCKET = "pidsby2026-korps-instruktur-surabaya-jadwal-v1";
+  const JDW_SYNC_URL = "https://kvdb.io/A9xP3mK7vR2nL8wQ5tJ4bY/" + JDW_SYNC_BUCKET;
 
   const JDW_DEFAULT_DAYS = [
     { id: "day-1", title: "Hari ke-1 (Rabu, 2 Des)", subtitle: "Check-in, Opening & Materi 1" },
@@ -2337,7 +2362,7 @@
     jdwIsSyncing = true;
     if (!silent) jdwSetSyncStatus("syncing", "Mengambil data terbaru...");
     try {
-      const res = await fetch(JDW_SYNC_ENDPOINTS[0] + "?t=" + Date.now(), {
+      const res = await fetch(JDW_SYNC_URL + "?t=" + Date.now(), {
         method: "GET",
         cache: "no-store"
       });
@@ -2384,7 +2409,7 @@
         assignments: jdwState.assignments,
         updatedAt: jdwState.updatedAt
       });
-      const res = await fetch(JDW_SYNC_ENDPOINTS[0], {
+      const res = await fetch(JDW_SYNC_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=UTF-8" },
         body: payload
@@ -2936,33 +2961,6 @@
           jdwSaveState(true);
           jdwRefreshAllViews();
           jdwShowToast("✅ Data backup JSON berhasil dimuat & disinkronkan");
-        } else {
-          jdwShowToast("⚠️ Format file JSON tidak valid");
-        }
-      } catch (err) {
-        jdwShowToast("⚠️ Gagal membaca file JSON");
-      }
-    };
-    reader.readAsText(file);
-    event.target.value = "";
-  }
-
-ile) return;
-    var reader = new FileReader();
-    reader.onload = function(e) {
-      try {
-        var parsed = JSON.parse(e.target.result);
-        if (parsed && Array.isArray(parsed.days) && typeof parsed.assignments === "object") {
-          jdwState.days = parsed.days;
-          jdwState.assignments = parsed.assignments;
-          if (parsed.selectedInstructorId) jdwState.selectedInstructorId = parsed.selectedInstructorId;
-          jdwEnsureStructure();
-          jdwSaveState();
-          jdwRenderInstructorSelector();
-          jdwRenderScheduleMatrix();
-          jdwPopulateFilterOptions();
-          jdwRenderRekapView();
-          jdwShowToast("✅ Data backup JSON berhasil dimuat");
         } else {
           jdwShowToast("⚠️ Format file JSON tidak valid");
         }
