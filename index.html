@@ -1994,6 +1994,18 @@
         </div>
       </div>
 
+      <!-- STATUS SINKRONISASI ANTAR GAWAI -->
+      <div class="jdw-card" style="padding:10px 14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; background:#FFFDF9;">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span id="jdw-sync-status" style="font-size:11.5px; font-weight:800; padding:4px 10px; border-radius:999px; border:1px solid #FDE68A; background:#FEF3C7; color:#92400E;">🔄 Menghubungkan sinkronisasi...</span>
+          <span style="font-size:11px; color:#64748B;">Otomatis tersinkron ke semua HP/Laptop instruktur setiap 8 detik.</span>
+        </div>
+        <button type="button" onclick="jdwFetchCloudState(false)" class="jdw-btn jdw-btn-slate" style="padding:5px 10px; font-size:11px;">
+          <i data-lucide="refresh-cw" style="width:13px; height:13px;"></i>
+          <span>Segarkan Data</span>
+        </button>
+      </div>
+
       <!-- INFO PEMBAGIAN WAKTU SHIFT -->
       <div class="jdw-card" style="padding:13px 15px;">
         <div style="display:flex; align-items:center; gap:7px; font-size:12.5px; font-weight:800; color:#7A0000;">
@@ -2204,724 +2216,7 @@
     var body = headerBtn.nextElementSibling;
     body.classList.toggle('open');
   }
-  function openSimSub(subId, btnEl) {
-    var subs = document.querySelectorAll('.sim-subpage');
-    for (var i = 0; i < subs.length; i++) {
-      subs[i].style.display = 'none';
-      subs[i].classList.remove('active');
-    }
-    var target = document.getElementById(subId);
-    target.style.display = 'block';
-    target.classList.add('active');
-    var cards = btnEl.parentElement.querySelectorAll('.iot-menu-card');
-    for (var j = 0; j < cards.length; j++) { cards[j].classList.remove('active'); }
-    if (btnEl) { btnEl.classList.add('active'); }
-  }
-  function pidDay(btn, dayId) {
-    var btns = document.querySelectorAll('.pid-tab-btn');
-    for (var i = 0; i < btns.length; i++) { btns[i].classList.remove('active'); }
-    var panels = document.querySelectorAll('.pid-panel');
-    for (var j = 0; j < panels.length; j++) { panels[j].classList.remove('active'); }
-    btn.classList.add('active');
-    document.getElementById(dayId).classList.add('active');
-  }
-
-  // =========================================================================
-  // LOGIKA JADWAL BERTUGAS INSTRUKTUR (PIDSBY2026)
-  // =========================================================================
-  const JDW_INSTRUCTORS = [
-    { id: 1,  name: "Jullyo Fredi Bobic",            bg: "#800020", lightBg: "#fdf2f4", border: "#f4a8b8" },
-    { id: 2,  name: "Nasrum Minallah",               bg: "#b45309", lightBg: "#fffbeb", border: "#fcd34d" },
-    { id: 3,  name: "Muhammad Bimo Wijoyo",          bg: "#1d4ed8", lightBg: "#eff6ff", border: "#93c5fd" },
-    { id: 4,  name: "Itsna Aprilia Nur",             bg: "#be185d", lightBg: "#fdf2f8", border: "#f9a8d4" },
-    { id: 5,  name: "Nuris Ersa Fiqliyah",           bg: "#047857", lightBg: "#ecfdf5", border: "#6ee7b7" },
-    { id: 6,  name: "Arina Maziza",                  bg: "#6d28d9", lightBg: "#f5f3ff", border: "#c4b5fd" },
-    { id: 7,  name: "Muhammad Iqbal Bagus Syaputra", bg: "#0e7490", lightBg: "#ecfeff", border: "#67e8f9" },
-    { id: 8,  name: "Ekky Nur Arvia Fahma",          bg: "#c2410c", lightBg: "#fff7ed", border: "#fdba74" },
-    { id: 9,  name: "Septi Nur Azizah",              bg: "#a21caf", lightBg: "#fdf4ff", border: "#f0abfc" },
-    { id: 10, name: "Hudzaifa Anaufal Qudus",        bg: "#15803d", lightBg: "#f0fdf4", border: "#86efac" },
-    { id: 11, name: "Shelbi Aisyah",                 bg: "#e11d48", lightBg: "#fff1f2", border: "#fda4af" },
-    { id: 12, name: "Nirzam Fahruh Irgy Al Hafidz",  bg: "#3730a3", lightBg: "#eef2ff", border: "#a5b4fc" },
-    { id: 13, name: "Muhammad Rifqi Ferdiansyah",    bg: "#0f766e", lightBg: "#f0fdfa", border: "#5eead4" },
-    { id: 14, name: "Muhammad Sayyid Mushaddaq",     bg: "#4d7c0f", lightBg: "#f7fee7", border: "#bef264" },
-    { id: 15, name: "Amizy Nova Airu A. K.",         bg: "#9333ea", lightBg: "#faf5ff", border: "#d8b4fe" },
-    { id: 16, name: "Gastiadirrijal Raja",           bg: "#0369a1", lightBg: "#f0f9ff", border: "#7dd3fc" },
-    { id: 17, name: "Muhammad Galang Maulana",       bg: "#9a3412", lightBg: "#fff7ed", border: "#fed7aa" },
-    { id: 18, name: "M. Nadlil Pratama",             bg: "#334155", lightBg: "#f8fafc", border: "#cbd5e1" },
-    { id: 19, name: "M. Danis Benevolensa",          bg: "#4338ca", lightBg: "#eef2ff", border: "#c7d2fe" },
-    { id: 20, name: "Adi Swandana E. P.",            bg: "#ca8a04", lightBg: "#fefce8", border: "#fde047" }
-  ];
-
-  const JDW_SHIFTS = [
-    { key: "pagi",  label: "Pagi",  time: "03.00–08.00", icon: "sunrise", badgeBg: "#FEF3C7", badgeColor: "#92400E" },
-    { key: "siang", label: "Siang", time: "08.00–13.00", icon: "sun",     badgeBg: "#E0F2FE", badgeColor: "#075985" },
-    { key: "sore",  label: "Sore",  time: "13.00–19.00", icon: "sunset",  badgeBg: "#FFEDD5", badgeColor: "#9A3412" },
-    { key: "malam", label: "Malam", time: "19.00–03.00", icon: "moon",    badgeBg: "#E0E7FF", badgeColor: "#3730A3" }
-  ];
-
-  const JDW_STORAGE_KEY = "pidsby2026_instructor_schedule_v1";
-
-  const JDW_DEFAULT_DAYS = [
-    { id: "day-1", title: "Hari ke-1 (Rabu, 2 Des)", subtitle: "Check-in, Opening & Materi 1" },
-    { id: "day-2", title: "Hari ke-2 (Kamis, 3 Des)", subtitle: "Materi 2–4 & Simulasi Blok 1" },
-    { id: "day-3", title: "Hari ke-3 (Jumat, 4 Des)", subtitle: "Materi 5–7 & Simulasi Blok 2–3" },
-    { id: "day-4", title: "Hari ke-4 (Sabtu, 5 Des)", subtitle: "Microteaching DAD Mini & Simulasi Blok 4" },
-    { id: "day-5", title: "Hari ke-5 (Minggu, 6 Des)", subtitle: "Grand Design, RTL Kolektif & Closing" }
-  ];
-
-  let jdwState = {
-    selectedInstructorId: 1,
-    days: JSON.parse(JSON.stringify(JDW_DEFAULT_DAYS)),
-    assignments: {}
-  };
-
-  function jdwLoadState() {
-    try {
-      const saved = localStorage.getItem(JDW_STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (parsed && Array.isArray(parsed.days) && parsed.days.length > 0) {
-          jdwState.days = parsed.days;
-        }
-        if (parsed && typeof parsed.assignments === "object" && parsed.assignments !== null) {
-          jdwState.assignments = parsed.assignments;
-        }
-        if (parsed && parsed.selectedInstructorId) {
-          jdwState.selectedInstructorId = parsed.selectedInstructorId;
-        }
-      }
-    } catch (e) {
-      console.error("Gagal memuat penyimpanan lokal:", e);
-    }
-    jdwEnsureStructure();
-  }
-
-  function jdwSaveState() {
-    try {
-      localStorage.setItem(JDW_STORAGE_KEY, JSON.stringify(jdwState));
-    } catch (e) {
-      console.error("Gagal menyimpan ke penyimpanan lokal:", e);
-    }
-    jdwUpdateTotalBadge();
-  }
-
-  function jdwEnsureStructure() {
-    jdwState.days.forEach(function(day) {
-      if (!jdwState.assignments[day.id]) {
-        jdwState.assignments[day.id] = { pagi: [], siang: [], sore: [], malam: [] };
-      } else {
-        JDW_SHIFTS.forEach(function(s) {
-          if (!Array.isArray(jdwState.assignments[day.id][s.key])) {
-            jdwState.assignments[day.id][s.key] = [];
-          }
-        });
-      }
-    });
-  }
-
-  function jdwGetInstructorById(id) {
-    return JDW_INSTRUCTORS.find(function(inst) { return inst.id === Number(id); }) || JDW_INSTRUCTORS[0];
-  }
-
-  function jdwGetInitials(name) {
-    var parts = name.replace(/\./g, "").trim().split(/\s+/);
-    if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
-    return (parts[0][0] + parts[1][0]).toUpperCase();
-  }
-
-  function jdwShowToast(message) {
-    var container = document.getElementById("jdw-toast-container");
-    if (!container) return;
-    var toast = document.createElement("div");
-    toast.className = "jdw-toast";
-    toast.innerHTML = '<span>' + message + '</span><button type="button" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94A3B8;font-weight:800;cursor:pointer;">✕</button>';
-    container.appendChild(toast);
-    setTimeout(function() {
-      if (toast.parentElement) toast.remove();
-    }, 3000);
-  }
-
-  var jdwModalConfirmCallback = null;
-
-  function jdwOpenModal(opts) {
-    var modal = document.getElementById("jdw-custom-modal");
-    document.getElementById("jdw-modal-title").textContent = opts.title || "Konfirmasi";
-    document.getElementById("jdw-modal-desc").textContent = opts.desc || "";
-
-    var inputWrap = document.getElementById("jdw-modal-input-wrap");
-    var inputEl = document.getElementById("jdw-modal-input");
-    if (opts.showInput) {
-      inputWrap.style.display = "block";
-      document.getElementById("jdw-modal-input-label").textContent = opts.inputLabel || "Input";
-      inputEl.placeholder = opts.inputPlaceholder || "";
-      inputEl.value = opts.inputValue || "";
-    } else {
-      inputWrap.style.display = "none";
-    }
-
-    var confirmBtn = document.getElementById("jdw-modal-confirm");
-    confirmBtn.textContent = opts.confirmText || "Simpan";
-    confirmBtn.className = opts.isDanger ? "jdw-btn jdw-btn-danger" : "jdw-btn jdw-btn-maroon";
-
-    jdwModalConfirmCallback = opts.onConfirm;
-    modal.classList.add("open");
-    if (opts.showInput) setTimeout(function() { inputEl.focus(); }, 50);
-  }
-
-  function jdwCloseModal() {
-    var modal = document.getElementById("jdw-custom-modal");
-    modal.classList.remove("open");
-    jdwModalConfirmCallback = null;
-  }
-
-  document.getElementById("jdw-modal-cancel").addEventListener("click", jdwCloseModal);
-  document.getElementById("jdw-modal-confirm").addEventListener("click", function() {
-    var val = document.getElementById("jdw-modal-input").value.trim();
-    if (jdwModalConfirmCallback) jdwModalConfirmCallback(val);
-    jdwCloseModal();
-  });
-
-  function jdwSwitchTab(tabName) {
-    var viewInput = document.getElementById("jdw-view-input");
-    var viewRekap = document.getElementById("jdw-view-rekap");
-    var btnInput = document.getElementById("jdw-tab-btn-input");
-    var btnRekap = document.getElementById("jdw-tab-btn-rekap");
-
-    if (tabName === "input") {
-      viewInput.style.display = "block";
-      viewRekap.style.display = "none";
-      btnInput.classList.add("active");
-      btnRekap.classList.remove("active");
-      jdwRenderScheduleMatrix();
-    } else {
-      viewInput.style.display = "none";
-      viewRekap.style.display = "block";
-      btnRekap.classList.add("active");
-      btnInput.classList.remove("active");
-      jdwPopulateFilterOptions();
-      jdwRenderRekapView();
-    }
-    if (window.lucide) lucide.createIcons();
-  }
-
-  function jdwSelectInstructor(id) {
-    jdwState.selectedInstructorId = id;
-    jdwSaveState();
-    jdwRenderInstructorSelector();
-    jdwRenderScheduleMatrix();
-  }
-
-  function jdwGetInstructorShiftCount(instructorId) {
-    var count = 0;
-    jdwState.days.forEach(function(day) {
-      var dayData = jdwState.assignments[day.id];
-      if (!dayData) return;
-      JDW_SHIFTS.forEach(function(s) {
-        if (dayData[s.key] && dayData[s.key].indexOf(instructorId) !== -1) count++;
-      });
-    });
-    return count;
-  }
-
-  function jdwUpdateTotalBadge() {
-    var total = 0;
-    jdwState.days.forEach(function(day) {
-      var dayData = jdwState.assignments[day.id];
-      if (!dayData) return;
-      JDW_SHIFTS.forEach(function(s) {
-        total += (dayData[s.key] ? dayData[s.key].length : 0);
-      });
-    });
-    var badge = document.getElementById("jdw-badge-total-slots");
-    if (badge) badge.textContent = total;
-  }
-
-  function jdwRenderInstructorSelector() {
-    var grid = document.getElementById("jdw-instructor-grid");
-    var pill = document.getElementById("jdw-active-instructor-pill");
-    var query = (document.getElementById("jdw-search-instructor").value || "").toLowerCase().trim();
-    var activeInst = jdwGetInstructorById(jdwState.selectedInstructorId);
-    var activeCount = jdwGetInstructorShiftCount(activeInst.id);
-
-    pill.style.backgroundColor = activeInst.bg;
-    pill.style.color = "#ffffff";
-    pill.innerHTML = '<span style="background:rgba(255,255,255,0.22);padding:1px 6px;border-radius:999px;font-size:10px;">' + jdwGetInitials(activeInst.name) + '</span><span>' + activeInst.name + '</span><span style="opacity:0.85;font-size:10.5px;">(' + activeCount + ' shift)</span>';
-
-    var filtered = JDW_INSTRUCTORS.filter(function(inst) {
-      return inst.name.toLowerCase().indexOf(query) !== -1;
-    });
-
-    if (filtered.length === 0) {
-      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:20px;font-size:12px;color:#64748B;">Tidak ada nama instruktur yang cocok dengan "' + query + '".</div>';
-      return;
-    }
-
-    grid.innerHTML = filtered.map(function(inst) {
-      var isSelected = inst.id === jdwState.selectedInstructorId;
-      var count = jdwGetInstructorShiftCount(inst.id);
-      var styleAttr = isSelected
-        ? 'background:' + inst.lightBg + '; border-color:' + inst.bg + ';'
-        : '';
-      return '<button type="button" onclick="jdwSelectInstructor(' + inst.id + ')" class="jdw-inst-btn ' + (isSelected ? 'selected' : '') + '" style="' + styleAttr + '">' +
-        '<div style="display:flex;align-items:center;gap:8px;min-width:0;">' +
-          '<span class="jdw-avatar" style="background:' + inst.bg + ';">' + jdwGetInitials(inst.name) + '</span>' +
-          '<span style="font-size:11.5px;font-weight:700;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + inst.name + '</span>' +
-        '</div>' +
-        '<span style="font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;background:' + (count > 0 ? inst.bg : '#F1F5F9') + ';color:' + (count > 0 ? '#ffffff' : '#64748B') + ';flex-shrink:0;">' + count + '</span>' +
-      '</button>';
-    }).join("");
-  }
-
-  function jdwToggleAssignment(dayId, shiftKey) {
-    jdwEnsureStructure();
-    var instId = jdwState.selectedInstructorId;
-    var inst = jdwGetInstructorById(instId);
-    var list = jdwState.assignments[dayId][shiftKey];
-    var idx = list.indexOf(instId);
-    var dayObj = jdwState.days.find(function(d) { return d.id === dayId; });
-    var shiftObj = JDW_SHIFTS.find(function(s) { return s.key === shiftKey; });
-
-    if (idx === -1) {
-      list.push(instId);
-      jdwShowToast('✅ <strong>' + inst.name + '</strong> ditambahkan ke ' + dayObj.title + ' (' + shiftObj.label + ')');
-    } else {
-      list.splice(idx, 1);
-      jdwShowToast('🗑️ <strong>' + inst.name + '</strong> dihapus dari ' + dayObj.title + ' (' + shiftObj.label + ')');
-    }
-
-    jdwSaveState();
-    jdwRenderInstructorSelector();
-    jdwRenderScheduleMatrix();
-  }
-
-  function jdwRemoveSpecificInstructor(event, dayId, shiftKey, instId) {
-    event.stopPropagation();
-    jdwEnsureStructure();
-    var list = jdwState.assignments[dayId][shiftKey];
-    var idx = list.indexOf(instId);
-    if (idx !== -1) {
-      var inst = jdwGetInstructorById(instId);
-      list.splice(idx, 1);
-      jdwSaveState();
-      jdwRenderInstructorSelector();
-      jdwRenderScheduleMatrix();
-      jdwShowToast('🗑️ <strong>' + inst.name + '</strong> dihapus dari jadwal');
-    }
-  }
-
-  function jdwRenderScheduleMatrix() {
-    jdwEnsureStructure();
-    var container = document.getElementById("jdw-schedule-matrix-container");
-    var activeInst = jdwGetInstructorById(jdwState.selectedInstructorId);
-
-    container.innerHTML = jdwState.days.map(function(day, index) {
-      var dayAssignments = jdwState.assignments[day.id];
-      var dayTotalCount = JDW_SHIFTS.reduce(function(acc, s) { return acc + dayAssignments[s.key].length; }, 0);
-
-      var slotsHtml = JDW_SHIFTS.map(function(shift) {
-        var assignedIds = dayAssignments[shift.key] || [];
-        var isActiveAssigned = assignedIds.indexOf(activeInst.id) !== -1;
-        var cardStyle = isActiveAssigned
-          ? 'border-color:' + activeInst.bg + '; background:' + activeInst.lightBg + ';'
-          : '';
-
-        var chipsHtml = assignedIds.length === 0
-          ? '<div style="font-size:11px;color:#94A3B8;font-style:italic;padding:6px 0;">Belum ada instruktur</div>'
-          : '<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;">' + assignedIds.map(function(id) {
-              var inst = jdwGetInstructorById(id);
-              return '<span class="jdw-chip" style="background:' + inst.bg + ';">' +
-                '<span>' + inst.name + '</span>' +
-                '<button type="button" class="jdw-chip-remove" onclick="jdwRemoveSpecificInstructor(event, \'' + day.id + '\', \'' + shift.key + '\', ' + inst.id + ')" title="Hapus">✕</button>' +
-              '</span>';
-            }).join("") + '</div>';
-
-        return '<div onclick="jdwToggleAssignment(\'' + day.id + '\', \'' + shift.key + '\')" class="jdw-slot-card ' + (isActiveAssigned ? 'has-active' : '') + '" style="' + cardStyle + '">' +
-          '<div>' +
-            '<div style="display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:4px;">' +
-              '<span style="background:' + shift.badgeBg + ';color:' + shift.badgeColor + ';padding:2px 7px;border-radius:6px;font-size:11px;font-weight:800;">' + shift.label + '</span>' +
-              '<span style="font-size:10.5px;color:#64748B;font-weight:700;">' + shift.time + '</span>' +
-            '</div>' +
-            chipsHtml +
-          '</div>' +
-          '<div style="margin-top:8px;padding-top:6px;border-top:1px dashed #E2E8F0;font-size:10.5px;font-weight:700;color:' + (isActiveAssigned ? activeInst.bg : '#64748B') + ';">' +
-            (isActiveAssigned ? '✓ Terdaftar (' + activeInst.name.split(" ")[0] + ')' : '+ Klik untuk isi (' + assignedIds.length + ' orang)') +
-          '</div>' +
-        '</div>';
-      }).join("");
-
-      var deleteDayBtn = jdwState.days.length > 1
-        ? '<button type="button" onclick="jdwConfirmDeleteDay(\'' + day.id + '\')" class="jdw-btn jdw-btn-danger" style="padding:4px 8px;font-size:10.5px;">Hapus</button>'
-        : '';
-
-      return '<div class="jdw-day-box">' +
-        '<div class="jdw-day-head">' +
-          '<div>' +
-            '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
-              '<span style="background:#7A0000;color:#D4AF37;font-size:10px;font-weight:800;padding:2px 7px;border-radius:4px;">HARI ' + (index + 1) + '</span>' +
-              '<strong style="font-size:13.5px;color:#0F172A;">' + day.title + '</strong>' +
-              '<span style="font-size:11px;color:#64748B;">(' + dayTotalCount + ' penugasan)</span>' +
-            '</div>' +
-            (day.subtitle ? '<div style="font-size:11px;color:#64748B;margin-top:2px;">' + day.subtitle + '</div>' : '') +
-          '</div>' +
-          '<div style="display:flex;gap:6px;">' +
-            '<button type="button" onclick="jdwOpenEditDayModal(\'' + day.id + '\')" class="jdw-btn jdw-btn-slate" style="padding:4px 8px;font-size:10.5px;">Edit Nama Hari</button>' +
-            deleteDayBtn +
-          '</div>' +
-        '</div>' +
-        '<div class="jdw-shifts-grid">' + slotsHtml + '</div>' +
-      '</div>';
-    }).join("");
-  }
-
-  function jdwOpenAddDayModal() {
-    var nextNum = jdwState.days.length + 1;
-    jdwOpenModal({
-      title: "Tambah Hari Pelatihan",
-      desc: "Masukkan nama atau tanggal hari baru ke dalam matriks jadwal.",
-      showInput: true,
-      inputLabel: "Nama / Tanggal Hari",
-      inputPlaceholder: "Contoh: Hari ke-" + nextNum + " — Senin, 7 Des 2026",
-      inputValue: "Hari ke-" + nextNum,
-      confirmText: "Tambah Hari",
-      onConfirm: function(val) {
-        if (!val) return;
-        var newId = "day-" + Date.now();
-        jdwState.days.push({ id: newId, title: val, subtitle: "Agenda Lanjutan PID" });
-        jdwEnsureStructure();
-        jdwSaveState();
-        jdwRenderScheduleMatrix();
-        jdwShowToast("📅 Hari baru berhasil ditambahkan");
-      }
-    });
-  }
-
-  function jdwOpenEditDayModal(dayId) {
-    var day = jdwState.days.find(function(d) { return d.id === dayId; });
-    if (!day) return;
-    jdwOpenModal({
-      title: "Edit Nama Hari",
-      desc: "Perbarui label judul hari pelatihan ini.",
-      showInput: true,
-      inputLabel: "Judul Hari",
-      inputValue: day.title,
-      confirmText: "Simpan Perubahan",
-      onConfirm: function(val) {
-        if (!val) return;
-        day.title = val;
-        jdwSaveState();
-        jdwRenderScheduleMatrix();
-        jdwShowToast("✏️ Nama hari diperbarui");
-      }
-    });
-  }
-
-  function jdwConfirmDeleteDay(dayId) {
-    var day = jdwState.days.find(function(d) { return d.id === dayId; });
-    if (!day) return;
-    jdwOpenModal({
-      title: "Hapus Hari Ini?",
-      desc: 'Seluruh jadwal penugasan instruktur pada "' + day.title + '" akan ikut terhapus.',
-      confirmText: "Ya, Hapus",
-      isDanger: true,
-      onConfirm: function() {
-        jdwState.days = jdwState.days.filter(function(d) { return d.id !== dayId; });
-        delete jdwState.assignments[dayId];
-        jdwSaveState();
-        jdwRenderInstructorSelector();
-        jdwRenderScheduleMatrix();
-        jdwShowToast("🗑️ Hari berhasil dihapus");
-      }
-    });
-  }
-
-  function jdwConfirmResetAll() {
-    jdwOpenModal({
-      title: "Reset Semua Jadwal?",
-      desc: "Tindakan ini akan mengosongkan seluruh kesanggupan waktu dari ke-20 instruktur.",
-      confirmText: "Reset Semua",
-      isDanger: true,
-      onConfirm: function() {
-        jdwState.days = JSON.parse(JSON.stringify(JDW_DEFAULT_DAYS));
-        jdwState.assignments = {};
-        jdwEnsureStructure();
-        jdwSaveState();
-        jdwRenderInstructorSelector();
-        jdwRenderScheduleMatrix();
-        jdwPopulateFilterOptions();
-        jdwRenderRekapView();
-        jdwShowToast("🔄 Seluruh jadwal berhasil direset");
-      }
-    });
-  }
-
-  function jdwPopulateFilterOptions() {
-    var daySelect = document.getElementById("jdw-filter-day");
-    var instSelect = document.getElementById("jdw-filter-instructor");
-    var currentDay = daySelect.value;
-    var currentInst = instSelect.value;
-
-    daySelect.innerHTML = '<option value="ALL">Semua Hari Pelatihan</option>' +
-      jdwState.days.map(function(d) {
-        return '<option value="' + d.id + '">' + d.title + '</option>';
-      }).join("");
-
-    instSelect.innerHTML = '<option value="ALL">Semua Instruktur (20 Orang)</option>' +
-      JDW_INSTRUCTORS.map(function(i) {
-        return '<option value="' + i.id + '">' + i.name + '</option>';
-      }).join("");
-
-    if (Array.from(daySelect.options).some(function(o) { return o.value === currentDay; })) daySelect.value = currentDay;
-    if (Array.from(instSelect.options).some(function(o) { return o.value === currentInst; })) instSelect.value = currentInst;
-  }
-
-  function jdwRenderRekapView() {
-    jdwEnsureStructure();
-    var filterDay = document.getElementById("jdw-filter-day").value;
-    var filterShift = document.getElementById("jdw-filter-shift").value;
-    var filterInst = document.getElementById("jdw-filter-instructor").value;
-
-    var container = document.getElementById("jdw-rekap-cards-container");
-    var filteredDays = filterDay === "ALL" ? jdwState.days : jdwState.days.filter(function(d) { return d.id === filterDay; });
-    var filteredShifts = filterShift === "ALL" ? JDW_SHIFTS : JDW_SHIFTS.filter(function(s) { return s.key === filterShift; });
-
-    container.innerHTML = filteredDays.map(function(day) {
-      var rowsHtml = filteredShifts.map(function(shift) {
-        var ids = jdwState.assignments[day.id][shift.key] || [];
-        if (filterInst !== "ALL") {
-          ids = ids.filter(function(id) { return String(id) === String(filterInst); });
-        }
-
-        var badges = ids.length === 0
-          ? '<span style="font-size:11.5px;color:#94A3B8;font-style:italic;">Belum ada instruktur bertugas</span>'
-          : '<div style="display:flex;flex-wrap:wrap;gap:5px;">' + ids.map(function(id) {
-              var inst = jdwGetInstructorById(id);
-              return '<span class="jdw-chip" style="background:' + inst.bg + ';">' + inst.name + '</span>';
-            }).join("") + '</div>';
-
-        return '<tr>' +
-          '<td style="width:160px;font-weight:800;"><span style="background:' + shift.badgeBg + ';color:' + shift.badgeColor + ';padding:2px 7px;border-radius:6px;font-size:11px;">' + shift.label + '</span><br><small style="color:#64748B;">' + shift.time + '</small></td>' +
-          '<td>' + badges + '</td>' +
-          '<td style="width:80px;text-align:center;font-weight:800;color:#7A0000;">' + ids.length + ' org</td>' +
-        '</tr>';
-      }).join("");
-
-      return '<div class="jdw-card">' +
-        '<div style="background:#7A0000;color:#ffffff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;">' +
-          '<strong style="font-size:13.5px;color:#D4AF37;">' + day.title + '</strong>' +
-          '<span style="font-size:11px;color:#F8FAFC;">' + (day.subtitle || '') + '</span>' +
-        '</div>' +
-        '<div style="overflow-x:auto;">' +
-          '<table class="pid-table">' +
-            '<tr><th>Waktu / Shift</th><th>Daftar Instruktur Bertugas</th><th style="text-align:center;">Jumlah</th></tr>' +
-            rowsHtml +
-          '</table>' +
-        '</div>' +
-      '</div>';
-    }).join("");
-
-    // Render statistik per instruktur
-    var statsGrid = document.getElementById("jdw-instructor-stats-grid");
-    statsGrid.innerHTML = JDW_INSTRUCTORS.map(function(inst) {
-      var count = jdwGetInstructorShiftCount(inst.id);
-      return '<div style="border:1px solid #E2E8F0;border-left:4px solid ' + inst.bg + ';border-radius:8px;padding:9px 11px;background:#ffffff;display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
-        '<span style="font-size:11.5px;font-weight:700;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + inst.name + '</span>' +
-        '<span style="font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:' + (count > 0 ? inst.bg : '#F1F5F9') + ';color:' + (count > 0 ? '#ffffff' : '#64748B') + ';flex-shrink:0;">' + count + ' shift</span>' +
-      '</div>';
-    }).join("");
-  }
-
-  function jdwCopyWhatsAppSummary() {
-    jdwEnsureStructure();
-    var lines = ["*JADWAL BERTUGAS INSTRUKTUR — PIDSBY2026*", "PC IMM Kota Surabaya (2–6 Des 2026)", ""];
-    jdwState.days.forEach(function(day) {
-      lines.push("📅 *" + day.title + "*");
-      JDW_SHIFTS.forEach(function(shift) {
-        var ids = jdwState.assignments[day.id][shift.key] || [];
-        var names = ids.length > 0
-          ? ids.map(function(id) { return jdwGetInstructorById(id).name; }).join(", ")
-          : "_Belum terisi_";
-        lines.push("• *" + shift.label + " (" + shift.time + "):* " + names);
-      });
-      lines.push("");
-    });
-
-    var text = lines.join("\n");
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function() {
-        jdwShowToast("📋 Rekap format WhatsApp berhasil disalin!");
-      }).catch(function() {
-        jdwFallbackCopy(text);
-      });
-    } else {
-      jdwFallbackCopy(text);
-    }
-  }
-
-  function jdwFallbackCopy(text) {
-    var ta = document.createElement("textarea");
-    ta.value = text;
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand("copy");
-    document.body.removeChild(ta);
-    jdwShowToast("📋 Rekap format WhatsApp berhasil disalin!");
-  }
-
-  function jdwExportToCSV() {
-    jdwEnsureStructure();
-    var rows = [["Hari", "Shift", "Waktu", "Jumlah Instruktur", "Daftar Nama Instruktur"]];
-    jdwState.days.forEach(function(day) {
-      JDW_SHIFTS.forEach(function(shift) {
-        var ids = jdwState.assignments[day.id][shift.key] || [];
-        var names = ids.map(function(id) { return jdwGetInstructorById(id).name; }).join("; ");
-        rows.push([day.title, shift.label, shift.time, ids.length, names || "-"]);
-      });
-    });
-
-    var csvContent = "data:text/csv;charset=utf-8," + rows.map(function(r) {
-      return r.map(function(c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(",");
-    }).join("\n");
-
-    var encodedUri = encodeURI(csvContent);
-    var link = document.createElement("a");
-    link.setAttribute("href", encodedUri);
-    link.setAttribute("download", "Jadwal_Instruktur_PIDSBY2026.csv");
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    jdwShowToast("📊 File CSV/Excel berhasil diunduh");
-  }
-
-  function jdwExportJSON() {
-    var dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(jdwState, null, 2));
-    var link = document.createElement("a");
-    link.setAttribute("href", dataStr);
-    link.setAttribute("download", "Backup_Jadwal_PIDSBY2026.json");
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    jdwShowToast("💾 Backup JSON berhasil diunduh");
-  }
-
-  function jdwImportJSON(event) {
-    var file = event.target.files[0];
-    if (!file) return;
-    var reader = new FileReader();
-    reader.onload = function(e) {
-      try {
-        var parsed = JSON.parse(e.target.result);
-        if (parsed && Array.isArray(parsed.days) && typeof parsed.assignments === "object") {
-          jdwState.days = parsed.days;
-          jdwState.assignments = parsed.assignments;
-          if (parsed.selectedInstructorId) jdwState.selectedInstructorId = parsed.selectedInstructorId;
-          jdwEnsureStructure();
-          jdwSaveState();
-          jdwRenderInstructorSelector();
-          jdwRenderScheduleMatrix();
-          jdwPopulateFilterOptions();
-          jdwRenderRekapView();
-          jdwShowToast("✅ Data backup JSON berhasil dimuat");
-        } else {
-          jdwShowToast("⚠️ Format file JSON tidak valid");
-        }
-      } catch (err) {
-        jdwShowToast("⚠️ Gagal membaca file JSON");
-      }
-    };
-    reader.readAsText(file);
-    event.target.value = "";
-  }
-
-  // Inisialisasi aman saat halaman selesai dimuat
-  function initAllPidFeatures() {
-    try {
-      jdwLoadState();
-      jdwUpdateTotalBadge();
-      jdwRenderInstructorSelector();
-      jdwRenderScheduleMatrix();
-      if (window.lucide && typeof window.lucide.createIcons === 'function') {
-        window.lucide.createIcons();
-      }
-    } catch (err) {
-      console.error("Init error:", err);
-    }
-  }
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initAllPidFeatures);
-  } else {
-    initAllPidFeatures();
-  }
-<script>
-  function toggleDrawer() {
-    document.getElementById('pid-drawer').classList.toggle('open');
-    document.getElementById('pid-overlay').classList.toggle('open');
-  }
-  function openPage(pageId, labelText, btnEl) {
-    var pages = document.querySelectorAll('.pid-page');
-    for (var i = 0; i < pages.length; i++) { pages[i].classList.remove('active'); }
-    document.getElementById(pageId).classList.add('active');
-    var menuItems = document.querySelectorAll('.pid-menu-item');
-    for (var j = 0; j < menuItems.length; j++) { menuItems[j].classList.remove('active'); }
-    if (btnEl) { btnEl.classList.add('active'); }
-    document.getElementById('current-page-label').textContent = labelText;
-    toggleDrawer();
-    if (window.lucide && typeof window.lucide.createIcons === 'function') { window.lucide.createIcons(); }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-  function openPageById(pageId, labelText) {
-    var pages = document.querySelectorAll('.pid-page');
-    for (var i = 0; i < pages.length; i++) { pages[i].classList.remove('active'); }
-    document.getElementById(pageId).classList.add('active');
-    var menuItems = document.querySelectorAll('.pid-menu-item');
-    for (var j = 0; j < menuItems.length; j++) {
-      menuItems[j].classList.remove('active');
-      if (menuItems[j].getAttribute('onclick').indexOf(pageId) !== -1) { menuItems[j].classList.add('active'); }
-    }
-    document.getElementById('current-page-label').textContent = labelText;
-    if (window.lucide && typeof window.lucide.createIcons === 'function') { window.lucide.createIcons(); }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-  function openIotSub(subId, btnEl) {
-    var subs = document.querySelectorAll('.iot-subpage');
-    for (var i = 0; i < subs.length; i++) { subs[i].classList.remove('active'); }
-    document.getElementById(subId).classList.add('active');
-    var cards = document.querySelectorAll('.iot-menu-card');
-    for (var j = 0; j < cards.length; j++) { cards[j].classList.remove('active'); }
-    if (btnEl) { btnEl.classList.add('active'); }
-  }
-  function toggleHpt(headerBtn) {
-    var body = headerBtn.nextElementSibling;
-    body.classList.toggle('open');
-  }
-  function openSimSub(subId, btnEl) {
-    var subs = document.querySelectorAll('.sim-subpage');
-    for (var i = 0; i < subs.length; i++) {
-      subs[i].classList.remove('active');
-      subs[i].style.display = 'none';
-    }
-    var target = document.getElementById(subId);
-    if (target) {
-      target.classList.add('active');
-      target.style.display = 'block';
-    }
-    var container = btnEl ? btnEl.parentElement : null;
-    if (container) {
-      var cards = container.querySelectorAll('.iot-menu-card');
-      for (var j = 0; j < cards.length; j++) { cards[j].classList.remove('active'); }
-    }
-    if (btnEl) { btnEl.classList.add('active'); }
-  }
-  function pidDay(btnEl, dayId) {
-    var panels = document.querySelectorAll('.pid-panel');
-    for (var i = 0; i < panels.length; i++) { panels[i].classList.remove('active'); }
-    var target = document.getElementById(dayId);
-    if (target) { target.classList.add('active'); }
-    var tabs = document.querySelectorAll('.pid-tab-btn');
-    for (var j = 0; j < tabs.length; j++) { tabs[j].classList.remove('active'); }
-    if (btnEl) { btnEl.classList.add('active'); }
-  }
-
-  // =========================================================================
+  function openSimSub(subId, bt  // =========================================================================
   // LOGIKA JADWAL BERTUGAS INSTRUKTUR (PIDSBY2026) - REAL-TIME CLOUD SYNC
   // =========================================================================
   const JDW_INSTRUCTORS = [
@@ -2955,7 +2250,11 @@
   ];
 
   const JDW_STORAGE_KEY = "pidsby2026_instructor_schedule_v2";
-  const JDW_SYNC_URL = "https://kvdb.io/Dr8K7mP2xQvN9wL4tJ6bY1/pidsby2026-korps-instruktur-surabaya-jadwal";
+  const JDW_SYNC_BUCKET = "pidsby2026-korps-instruktur-surabaya-jadwal";
+  const JDW_SYNC_ENDPOINTS = [
+    "https://kvdb.io/Dr8K7mP2xQvN9wL4tJ6bY1/" + JDW_SYNC_BUCKET,
+    "https://keyvalue.immanuel.co/api/KeyVal/GetValue/pidsby2026imm/" + JDW_SYNC_BUCKET
+  ];
 
   const JDW_DEFAULT_DAYS = [
     { id: "day-1", title: "Hari ke-1 (Rabu, 2 Des)", subtitle: "Check-in, Opening & Materi 1" },
@@ -3038,7 +2337,7 @@
     jdwIsSyncing = true;
     if (!silent) jdwSetSyncStatus("syncing", "Mengambil data terbaru...");
     try {
-      const res = await fetch(JDW_SYNC_URL + "?t=" + Date.now(), {
+      const res = await fetch(JDW_SYNC_ENDPOINTS[0] + "?t=" + Date.now(), {
         method: "GET",
         cache: "no-store"
       });
@@ -3085,7 +2384,7 @@
         assignments: jdwState.assignments,
         updatedAt: jdwState.updatedAt
       });
-      const res = await fetch(JDW_SYNC_URL, {
+      const res = await fetch(JDW_SYNC_ENDPOINTS[0], {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=UTF-8" },
         body: payload
@@ -3564,7 +2863,7 @@
       lines.push("");
     });
 
-    var text = lines.join("\\n");
+    var text = lines.join("\n");
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function() {
         jdwShowToast("📋 Rekap format WhatsApp berhasil disalin!");
@@ -3599,7 +2898,7 @@
 
     var csvContent = "data:text/csv;charset=utf-8," + rows.map(function(r) {
       return r.map(function(c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(",");
-    }).join("\\n");
+    }).join("\n");
 
     var encodedUri = encodeURI(csvContent);
     var link = document.createElement("a");
@@ -3637,6 +2936,33 @@
           jdwSaveState(true);
           jdwRefreshAllViews();
           jdwShowToast("✅ Data backup JSON berhasil dimuat & disinkronkan");
+        } else {
+          jdwShowToast("⚠️ Format file JSON tidak valid");
+        }
+      } catch (err) {
+        jdwShowToast("⚠️ Gagal membaca file JSON");
+      }
+    };
+    reader.readAsText(file);
+    event.target.value = "";
+  }
+
+ile) return;
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        var parsed = JSON.parse(e.target.result);
+        if (parsed && Array.isArray(parsed.days) && typeof parsed.assignments === "object") {
+          jdwState.days = parsed.days;
+          jdwState.assignments = parsed.assignments;
+          if (parsed.selectedInstructorId) jdwState.selectedInstructorId = parsed.selectedInstructorId;
+          jdwEnsureStructure();
+          jdwSaveState();
+          jdwRenderInstructorSelector();
+          jdwRenderScheduleMatrix();
+          jdwPopulateFilterOptions();
+          jdwRenderRekapView();
+          jdwShowToast("✅ Data backup JSON berhasil dimuat");
         } else {
           jdwShowToast("⚠️ Format file JSON tidak valid");
         }
