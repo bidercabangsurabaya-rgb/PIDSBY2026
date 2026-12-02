@@ -2259,7 +2259,8 @@
   };
 
   // =========================================================================
-  // LOGIKA JADWAL BERTUGAS INSTRUKTUR (PIDSBY2026) - ISOLATED & ANTI-CRASH
+  // LOGIKA JADWAL BERTUGAS INSTRUKTUR (PIDSBY2026)
+  // REAL-TIME MULTI-DEVICE SYNC (GUN.JS WEBSOCKET + CRDT SLOT-LEVEL MERGE)
   // =========================================================================
   (function() {
     var JDW_INSTRUCTORS = [
@@ -2292,8 +2293,14 @@
       { key: "malam", label: "Malam", time: "19.00–03.00", badgeBg: "#E0E7FF", badgeColor: "#3730A3" }
     ];
 
-    var JDW_STORAGE_KEY = "pidsby2026_instructor_schedule_v3";
-    var JDW_SYNC_URL = "https://kvdb.io/A9xP3mK7vR2nL8wQ5tJ4bY/pidsby2026-korps-instruktur-surabaya-jadwal-v1";
+    var JDW_STORAGE_KEY = "pidsby2026_instructor_schedule_crdt_v4";
+    var JDW_ROOM_ID = "pidsby2026_korps_instruktur_sby_jadwal_live_room_v4";
+    var JDW_GUN_PEERS = [
+      "https://gun-manhattan.herokuapp.com/gun",
+      "https://peer.wallie.io/gun",
+      "https://gundb-relay-mlcl.onrender.com/gun",
+      "https://relay.peer.ooo/gun"
+    ];
 
     var JDW_DEFAULT_DAYS = [
       { id: "day-1", title: "Hari ke-1 (Rabu, 2 Des)", subtitle: "Check-in, Opening & Materi 1" },
@@ -2307,12 +2314,14 @@
       selectedInstructorId: 1,
       days: JSON.parse(JSON.stringify(JDW_DEFAULT_DAYS)),
       assignments: {},
-      updatedAt: 0
+      slotOps: {},
+      dayOps: {}
     };
 
-    var jdwIsSyncing = false;
-    var jdwPollTimer = null;
+    var gunInstance = null;
+    var gunRoom = null;
     var jdwModalConfirmCallback = null;
+    var jdwRefreshDebounce = null;
 
     function jdwSetSyncStatus(status, text) {
       var el = document.getElementById("jdw-sync-status");
@@ -2321,32 +2330,89 @@
         el.style.background = "#FEF3C7";
         el.style.color = "#92400E";
         el.style.borderColor = "#FDE68A";
-        el.innerHTML = "🔄 " + (text || "Menyinkronkan antar gawai...");
+        el.innerHTML = "🔄 " + (text || "Menyinkronkan antar HP...");
       } else if (status === "online") {
         el.style.background = "#DCFCE7";
         el.style.color = "#166534";
         el.style.borderColor = "#86EFAC";
-        el.innerHTML = "☁️ " + (text || "Tersinkron Live (Semua Gawai)");
+        el.innerHTML = "🟢 " + (text || "Real-Time Live Aktif (Semua HP)");
       } else {
         el.style.background = "#FEE2E2";
         el.style.color = "#991B1B";
         el.style.borderColor = "#FECACA";
-        el.innerHTML = "⚠️ " + (text || "Mode Lokal (Offline)");
+        el.innerHTML = "⚠️ " + (text || "Menghubungkan ulang jaringan...");
       }
     }
 
-    function jdwEnsureStructure() {
-      jdwState.days.forEach(function(day) {
-        if (!jdwState.assignments[day.id]) {
-          jdwState.assignments[day.id] = { pagi: [], siang: [], sore: [], malam: [] };
-        } else {
-          JDW_SHIFTS.forEach(function(s) {
-            if (!Array.isArray(jdwState.assignments[day.id][s.key])) {
-              jdwState.assignments[day.id][s.key] = [];
-            }
-          });
+    function jdwRebuildFromOps() {
+      var dayMap = {};
+      JDW_DEFAULT_DAYS.forEach(function(d, idx) {
+        dayMap[d.id] = {
+          id: d.id,
+          title: d.title,
+          subtitle: d.subtitle,
+          order: idx + 1,
+          deleted: false,
+          ts: 0
+        };
+      });
+
+      Object.keys(jdwState.dayOps).forEach(function(dayId) {
+        var op = jdwState.dayOps[dayId];
+        if (!op) return;
+        if (!dayMap[dayId]) {
+          dayMap[dayId] = {
+            id: dayId,
+            title: op.title || dayId,
+            subtitle: op.subtitle || "",
+            order: op.order || 99,
+            deleted: !!op.deleted,
+            ts: op.ts || 0
+          };
+        } else if ((op.ts || 0) >= (dayMap[dayId].ts || 0)) {
+          if (op.title) dayMap[dayId].title = op.title;
+          if (typeof op.subtitle === "string") dayMap[dayId].subtitle = op.subtitle;
+          if (typeof op.deleted === "boolean") dayMap[dayId].deleted = op.deleted;
+          if (op.order) dayMap[dayId].order = op.order;
+          dayMap[dayId].ts = op.ts || 0;
         }
       });
+
+      var activeDays = Object.keys(dayMap)
+        .map(function(k) { return dayMap[k]; })
+        .filter(function(d) { return !d.deleted; })
+        .sort(function(a, b) { return (a.order - b.order) || String(a.id).localeCompare(String(b.id)); });
+
+      if (activeDays.length === 0) {
+        activeDays = JSON.parse(JSON.stringify(JDW_DEFAULT_DAYS));
+      }
+      jdwState.days = activeDays;
+
+      var newAssignments = {};
+      jdwState.days.forEach(function(d) {
+        newAssignments[d.id] = { pagi: [], siang: [], sore: [], malam: [] };
+      });
+
+      var sortedSlotKeys = Object.keys(jdwState.slotOps).sort(function(a, b) {
+        return (jdwState.slotOps[a].ts || 0) - (jdwState.slotOps[b].ts || 0);
+      });
+
+      sortedSlotKeys.forEach(function(key) {
+        var op = jdwState.slotOps[key];
+        if (!op || !op.active) return;
+        var parts = key.split("__");
+        if (parts.length !== 3) return;
+        var dayId = parts[0];
+        var shiftKey = parts[1];
+        var instId = Number(parts[2]);
+        if (newAssignments[dayId] && Array.isArray(newAssignments[dayId][shiftKey])) {
+          if (newAssignments[dayId][shiftKey].indexOf(instId) === -1) {
+            newAssignments[dayId][shiftKey].push(instId);
+          }
+        }
+      });
+
+      jdwState.assignments = newAssignments;
     }
 
     function jdwLoadLocalCache() {
@@ -2354,102 +2420,145 @@
         var saved = localStorage.getItem(JDW_STORAGE_KEY);
         if (saved) {
           var parsed = JSON.parse(saved);
-          if (parsed && Array.isArray(parsed.days) && parsed.days.length > 0) jdwState.days = parsed.days;
-          if (parsed && typeof parsed.assignments === "object" && parsed.assignments !== null) jdwState.assignments = parsed.assignments;
           if (parsed && parsed.selectedInstructorId) jdwState.selectedInstructorId = parsed.selectedInstructorId;
-          if (parsed && parsed.updatedAt) jdwState.updatedAt = parsed.updatedAt;
+          if (parsed && typeof parsed.slotOps === "object" && parsed.slotOps !== null) jdwState.slotOps = parsed.slotOps;
+          if (parsed && typeof parsed.dayOps === "object" && parsed.dayOps !== null) jdwState.dayOps = parsed.dayOps;
         }
       } catch (e) {}
-      jdwEnsureStructure();
+      jdwRebuildFromOps();
     }
 
     function jdwSaveLocalCache() {
       try {
         localStorage.setItem(JDW_STORAGE_KEY, JSON.stringify({
           selectedInstructorId: jdwState.selectedInstructorId,
-          days: jdwState.days,
-          assignments: jdwState.assignments,
-          updatedAt: jdwState.updatedAt
+          slotOps: jdwState.slotOps,
+          dayOps: jdwState.dayOps
         }));
       } catch (e) {}
     }
 
-    window.jdwFetchCloudState = function(silent) {
-      if (jdwIsSyncing || typeof fetch !== "function") return Promise.resolve();
-      jdwIsSyncing = true;
-      if (!silent) jdwSetSyncStatus("syncing", "Mengambil data terbaru...");
-      return fetch(JDW_SYNC_URL + "?t=" + Date.now(), { method: "GET", cache: "no-store" })
-        .then(function(res) {
-          if (!res.ok) {
-            if (res.status === 404) {
-              jdwSetSyncStatus("online", "Live Sync Siap (Semua Gawai)");
-            } else {
-              jdwSetSyncStatus("offline", "Mode Lokal (Server Sibuk)");
-            }
-            return null;
-          }
-          return res.text();
-        })
-        .then(function(text) {
-          if (text && text.trim().charAt(0) === "{") {
-            var remote = JSON.parse(text);
-            if (remote && Array.isArray(remote.days) && typeof remote.assignments === "object") {
-              var remoteTime = Number(remote.updatedAt || 0);
-              if (remoteTime >= jdwState.updatedAt) {
-                jdwState.days = remote.days;
-                jdwState.assignments = remote.assignments;
-                jdwState.updatedAt = remoteTime;
-                jdwEnsureStructure();
-                jdwSaveLocalCache();
-                jdwRefreshAllViews();
-              } else if (jdwState.updatedAt > 0) {
-                window.jdwPushCloudState(true);
-              }
-            }
-          }
-          var nowStr = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-          jdwSetSyncStatus("online", "Live Sync Aktif • " + nowStr);
-        })
-        .catch(function() {
-          jdwSetSyncStatus("offline", "Mode Lokal (Offline)");
-        })
-        .finally(function() {
-          jdwIsSyncing = false;
-        });
-    };
-
-    window.jdwPushCloudState = function() {
-      if (typeof fetch !== "function") return Promise.resolve();
-      jdwSetSyncStatus("syncing", "Menyimpan ke server...");
-      var payload = JSON.stringify({
-        days: jdwState.days,
-        assignments: jdwState.assignments,
-        updatedAt: jdwState.updatedAt
-      });
-      return fetch(JDW_SYNC_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=UTF-8" },
-        body: payload
-      })
-        .then(function(res) {
-          if (res.ok) {
-            var nowStr = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-            jdwSetSyncStatus("online", "Tersimpan & Live • " + nowStr);
-          } else {
-            jdwSetSyncStatus("offline", "Tersimpan Lokal");
-          }
-        })
-        .catch(function() {
-          jdwSetSyncStatus("offline", "Tersimpan Lokal (Offline)");
-        });
-    };
-
-    function jdwSaveState(syncToCloud) {
-      if (syncToCloud !== false) jdwState.updatedAt = Date.now();
-      jdwSaveLocalCache();
-      jdwUpdateTotalBadge();
-      if (syncToCloud !== false) window.jdwPushCloudState();
+    function jdwScheduleRender() {
+      if (jdwRefreshDebounce) clearTimeout(jdwRefreshDebounce);
+      jdwRefreshDebounce = setTimeout(function() {
+        jdwRebuildFromOps();
+        jdwSaveLocalCache();
+        jdwRefreshAllViews();
+      }, 60);
     }
+
+    function jdwInitRealtimeSync() {
+      if (typeof window.Gun !== "function") {
+        jdwSetSyncStatus("offline", "Library sync belum termuat (Mode Lokal)");
+        return;
+      }
+      try {
+        gunInstance = window.Gun({
+          peers: JDW_GUN_PEERS,
+          localStorage: false
+        });
+        gunRoom = gunInstance.get(JDW_ROOM_ID);
+
+        gunRoom.get("slots").map().on(function(data, key) {
+          if (!data || typeof data !== "object" || !key) return;
+          var incomingTs = Number(data.ts || 0);
+          var localOp = jdwState.slotOps[key];
+          if (!localOp || incomingTs > (localOp.ts || 0)) {
+            jdwState.slotOps[key] = {
+              active: !!data.active,
+              ts: incomingTs
+            };
+            var nowStr = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+            jdwSetSyncStatus("online", "Live Sync • Update " + nowStr);
+            jdwScheduleRender();
+          }
+        });
+
+        gunRoom.get("days").map().on(function(data, dayId) {
+          if (!data || typeof data !== "object" || !dayId) return;
+          var incomingTs = Number(data.ts || 0);
+          var localDay = jdwState.dayOps[dayId];
+          if (!localDay || incomingTs > (localDay.ts || 0)) {
+            jdwState.dayOps[dayId] = {
+              title: data.title || dayId,
+              subtitle: data.subtitle || "",
+              order: Number(data.order || 99),
+              deleted: !!data.deleted,
+              ts: incomingTs
+            };
+            jdwScheduleRender();
+          }
+        });
+
+        Object.keys(jdwState.slotOps).forEach(function(key) {
+          var op = jdwState.slotOps[key];
+          if (op && op.ts > 0) {
+            gunRoom.get("slots").get(key).put({ active: !!op.active, ts: op.ts });
+          }
+        });
+        Object.keys(jdwState.dayOps).forEach(function(dayId) {
+          var dOp = jdwState.dayOps[dayId];
+          if (dOp && dOp.ts > 0) {
+            gunRoom.get("days").get(dayId).put(dOp);
+          }
+        });
+
+        jdwSetSyncStatus("online", "Real-Time Live Aktif (Semua HP)");
+      } catch (err) {
+        jdwSetSyncStatus("offline", "Mode Lokal (Koneksi Terbatas)");
+      }
+    }
+
+    function jdwPushSlotOp(dayId, shiftKey, instId, isActive) {
+      var key = dayId + "__" + shiftKey + "__" + instId;
+      var now = Date.now();
+      jdwState.slotOps[key] = { active: isActive, ts: now };
+      jdwRebuildFromOps();
+      jdwSaveLocalCache();
+
+      if (gunRoom) {
+        jdwSetSyncStatus("syncing", "Mengirim ke semua HP...");
+        gunRoom.get("slots").get(key).put({ active: isActive, ts: now }, function(ack) {
+          if (ack && !ack.err) {
+            var nowStr = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+            jdwSetSyncStatus("online", "Tersinkron ke Semua HP • " + nowStr);
+          }
+        });
+      }
+    }
+
+    function jdwPushDayOp(dayId, payload) {
+      var now = Date.now();
+      var fullOp = {
+        title: payload.title,
+        subtitle: payload.subtitle || "",
+        order: payload.order || 99,
+        deleted: !!payload.deleted,
+        ts: now
+      };
+      jdwState.dayOps[dayId] = fullOp;
+      jdwRebuildFromOps();
+      jdwSaveLocalCache();
+
+      if (gunRoom) {
+        gunRoom.get("days").get(dayId).put(fullOp);
+      }
+    }
+
+    window.jdwFetchCloudState = function(silent) {
+      if (!silent) {
+        jdwSetSyncStatus("syncing", "Menyegarkan koneksi live...");
+      }
+      if (!gunRoom) {
+        jdwInitRealtimeSync();
+      } else {
+        gunRoom.get("slots").once(function() {});
+        gunRoom.get("days").once(function() {});
+        var nowStr = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        jdwSetSyncStatus("online", "Real-Time Live Aktif • " + nowStr);
+      }
+      jdwRefreshAllViews();
+    };
 
     function jdwGetInstructorById(id) {
       for (var i = 0; i < JDW_INSTRUCTORS.length; i++) {
@@ -2524,7 +2633,6 @@
         window.jdwPopulateFilterOptions();
         window.jdwRenderRekapView();
       }
-      window.jdwFetchCloudState(true);
       if (window.lucide && typeof window.lucide.createIcons === "function") window.lucide.createIcons();
     };
 
@@ -2598,50 +2706,40 @@
     };
 
     window.jdwToggleAssignment = function(dayId, shiftKey) {
-      jdwEnsureStructure();
       var instId = jdwState.selectedInstructorId;
       var inst = jdwGetInstructorById(instId);
-      var list = jdwState.assignments[dayId][shiftKey];
-      var idx = list.indexOf(instId);
+      var list = (jdwState.assignments[dayId] && jdwState.assignments[dayId][shiftKey]) || [];
+      var isCurrentlyAssigned = list.indexOf(instId) !== -1;
       var dayObj = jdwState.days.find(function(d) { return d.id === dayId; });
       var shiftObj = JDW_SHIFTS.find(function(s) { return s.key === shiftKey; });
 
-      if (idx === -1) {
-        list.push(instId);
+      var nextActive = !isCurrentlyAssigned;
+      jdwPushSlotOp(dayId, shiftKey, instId, nextActive);
+
+      if (nextActive) {
         jdwShowToast('✅ <strong>' + inst.name + '</strong> ditambahkan ke ' + dayObj.title + ' (' + shiftObj.label + ')');
       } else {
-        list.splice(idx, 1);
         jdwShowToast('🗑️ <strong>' + inst.name + '</strong> dihapus dari ' + dayObj.title + ' (' + shiftObj.label + ')');
       }
 
-      jdwSaveState(true);
-      window.jdwRenderInstructorSelector();
-      window.jdwRenderScheduleMatrix();
+      jdwRefreshAllViews();
     };
 
     window.jdwRemoveSpecificInstructor = function(event, dayId, shiftKey, instId) {
       event.stopPropagation();
-      jdwEnsureStructure();
-      var list = jdwState.assignments[dayId][shiftKey];
-      var idx = list.indexOf(instId);
-      if (idx !== -1) {
-        var inst = jdwGetInstructorById(instId);
-        list.splice(idx, 1);
-        jdwSaveState(true);
-        window.jdwRenderInstructorSelector();
-        window.jdwRenderScheduleMatrix();
-        jdwShowToast('🗑️ <strong>' + inst.name + '</strong> dihapus dari jadwal');
-      }
+      var inst = jdwGetInstructorById(instId);
+      jdwPushSlotOp(dayId, shiftKey, instId, false);
+      jdwRefreshAllViews();
+      jdwShowToast('🗑️ <strong>' + inst.name + '</strong> dihapus dari jadwal');
     };
 
     window.jdwRenderScheduleMatrix = function() {
-      jdwEnsureStructure();
       var container = document.getElementById("jdw-schedule-matrix-container");
       if (!container) return;
       var activeInst = jdwGetInstructorById(jdwState.selectedInstructorId);
 
       container.innerHTML = jdwState.days.map(function(day, index) {
-        var dayAssignments = jdwState.assignments[day.id];
+        var dayAssignments = jdwState.assignments[day.id] || { pagi: [], siang: [], sore: [], malam: [] };
         var dayTotalCount = JDW_SHIFTS.reduce(function(acc, s) { return acc + dayAssignments[s.key].length; }, 0);
 
         var slotsHtml = JDW_SHIFTS.map(function(shift) {
@@ -2710,11 +2808,9 @@
         onConfirm: function(val) {
           if (!val) return;
           var newId = "day-" + Date.now();
-          jdwState.days.push({ id: newId, title: val, subtitle: "Agenda Lanjutan PID" });
-          jdwEnsureStructure();
-          jdwSaveState(true);
-          window.jdwRenderScheduleMatrix();
-          jdwShowToast("📅 Hari baru berhasil ditambahkan");
+          jdwPushDayOp(newId, { title: val, subtitle: "Agenda Lanjutan PID", order: nextNum, deleted: false });
+          jdwRefreshAllViews();
+          jdwShowToast("📅 Hari baru berhasil ditambahkan & disinkronkan");
         }
       });
     };
@@ -2731,9 +2827,8 @@
         confirmText: "Simpan Perubahan",
         onConfirm: function(val) {
           if (!val) return;
-          day.title = val;
-          jdwSaveState(true);
-          window.jdwRenderScheduleMatrix();
+          jdwPushDayOp(dayId, { title: val, subtitle: day.subtitle, order: day.order, deleted: false });
+          jdwRefreshAllViews();
           jdwShowToast("✏️ Nama hari diperbarui");
         }
       });
@@ -2744,15 +2839,12 @@
       if (!day) return;
       jdwOpenModal({
         title: "Hapus Hari Ini?",
-        desc: 'Seluruh jadwal penugasan instruktur pada "' + day.title + '" akan ikut terhapus.',
+        desc: 'Seluruh jadwal penugasan instruktur pada "' + day.title + '" akan ikut terhapus di semua HP.',
         confirmText: "Ya, Hapus",
         isDanger: true,
         onConfirm: function() {
-          jdwState.days = jdwState.days.filter(function(d) { return d.id !== dayId; });
-          delete jdwState.assignments[dayId];
-          jdwSaveState(true);
-          window.jdwRenderInstructorSelector();
-          window.jdwRenderScheduleMatrix();
+          jdwPushDayOp(dayId, { title: day.title, subtitle: day.subtitle, order: day.order, deleted: true });
+          jdwRefreshAllViews();
           jdwShowToast("🗑️ Hari berhasil dihapus");
         }
       });
@@ -2761,14 +2853,16 @@
     window.jdwConfirmResetAll = function() {
       jdwOpenModal({
         title: "Reset Semua Jadwal?",
-        desc: "Tindakan ini akan mengosongkan seluruh kesanggupan waktu dari ke-20 instruktur.",
+        desc: "Tindakan ini akan mengosongkan seluruh kesanggupan waktu dari ke-20 instruktur di semua HP.",
         confirmText: "Reset Semua",
         isDanger: true,
         onConfirm: function() {
-          jdwState.days = JSON.parse(JSON.stringify(JDW_DEFAULT_DAYS));
-          jdwState.assignments = {};
-          jdwEnsureStructure();
-          jdwSaveState(true);
+          Object.keys(jdwState.slotOps).forEach(function(key) {
+            var parts = key.split("__");
+            if (parts.length === 3) {
+              jdwPushSlotOp(parts[0], parts[1], Number(parts[2]), false);
+            }
+          });
           jdwRefreshAllViews();
           jdwShowToast("🔄 Seluruh jadwal berhasil direset");
         }
@@ -2793,7 +2887,6 @@
     };
 
     window.jdwRenderRekapView = function() {
-      jdwEnsureStructure();
       var dayEl = document.getElementById("jdw-filter-day");
       var shiftEl = document.getElementById("jdw-filter-shift");
       var instEl = document.getElementById("jdw-filter-instructor");
@@ -2808,8 +2901,9 @@
       var filteredShifts = filterShift === "ALL" ? JDW_SHIFTS : JDW_SHIFTS.filter(function(s) { return s.key === filterShift; });
 
       container.innerHTML = filteredDays.map(function(day) {
+        var dayData = jdwState.assignments[day.id] || { pagi: [], siang: [], sore: [], malam: [] };
         var rowsHtml = filteredShifts.map(function(shift) {
-          var ids = jdwState.assignments[day.id][shift.key] || [];
+          var ids = dayData[shift.key] || [];
           if (filterInst !== "ALL") {
             ids = ids.filter(function(id) { return String(id) === String(filterInst); });
           }
@@ -2855,12 +2949,12 @@
     };
 
     window.jdwCopyWhatsAppSummary = function() {
-      jdwEnsureStructure();
       var lines = ["*JADWAL BERTUGAS INSTRUKTUR — PIDSBY2026*", "PC IMM Kota Surabaya (2–6 Des 2026)", ""];
       jdwState.days.forEach(function(day) {
+        var dayData = jdwState.assignments[day.id] || { pagi: [], siang: [], sore: [], malam: [] };
         lines.push("📅 *" + day.title + "*");
         JDW_SHIFTS.forEach(function(shift) {
-          var ids = jdwState.assignments[day.id][shift.key] || [];
+          var ids = dayData[shift.key] || [];
           var names = ids.length > 0
             ? ids.map(function(id) { return jdwGetInstructorById(id).name; }).join(", ")
             : "_Belum terisi_";
@@ -2889,11 +2983,11 @@
     }
 
     window.jdwExportToCSV = function() {
-      jdwEnsureStructure();
       var rows = [["Hari", "Shift", "Waktu", "Jumlah Instruktur", "Daftar Nama Instruktur"]];
       jdwState.days.forEach(function(day) {
+        var dayData = jdwState.assignments[day.id] || { pagi: [], siang: [], sore: [], malam: [] };
         JDW_SHIFTS.forEach(function(shift) {
-          var ids = jdwState.assignments[day.id][shift.key] || [];
+          var ids = dayData[shift.key] || [];
           var names = ids.map(function(id) { return jdwGetInstructorById(id).name; }).join("; ");
           rows.push([day.title, shift.label, shift.time, ids.length, names || "-"]);
         });
@@ -2928,12 +3022,14 @@
       reader.onload = function(e) {
         try {
           var parsed = JSON.parse(e.target.result);
-          if (parsed && Array.isArray(parsed.days) && typeof parsed.assignments === "object") {
-            jdwState.days = parsed.days;
-            jdwState.assignments = parsed.assignments;
-            if (parsed.selectedInstructorId) jdwState.selectedInstructorId = parsed.selectedInstructorId;
-            jdwEnsureStructure();
-            jdwSaveState(true);
+          if (parsed && typeof parsed.slotOps === "object") {
+            Object.keys(parsed.slotOps).forEach(function(key) {
+              var parts = key.split("__");
+              var op = parsed.slotOps[key];
+              if (parts.length === 3 && op) {
+                jdwPushSlotOp(parts[0], parts[1], Number(parts[2]), !!op.active);
+              }
+            });
             jdwRefreshAllViews();
             jdwShowToast("✅ Data backup JSON berhasil dimuat & disinkronkan");
           } else {
@@ -2973,12 +3069,7 @@
 
       jdwLoadLocalCache();
       jdwRefreshAllViews();
-      window.jdwFetchCloudState(false);
-
-      if (jdwPollTimer) clearInterval(jdwPollTimer);
-      jdwPollTimer = setInterval(function() {
-        if (!document.hidden) window.jdwFetchCloudState(true);
-      }, 8000);
+      jdwInitRealtimeSync();
 
       document.addEventListener("visibilitychange", function() {
         if (!document.hidden) window.jdwFetchCloudState(true);
