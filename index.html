@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>PID PC IMM Kota Surabaya 2026</title>
+  <script src="https://unpkg.com/lucide@latest"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
 
@@ -471,6 +472,295 @@
       background: #4A0000; color: #CBD5E1; text-align: center;
       padding: 18px 14px; font-size: 11.5px; margin-top: 24px; width: 100%;
     }
+
+    /* =========================================================
+       CSS FITUR JADWAL BERTUGAS INSTRUKTUR (#page-jadwal)
+       ========================================================= */
+    .jdw-wrap * {
+      box-sizing: border-box;
+    }
+    .jdw-card {
+      background: #ffffff;
+      border-radius: 14px;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .jdw-header-bar {
+      background: linear-gradient(135deg, #5c0716 0%, #800020 60%, #4a0410 100%);
+      color: #ffffff;
+      padding: 16px;
+      border-radius: 14px;
+      border-bottom: 4px solid #D4AF37;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    @media (min-width: 768px) {
+      .jdw-header-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+    .jdw-tab-switcher {
+      display: flex;
+      background: rgba(59, 2, 12, 0.7);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.15);
+      gap: 4px;
+    }
+    .jdw-tab-btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: transparent;
+      color: #FEF3C7;
+      white-space: nowrap;
+    }
+    .jdw-tab-btn.active {
+      background: #D4AF37;
+      color: #3b020c;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .jdw-shift-legend {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    @media (min-width: 640px) {
+      .jdw-shift-legend { grid-template-columns: repeat(4, 1fr); }
+    }
+    .jdw-shift-pill {
+      padding: 8px 10px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .jdw-inst-grid {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      gap: 8px;
+      padding: 14px;
+      max-height: 290px;
+      overflow-y: auto;
+    }
+    @media (min-width: 560px) { .jdw-inst-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 820px) { .jdw-inst-grid { grid-template-columns: repeat(4, 1fr); } }
+
+    .jdw-inst-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1.5px solid #E2E8F0;
+      background: #ffffff;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+    .jdw-inst-btn:hover {
+      border-color: #CBD5E1;
+      background: #F8FAFC;
+    }
+    .jdw-inst-btn.selected {
+      box-shadow: 0 0 0 2px #D4AF37, 0 6px 14px -4px rgba(128, 0, 32, 0.25);
+    }
+    .jdw-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 800;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+    .jdw-day-box {
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      background: #ffffff;
+    }
+    .jdw-day-head {
+      background: #F8FAFC;
+      padding: 11px 14px;
+      border-bottom: 1px solid #E2E8F0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .jdw-shifts-grid {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      gap: 10px;
+      padding: 12px;
+    }
+    @media (min-width: 640px) { .jdw-shifts-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 920px) { .jdw-shifts-grid { grid-template-columns: repeat(4, 1fr); } }
+
+    .jdw-slot-card {
+      border: 1.5px dashed #CBD5E1;
+      border-radius: 10px;
+      padding: 10px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      background: #FFFDFB;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 118px;
+    }
+    .jdw-slot-card:hover {
+      border-color: #7A0000;
+      background: #FEF9E7;
+    }
+    .jdw-slot-card.has-active {
+      border-style: solid;
+      border-width: 2px;
+      background: #ffffff;
+    }
+    .jdw-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+    .jdw-chip-remove {
+      background: rgba(255,255,255,0.22);
+      border: none;
+      color: #ffffff;
+      border-radius: 50%;
+      width: 14px;
+      height: 14px;
+      font-size: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    .jdw-chip-remove:hover { background: rgba(0,0,0,0.4); }
+
+    .jdw-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .jdw-btn-maroon { background: #7A0000; color: #ffffff; }
+    .jdw-btn-maroon:hover { background: #5c0716; }
+    .jdw-btn-gold { background: #D4AF37; color: #111111; }
+    .jdw-btn-gold:hover { background: #b48a1e; color: #ffffff; }
+    .jdw-btn-emerald { background: #059669; color: #ffffff; }
+    .jdw-btn-emerald:hover { background: #047857; }
+    .jdw-btn-slate { background: #F1F5F9; color: #334155; border: 1px solid #CBD5E1; }
+    .jdw-btn-slate:hover { background: #E2E8F0; }
+    .jdw-btn-danger { background: #FFF1F2; color: #BE123C; border: 1px solid #FECDD3; }
+    .jdw-btn-danger:hover { background: #FFE4E6; }
+
+    .jdw-input, .jdw-select {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid #CBD5E1;
+      font-size: 12px;
+      font-weight: 600;
+      color: #1E293B;
+      background: #ffffff;
+    }
+    .jdw-input:focus, .jdw-select:focus {
+      outline: none;
+      border-color: #7A0000;
+      box-shadow: 0 0 0 2px rgba(122,0,0,0.15);
+    }
+
+    /* Toast & Custom Modal untuk Jadwal */
+    #jdw-toast-container {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 340px;
+      width: calc(100% - 32px);
+      pointer-events: none;
+    }
+    .jdw-toast {
+      pointer-events: auto;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: #0F172A;
+      color: #ffffff;
+      border-left: 4px solid #D4AF37;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      animation: fadeInPage 0.2s ease;
+    }
+    .jdw-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 2005;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .jdw-modal-backdrop.open { display: flex; }
+    .jdw-modal-box {
+      background: #ffffff;
+      border-radius: 14px;
+      border: 1px solid #E2E8F0;
+      max-width: 430px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.25);
+      animation: fadeInPage 0.18s ease;
+    }
   </style>
 </head>
 <body>
@@ -505,6 +795,7 @@
       <button type="button" class="pid-menu-item" onclick="openPage('page-rundown', 'Rundown PID (5 Hari)', this)">📅 Rundown Kegiatan</button>
       <button type="button" class="pid-menu-item" onclick="openPage('page-pemateri', 'Jajaran Pemateri (10 Materi)', this)">🎓 Pemateri PID</button>
       <button type="button" class="pid-menu-item" onclick="openPage('page-instruktur', 'Line Up Instruktur', this)">🛡️ Line Up Instruktur</button>
+      <button type="button" class="pid-menu-item" onclick="openPage('page-jadwal', 'Jadwal Bertugas Instruktur', this)">🗓️ Jadwal Bertugas Instruktur</button>
     </div>
   </aside>
 
@@ -555,6 +846,7 @@
           <button type="button" class="pid-quick-btn" onclick="openPageById('page-rundown', 'Rundown PID (5 Hari)')">📅 Rundown Acara</button>
           <button type="button" class="pid-quick-btn" onclick="openPageById('page-pemateri', 'Jajaran Pemateri (10 Materi)')">🎓 10 Pemateri</button>
           <button type="button" class="pid-quick-btn" onclick="openPageById('page-instruktur', 'Line Up Instruktur')">🛡️ Line Up Instruktur</button>
+          <button type="button" class="pid-quick-btn" style="background:#D4AF37; color:#111111;" onclick="openPageById('page-jadwal', 'Jadwal Bertugas Instruktur')">🗓️ Jadwal Instruktur</button>
         </div>
       </div>
     </div>
@@ -564,19 +856,17 @@
   <div id="page-akses" class="pid-page">
     <div class="pid-container">
       <div class="pid-sec-title">📲 Akses Cepat Peserta</div>
-      <div class="pid-sec-sub">Presensi kehadiran via SurveyHeart dan evaluasi pembelajaran via Google Form.</div>
+      <div class="pid-sec-sub">Akses dokumen pusat tautan absensi kehadiran serta formulir Pre-Test dan Post-Test peserta.</div>
       <div class="pid-grid-2">
-        <div class="pid-card pid-qr" style="margin-bottom:0;">
-          <h3 style="color:#7A0000; font-size:15.5px;">Absensi Kehadiran (SurveyHeart)</h3>
-          <p style="font-size:12px; color:#64748B;">Scan Kode QR di bawah atau tekan tombol untuk mengisi daftar hadir sesi.</p>
-          <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://surveyheart.com" alt="QR SurveyHeart">
-          <a href="https://surveyheart.com" target="_blank" class="pid-btn pid-btn-maroon">Buka Web SurveyHeart</a>
+        <div class="pid-card" style="display:flex; flex-direction:column; justify-content:center; border-top:4px solid #7A0000; margin-bottom:0;">
+          <h3 style="color:#7A0000; font-size:15.5px; margin-bottom:8px;">📋 Absensi Kehadiran Peserta</h3>
+          <p style="font-size:12px; color:#475569; margin-bottom:16px;">Tekan tombol di bawah ini untuk membuka halaman Google Doc yang memuat daftar tautan absensi tiap sesi kegiatan PID.</p>
+          <a href="https://docs.google.com/document/d/1_2D8yRc-yBTYe73Lzhzw4z7Pz5HfblTZkplfFUNokGI/edit?usp=drive_link" target="_blank" rel="noopener noreferrer" class="pid-btn pid-btn-maroon" style="margin-bottom:0;">📲 Buka Halaman Tautan Absensi (Google Doc)</a>
         </div>
-        <div class="pid-card" style="display:flex; flex-direction:column; justify-content:center; margin-bottom:0;">
-          <h3 style="color:#7A0000; font-size:15.5px; margin-bottom:8px;">Pre-Test &amp; Post-Test</h3>
-          <p style="font-size:12px; color:#475569; margin-bottom:16px;">Wajib diisi oleh seluruh peserta pada sesi awal (Pre-Test) dan akhir sesi harian (Post-Test Hari 1 s.d. Hari 5).</p>
-          <a href="https://forms.google.com" target="_blank" class="pid-btn pid-btn-maroon">📝 Link Pre-Test (Google Form)</a>
-          <a href="https://forms.google.com" target="_blank" class="pid-btn pid-btn-gold">✅ Link Post-Test (Google Form)</a>
+        <div class="pid-card" style="display:flex; flex-direction:column; justify-content:center; border-top:4px solid #D4AF37; margin-bottom:0;">
+          <h3 style="color:#7A0000; font-size:15.5px; margin-bottom:8px;">📝 Pre-Test &amp; Post-Test</h3>
+          <p style="font-size:12px; color:#475569; margin-bottom:16px;">Wajib diisi oleh seluruh peserta pada sesi awal (Pre-Test) dan akhir sesi harian (Post-Test Hari 1 s.d. Hari 5) melalui tautan Google Doc berikut:</p>
+          <a href="https://docs.google.com/document/d/1Qmvxx9EDIHaYmpTIJJHi36D-D5orfRa4FLrCHBYyVgo/edit?usp=drive_link" target="_blank" rel="noopener noreferrer" class="pid-btn pid-btn-gold" style="margin-bottom:0;">✅ Buka Halaman Pre-Test &amp; Post-Test (Google Doc)</a>
         </div>
       </div>
     </div>
@@ -1414,13 +1704,13 @@
             </tr>
             <tr><td>04.30–06.00</td><td>Sholat Subuh Berjamaah &amp; Bina Suasana</td><td class="pid-dur">90'</td><td>Penguatan spiritualitas pagi</td></tr>
             <tr><td>06.00–08.00</td><td>MCK, Olahraga Pagi, &amp; Sarapan</td><td class="pid-dur">120'</td><td>Kesiapan fisik</td></tr>
-            <tr class="hl-materi"><td><strong>08.00–09.30</strong></td><td><strong>Materi: Urgensi Sistem Perkaderan Ikatan (SPI) dalam Perkaderan</strong><br><small style="color:#7A0000;">Humanika Dian Nusantara, S.Ag., M.Pd.</small></td><td class="pid-dur">90'</td><td><strong>SPI 2025 sebagai peta navigasi mutu perkaderan</strong></td></tr>
+            <tr class="hl-materi"><td><strong>08.00–09.30</strong></td><td><strong>Simulasi Blok 1: FGD “Instruktur Persona Canvas”</strong></td><td class="pid-dur">90'</td><td><strong>Konsensus indikator baku profil instruktur ideal Surabaya</strong></td></tr>
             <tr><td>09.30–09.45</td><td>Ice Breaking Session</td><td class="pid-dur">15'</td><td>Peregangan &amp; penyegaran forum</td></tr>
             <tr><td>09.45–10.00</td><td>Coffee Break Pagi</td><td class="pid-dur">15'</td><td>Rehat sejenak</td></tr>
             <tr class="hl-materi"><td><strong>10.00–11.30</strong></td><td><strong>Materi: Microteaching dan Manajemen Kelas</strong><br><small style="color:#7A0000;">Dr. Nur Maslikhatun Nisa', M.Pd.</small></td><td class="pid-dur">90'</td><td><strong>Pembekalan teknik fasilitasi pembelajaran melalui praktik microteaching</strong></td></tr>
             <tr><td>11.30–11.45</td><td>Ice Breaking Session</td><td class="pid-dur">15'</td><td>Peregangan &amp; penyegaran forum</td></tr>
             <tr><td>11.45–13.30</td><td>Ishoma (Sholat Dzuhur &amp; Makan Siang)</td><td class="pid-dur">105'</td><td>Rehat siang</td></tr>
-            <tr class="hl-materi"><td><strong>13.30–15.00</strong></td><td><strong>Simulasi Blok 1: FGD “Instruktur Persona Canvas”</strong></td><td class="pid-dur">90'</td><td><strong>Konsensus indikator baku profil instruktur ideal Surabaya</strong></td></tr>
+            <tr class="hl-materi"><td><strong>13.30–15.00</strong></td><td><strong>Materi: Urgensi Sistem Perkaderan Ikatan (SPI) dalam Perkaderan</strong><br><small style="color:#7A0000;">Humanika Dian Nusantara, S.Ag., M.Pd.</small></td><td class="pid-dur">90'</td><td><strong>SPI 2025 sebagai peta navigasi mutu perkaderan</strong></td></tr>
             <tr><td>15.00–15.30</td><td>Sholat Ashar &amp; Coffee Break</td><td class="pid-dur">30'</td><td>Rehat sore</td></tr>
             <tr class="hl-materi"><td><strong>15.30–17.00</strong></td><td><strong>Materi: Pemetaan Kader – Membaca Psikologi &amp; Potensi</strong><br><small style="color:#7A0000;">M. Ainuddin Al Afghani</small></td><td class="pid-dur">90'</td><td><strong>Pendalaman Asesmen Trias (Gaya Belajar, Multiple Intelligences, RIASEC)</strong></td></tr>
             <tr><td>17.00–17.15</td><td>Ice Breaking Session</td><td class="pid-dur">15'</td><td>Peregangan &amp; penyegaran forum</td></tr>
@@ -1452,7 +1742,7 @@
             <tr><td>15.15–15.45</td><td>Sholat Ashar &amp; Coffee Break</td><td class="pid-dur">30'</td><td>Rehat sejenak</td></tr>
             <tr class="hl-materi"><td><strong>15.45–17.15</strong></td><td><strong>Simulasi Blok 3 Tahap 1: Self-TNA Kelompok</strong></td><td class="pid-dur">90'</td><td><strong>“Komisariat Mini” memetakan data anggota untuk menyusun Canvas TNA Riil</strong></td></tr>
             <tr><td>17.15–19.30</td><td>MCK, Sholat Maghrib, Isya, &amp; Makan Malam</td><td class="pid-dur">135'</td><td>Rehat malam</td></tr>
-            <tr class="hl-materi"><td><strong>19.30–21.00</strong></td><td><strong>Materi: Kontekstualisasi Kurikulum Perkaderan</strong><br><small style="color:#7A0000;">Dikky Syadqomullah, S.H.I., M.Hes.</small></td><td class="pid-dur">90'</td><td><strong>Teknik merumuskan 3 materi (1 Ideologi &amp; 2 Capita Selecta)</strong></td></tr>
+            <tr class="hl-materi"><td><strong>19.30–21.00</strong></td><td><strong>Materi: Kontekstualisasi Kurikulum Perkaderan</strong><br><small style="color:#7A0000;">Dr. H. Thoat Stiawan, S.H.I., M.H.I</small></td><td class="pid-dur">90'</td><td><strong>Teknik merumuskan 3 materi (1 Ideologi &amp; 2 Capita Selecta)</strong></td></tr>
             <tr><td>21.00–21.15</td><td>Ice Breaking Session</td><td class="pid-dur">15'</td><td>Peregangan &amp; penyegaran forum</td></tr>
             <tr class="hl-materi"><td><strong>21.15–22.15</strong></td><td><strong>Simulasi Blok 3 Tahap 2: Silang Kurikulum</strong></td><td class="pid-dur">60'</td><td><strong>Random Swap TNA: Kelompok B merumuskan 3 materi untuk Kelompok A</strong></td></tr>
             <tr><td>22.15–22.45</td><td>Post-Test Hari 3</td><td class="pid-dur">30'</td><td>Evaluasi pemahaman materi hari ketiga</td></tr>
@@ -1542,8 +1832,8 @@
           <div class="pid-p-info"><span class="pid-role gold">Materi 6</span><h4>Nur Fairuz Faizatul M.</h4><p>Desain Pelatihan Berbasis Canvas TNA</p></div>
         </div>
         <div class="pid-profile">
-          <img src="https://lh3.googleusercontent.com/d/1Lg7RAJkZJ22cxf_8DoRhuU3nN8b0WeP8" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1Lg7RAJkZJ22cxf_8DoRhuU3nN8b0WeP8&sz=w600';" alt="Dikky Syadqomullah, S.H.I., M.Hes.">
-          <div class="pid-p-info"><span class="pid-role gold">Materi 7</span><h4>Dikky Syadqomullah, S.H.I., M.Hes.</h4><p>Kontekstualisasi Kurikulum Perkaderan</p></div>
+          <img src="https://lh3.googleusercontent.com/d/1352CeIUvJOYVdU986OfQjUdWvpDlPswt" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1352CeIUvJOYVdU986OfQjUdWvpDlPswt&sz=w600';" alt="Dr. H. Thoat Stiawan, S.H.I., M.H.I">
+          <div class="pid-p-info"><span class="pid-role gold">Materi 7</span><h4>Dr. H. Thoat Stiawan, S.H.I., M.H.I</h4><p>Kontekstualisasi Kurikulum Perkaderan</p></div>
         </div>
         <div class="pid-profile">
           <img src="https://lh3.googleusercontent.com/d/1Lpsoa-2B2ncTaX916K8DRDxDv3S6dSwM" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1Lpsoa-2B2ncTaX916K8DRDxDv3S6dSwM&sz=w600';" alt="Dr. Nur Maslikhatun Nisa', M.Pd.">
@@ -1628,7 +1918,7 @@
           <div class="pid-p-info"><span class="pid-role">Instruktur Kelas</span><h4>Amizy Nova Airu A. K.</h4><p>Fasilitator Kelompok &amp; FGD</p></div>
         </div>
         <div class="pid-profile">
-          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='320' viewBox='0 0 300 320'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%237A0000'/><stop offset='100%' stop-color='%233A0000'/></linearGradient></defs><rect width='300' height='320' fill='url(%23g)'/><circle cx='150' cy='125' r='54' fill='none' stroke='%23D4AF37' stroke-width='3'/><text x='150' y='138' font-family='sans-serif' font-size='32' font-weight='800' fill='%23D4AF37' text-anchor='middle'>GR</text><text x='150' y='225' font-family='sans-serif' font-size='12' font-weight='700' fill='%23F8FAFC' text-anchor='middle'>KORPS INSTRUKTUR</text><text x='150' y='245' font-family='sans-serif' font-size='11' fill='%23D4AF37' text-anchor='middle'>PC IMM KOTA SURABAYA</text></svg>" alt="Gastiadirrijal Raja">
+          <img src="https://lh3.googleusercontent.com/d/1xP7WZaDFUBNzyUYcph5kji8YwHjsgR_q" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1xP7WZaDFUBNzyUYcph5kji8YwHjsgR_q&sz=w600';" alt="Gastiadirrijal Raja">
           <div class="pid-p-info"><span class="pid-role">Instruktur Kelas</span><h4>Gastiadirrijal Raja</h4><p>Fasilitator Kelompok &amp; FGD</p></div>
         </div>
         <div class="pid-profile">
@@ -1648,6 +1938,219 @@
           <div class="pid-p-info"><span class="pid-role gold">Orangnya Absurd</span><h4>Adi Swandana E. P.</h4><p>Elemen Kejutan &amp; Dinamika Forum</p></div>
         </div>
       </div>
+    </div>
+  </div>
+
+
+  <!-- TOAST & MODAL JADWAL INSTRUKTUR -->
+  <div id="jdw-toast-container"></div>
+
+  <div id="jdw-custom-modal" class="jdw-modal-backdrop">
+    <div class="jdw-modal-box">
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+        <div style="width:36px; height:36px; border-radius:10px; background:#FDF2F4; color:#7A0000; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+          <i data-lucide="calendar-plus" style="width:18px; height:18px;"></i>
+        </div>
+        <h3 id="jdw-modal-title" style="font-size:15.5px; font-weight:800; color:#0F172A;">Judul Modal</h3>
+      </div>
+      <p id="jdw-modal-desc" style="font-size:12.5px; color:#475569; margin-bottom:14px; line-height:1.5;">Deskripsi modal.</p>
+      <div id="jdw-modal-input-wrap" style="margin-bottom:16px; display:none;">
+        <label id="jdw-modal-input-label" style="display:block; font-size:11px; font-weight:800; text-transform:uppercase; color:#64748B; margin-bottom:5px;">Nama / Tanggal Hari</label>
+        <input type="text" id="jdw-modal-input" class="jdw-input" placeholder="Contoh: Hari ke-6 — Senin, 7 Des 2026" />
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button id="jdw-modal-cancel" type="button" class="jdw-btn jdw-btn-slate">Batal</button>
+        <button id="jdw-modal-confirm" type="button" class="jdw-btn jdw-btn-maroon">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HALAMAN 8: JADWAL BERTUGAS INSTRUKTUR -->
+  <div id="page-jadwal" class="pid-page jdw-wrap">
+    <div class="pid-container">
+      <div class="pid-sec-title">🗓️ Jadwal Bertugas Instruktur — PIDSBY2026</div>
+      <div class="pid-sec-sub">Input kesanggupan waktu bertugas per shift (Pagi, Siang, Sore, Malam) dan pantau rekap otomatis seluruh 20 instruktur.</div>
+
+      <!-- HEADER BANNER & TAB SWITCHER -->
+      <div class="jdw-header-bar">
+        <div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+            <span style="background:rgba(212,175,55,0.22); color:#FDE68A; border:1px solid rgba(212,175,55,0.45); padding:2px 8px; border-radius:6px; font-size:10.5px; font-weight:800;">PIDSBY2026</span>
+            <span style="font-size:11.5px; color:#FDE68A;">2 – 6 Desember 2026 • PDM Kota Surabaya</span>
+          </div>
+          <h3 style="font-size:17px; font-weight:800; color:#ffffff;">Sistem Penjadwalan Instruktur Bertugas</h3>
+        </div>
+
+        <div class="jdw-tab-switcher">
+          <button type="button" id="jdw-tab-btn-input" class="jdw-tab-btn active" onclick="jdwSwitchTab('input')">
+            <i data-lucide="calendar-check-2" style="width:15px; height:15px;"></i>
+            <span>1. Input Ketersediaan</span>
+          </button>
+          <button type="button" id="jdw-tab-btn-rekap" class="jdw-tab-btn" onclick="jdwSwitchTab('rekap')">
+            <i data-lucide="users" style="width:15px; height:15px;"></i>
+            <span>2. Rekap Jadwal</span>
+            <span id="jdw-badge-total-slots" style="background:rgba(255,255,255,0.2); padding:1px 6px; border-radius:999px; font-size:10.5px;">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- INFO PEMBAGIAN WAKTU SHIFT -->
+      <div class="jdw-card" style="padding:13px 15px;">
+        <div style="display:flex; align-items:center; gap:7px; font-size:12.5px; font-weight:800; color:#7A0000;">
+          <i data-lucide="clock" style="width:16px; height:16px;"></i>
+          <span>Pembagian 4 Shift Waktu Bertugas (1 Shift dapat diisi banyak instruktur):</span>
+        </div>
+        <div class="jdw-shift-legend">
+          <div class="jdw-shift-pill" style="background:#FFFBEB; border:1px solid #FDE68A; color:#92400E;">
+            <span>🌅 Pagi</span><span>03.00–08.00</span>
+          </div>
+          <div class="jdw-shift-pill" style="background:#F0F9FF; border:1px solid #BAE6FD; color:#075985;">
+            <span>☀️ Siang</span><span>08.00–13.00</span>
+          </div>
+          <div class="jdw-shift-pill" style="background:#FFF7ED; border:1px solid #FED7AA; color:#9A3412;">
+            <span>🌇 Sore</span><span>13.00–19.00</span>
+          </div>
+          <div class="jdw-shift-pill" style="background:#EEF2FF; border:1px solid #C7D2FE; color:#3730A3;">
+            <span>🌙 Malam</span><span>19.00–03.00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================= -->
+      <!-- VIEW 1: INPUT KETERSEDIAAN INSTRUKTUR                         -->
+      <!-- ============================================================= -->
+      <div id="jdw-view-input">
+        <!-- STEP 1: PILIH INSTRUKTUR -->
+        <div class="jdw-card">
+          <div style="padding:14px 16px; border-bottom:1px solid #E2E8F0; background:linear-gradient(to right, #FDF2F4, #FFFBEB, #FFFFFF); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+            <div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="width:22px; height:22px; border-radius:50%; background:#7A0000; color:#ffffff; font-size:11px; font-weight:800; display:inline-flex; align-items:center; justify-content:center;">1</span>
+                <h4 style="font-size:14.5px; font-weight:800; color:#0F172A;">Pilih Nama &amp; Warna Identitas Instruktur</h4>
+              </div>
+              <p style="font-size:11.5px; color:#475569; margin-top:3px;">Klik nama Anda di bawah ini, lalu ketuk kotak waktu (Pagi / Siang / Sore / Malam) pada hari yang Anda sanggupi.</p>
+            </div>
+            <div style="width:100%; max-width:240px; position:relative;">
+              <input type="text" id="jdw-search-instructor" oninput="jdwRenderInstructorSelector()" placeholder="🔍 Cari nama instruktur..." class="jdw-input" />
+            </div>
+          </div>
+
+          <!-- BANNER MODE AKTIF -->
+          <div style="background:#0F172A; color:#ffffff; padding:10px 16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span style="font-size:11px; text-transform:uppercase; letter-spacing:0.5px; color:#94A3B8; font-weight:700;">Mode Pengisian Aktif:</span>
+              <div id="jdw-active-instructor-pill" style="display:inline-flex; align-items:center; gap:6px; padding:4px 11px; border-radius:999px; font-size:12px; font-weight:800;"></div>
+            </div>
+            <span style="font-size:11px; color:#CBD5E1;">Ketuk kotak shift di bawah untuk menambah / membatalkan kesanggupan</span>
+          </div>
+
+          <!-- GRID 20 INSTRUKTUR -->
+          <div id="jdw-instructor-grid" class="jdw-inst-grid"></div>
+        </div>
+
+        <!-- STEP 2: MATRIKS JADWAL HARI & 4 SHIFT -->
+        <div class="jdw-card" style="margin-bottom:0;">
+          <div style="padding:14px 16px; border-bottom:1px solid #E2E8F0; background:#F8FAFC; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="width:22px; height:22px; border-radius:50%; background:#7A0000; color:#ffffff; font-size:11px; font-weight:800; display:inline-flex; align-items:center; justify-content:center;">2</span>
+              <div>
+                <h4 style="font-size:14.5px; font-weight:800; color:#0F172A;">Matriks Kesanggupan Waktu Bertugas</h4>
+                <p style="font-size:11.5px; color:#64748B;">Klik kotak waktu untuk menandai atau menghapus kesanggupan instruktur aktif.</p>
+              </div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" onclick="jdwOpenAddDayModal()" class="jdw-btn jdw-btn-maroon">
+                <i data-lucide="plus" style="width:14px; height:14px;"></i>
+                <span>Tambah Hari</span>
+              </button>
+              <button type="button" onclick="jdwSwitchTab('rekap')" class="jdw-btn jdw-btn-gold">
+                <i data-lucide="layout-list" style="width:14px; height:14px;"></i>
+                <span>Lihat Rekap Bertugas</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="jdw-schedule-matrix-container" style="padding:14px;"></div>
+        </div>
+      </div>
+
+      <!-- ============================================================= -->
+      <!-- VIEW 2: REKAP & FILTER JADWAL BERTUGAS                        -->
+      <!-- ============================================================= -->
+      <div id="jdw-view-rekap" style="display:none;">
+        <div class="jdw-card" style="padding:16px;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; border-bottom:1px solid #F1F5F9; padding-bottom:12px; margin-bottom:14px;">
+            <div>
+              <h4 style="font-size:15px; font-weight:800; color:#0F172A;">📋 Rekapitulasi Instruktur Bertugas per Hari &amp; Waktu</h4>
+              <p style="font-size:12px; color:#64748B; margin-top:2px;">Daftar nama instruktur yang siap bertugas pada setiap hari dan pembagian shift secara otomatis.</p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <button type="button" onclick="jdwCopyWhatsAppSummary()" class="jdw-btn jdw-btn-emerald">
+                <i data-lucide="message-square-share" style="width:14px; height:14px;"></i>
+                <span>Salin Format WA</span>
+              </button>
+              <button type="button" onclick="jdwExportToCSV()" class="jdw-btn jdw-btn-maroon">
+                <i data-lucide="file-spreadsheet" style="width:14px; height:14px;"></i>
+                <span>Unduh CSV/Excel</span>
+              </button>
+              <button type="button" onclick="jdwExportJSON()" class="jdw-btn jdw-btn-slate">
+                <i data-lucide="download" style="width:14px; height:14px;"></i>
+                <span>Backup JSON</span>
+              </button>
+              <label class="jdw-btn jdw-btn-slate" style="cursor:pointer;">
+                <i data-lucide="upload" style="width:14px; height:14px;"></i>
+                <span>Muat JSON</span>
+                <input type="file" accept=".json" onchange="jdwImportJSON(event)" style="display:none;" />
+              </label>
+            </div>
+          </div>
+
+          <!-- FILTER CONTROLS -->
+          <div class="pid-grid-3">
+            <div>
+              <label style="display:block; font-size:10.5px; font-weight:800; text-transform:uppercase; color:#64748B; margin-bottom:4px;">Filter Hari Pelatihan</label>
+              <select id="jdw-filter-day" onchange="jdwRenderRekapView()" class="jdw-select">
+                <option value="ALL">Semua Hari Pelatihan</option>
+              </select>
+            </div>
+            <div>
+              <label style="display:block; font-size:10.5px; font-weight:800; text-transform:uppercase; color:#64748B; margin-bottom:4px;">Filter Waktu / Shift</label>
+              <select id="jdw-filter-shift" onchange="jdwRenderRekapView()" class="jdw-select">
+                <option value="ALL">Semua Waktu (Pagi, Siang, Sore, Malam)</option>
+                <option value="pagi">Pagi (03.00–08.00)</option>
+                <option value="siang">Siang (08.00–13.00)</option>
+                <option value="sore">Sore (13.00–19.00)</option>
+                <option value="malam">Malam (19.00–03.00)</option>
+              </select>
+            </div>
+            <div>
+              <label style="display:block; font-size:10.5px; font-weight:800; text-transform:uppercase; color:#64748B; margin-bottom:4px;">Filter Nama Instruktur</label>
+              <select id="jdw-filter-instructor" onchange="jdwRenderRekapView()" class="jdw-select">
+                <option value="ALL">Semua Instruktur (20 Orang)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- OUTPUT REKAP PER HARI -->
+        <div id="jdw-rekap-cards-container"></div>
+
+        <!-- STATISTIK BEBAN SHIFT 20 INSTRUKTUR -->
+        <div class="jdw-card" style="margin-bottom:0;">
+          <div style="padding:14px 16px; border-bottom:1px solid #E2E8F0; background:#F8FAFC; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+            <div>
+              <h4 style="font-size:14.5px; font-weight:800; color:#0F172A;">📊 Rekap Total Kesanggupan per Instruktur</h4>
+              <p style="font-size:11.5px; color:#64748B;">Memantau pemerataan jumlah sesi bertugas dari seluruh 20 instruktur.</p>
+            </div>
+            <button type="button" onclick="jdwConfirmResetAll()" class="jdw-btn jdw-btn-danger">
+              <i data-lucide="rotate-ccw" style="width:13px; height:13px;"></i>
+              <span>Reset Semua Jadwal</span>
+            </button>
+          </div>
+          <div id="jdw-instructor-stats-grid" class="pid-grid-4" style="padding:14px;"></div>
+        </div>
+      </div>
+
     </div>
   </div>
 
@@ -1673,6 +2176,7 @@
     if (btnEl) { btnEl.classList.add('active'); }
     document.getElementById('current-page-label').textContent = labelText;
     toggleDrawer();
+    if (window.lucide && typeof window.lucide.createIcons === 'function') { window.lucide.createIcons(); }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   function openPageById(pageId, labelText) {
@@ -1685,6 +2189,7 @@
       if (menuItems[j].getAttribute('onclick').indexOf(pageId) !== -1) { menuItems[j].classList.add('active'); }
     }
     document.getElementById('current-page-label').textContent = labelText;
+    if (window.lucide && typeof window.lucide.createIcons === 'function') { window.lucide.createIcons(); }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   function openIotSub(subId, btnEl) {
@@ -1719,6 +2224,632 @@
     for (var j = 0; j < panels.length; j++) { panels[j].classList.remove('active'); }
     btn.classList.add('active');
     document.getElementById(dayId).classList.add('active');
+  }
+
+  // =========================================================================
+  // LOGIKA JADWAL BERTUGAS INSTRUKTUR (PIDSBY2026)
+  // =========================================================================
+  const JDW_INSTRUCTORS = [
+    { id: 1,  name: "Jullyo Fredi Bobic",            bg: "#800020", lightBg: "#fdf2f4", border: "#f4a8b8" },
+    { id: 2,  name: "Nasrum Minallah",               bg: "#b45309", lightBg: "#fffbeb", border: "#fcd34d" },
+    { id: 3,  name: "Muhammad Bimo Wijoyo",          bg: "#1d4ed8", lightBg: "#eff6ff", border: "#93c5fd" },
+    { id: 4,  name: "Itsna Aprilia Nur",             bg: "#be185d", lightBg: "#fdf2f8", border: "#f9a8d4" },
+    { id: 5,  name: "Nuris Ersa Fiqliyah",           bg: "#047857", lightBg: "#ecfdf5", border: "#6ee7b7" },
+    { id: 6,  name: "Arina Maziza",                  bg: "#6d28d9", lightBg: "#f5f3ff", border: "#c4b5fd" },
+    { id: 7,  name: "Muhammad Iqbal Bagus Syaputra", bg: "#0e7490", lightBg: "#ecfeff", border: "#67e8f9" },
+    { id: 8,  name: "Ekky Nur Arvia Fahma",          bg: "#c2410c", lightBg: "#fff7ed", border: "#fdba74" },
+    { id: 9,  name: "Septi Nur Azizah",              bg: "#a21caf", lightBg: "#fdf4ff", border: "#f0abfc" },
+    { id: 10, name: "Hudzaifa Anaufal Qudus",        bg: "#15803d", lightBg: "#f0fdf4", border: "#86efac" },
+    { id: 11, name: "Shelbi Aisyah",                 bg: "#e11d48", lightBg: "#fff1f2", border: "#fda4af" },
+    { id: 12, name: "Nirzam Fahruh Irgy Al Hafidz",  bg: "#3730a3", lightBg: "#eef2ff", border: "#a5b4fc" },
+    { id: 13, name: "Muhammad Rifqi Ferdiansyah",    bg: "#0f766e", lightBg: "#f0fdfa", border: "#5eead4" },
+    { id: 14, name: "Muhammad Sayyid Mushaddaq",     bg: "#4d7c0f", lightBg: "#f7fee7", border: "#bef264" },
+    { id: 15, name: "Amizy Nova Airu A. K.",         bg: "#9333ea", lightBg: "#faf5ff", border: "#d8b4fe" },
+    { id: 16, name: "Gastiadirrijal Raja",           bg: "#0369a1", lightBg: "#f0f9ff", border: "#7dd3fc" },
+    { id: 17, name: "Muhammad Galang Maulana",       bg: "#9a3412", lightBg: "#fff7ed", border: "#fed7aa" },
+    { id: 18, name: "M. Nadlil Pratama",             bg: "#334155", lightBg: "#f8fafc", border: "#cbd5e1" },
+    { id: 19, name: "M. Danis Benevolensa",          bg: "#4338ca", lightBg: "#eef2ff", border: "#c7d2fe" },
+    { id: 20, name: "Adi Swandana E. P.",            bg: "#ca8a04", lightBg: "#fefce8", border: "#fde047" }
+  ];
+
+  const JDW_SHIFTS = [
+    { key: "pagi",  label: "Pagi",  time: "03.00–08.00", icon: "sunrise", badgeBg: "#FEF3C7", badgeColor: "#92400E" },
+    { key: "siang", label: "Siang", time: "08.00–13.00", icon: "sun",     badgeBg: "#E0F2FE", badgeColor: "#075985" },
+    { key: "sore",  label: "Sore",  time: "13.00–19.00", icon: "sunset",  badgeBg: "#FFEDD5", badgeColor: "#9A3412" },
+    { key: "malam", label: "Malam", time: "19.00–03.00", icon: "moon",    badgeBg: "#E0E7FF", badgeColor: "#3730A3" }
+  ];
+
+  const JDW_STORAGE_KEY = "pidsby2026_instructor_schedule_v1";
+
+  const JDW_DEFAULT_DAYS = [
+    { id: "day-1", title: "Hari ke-1 (Rabu, 2 Des)", subtitle: "Check-in, Opening & Materi 1" },
+    { id: "day-2", title: "Hari ke-2 (Kamis, 3 Des)", subtitle: "Materi 2–4 & Simulasi Blok 1" },
+    { id: "day-3", title: "Hari ke-3 (Jumat, 4 Des)", subtitle: "Materi 5–7 & Simulasi Blok 2–3" },
+    { id: "day-4", title: "Hari ke-4 (Sabtu, 5 Des)", subtitle: "Microteaching DAD Mini & Simulasi Blok 4" },
+    { id: "day-5", title: "Hari ke-5 (Minggu, 6 Des)", subtitle: "Grand Design, RTL Kolektif & Closing" }
+  ];
+
+  let jdwState = {
+    selectedInstructorId: 1,
+    days: JSON.parse(JSON.stringify(JDW_DEFAULT_DAYS)),
+    assignments: {}
+  };
+
+  function jdwLoadState() {
+    try {
+      const saved = localStorage.getItem(JDW_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && Array.isArray(parsed.days) && parsed.days.length > 0) {
+          jdwState.days = parsed.days;
+        }
+        if (parsed && typeof parsed.assignments === "object" && parsed.assignments !== null) {
+          jdwState.assignments = parsed.assignments;
+        }
+        if (parsed && parsed.selectedInstructorId) {
+          jdwState.selectedInstructorId = parsed.selectedInstructorId;
+        }
+      }
+    } catch (e) {
+      console.error("Gagal memuat penyimpanan lokal:", e);
+    }
+    jdwEnsureStructure();
+  }
+
+  function jdwSaveState() {
+    try {
+      localStorage.setItem(JDW_STORAGE_KEY, JSON.stringify(jdwState));
+    } catch (e) {
+      console.error("Gagal menyimpan ke penyimpanan lokal:", e);
+    }
+    jdwUpdateTotalBadge();
+  }
+
+  function jdwEnsureStructure() {
+    jdwState.days.forEach(function(day) {
+      if (!jdwState.assignments[day.id]) {
+        jdwState.assignments[day.id] = { pagi: [], siang: [], sore: [], malam: [] };
+      } else {
+        JDW_SHIFTS.forEach(function(s) {
+          if (!Array.isArray(jdwState.assignments[day.id][s.key])) {
+            jdwState.assignments[day.id][s.key] = [];
+          }
+        });
+      }
+    });
+  }
+
+  function jdwGetInstructorById(id) {
+    return JDW_INSTRUCTORS.find(function(inst) { return inst.id === Number(id); }) || JDW_INSTRUCTORS[0];
+  }
+
+  function jdwGetInitials(name) {
+    var parts = name.replace(/\./g, "").trim().split(/\s+/);
+    if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+    return (parts[0][0] + parts[1][0]).toUpperCase();
+  }
+
+  function jdwShowToast(message) {
+    var container = document.getElementById("jdw-toast-container");
+    if (!container) return;
+    var toast = document.createElement("div");
+    toast.className = "jdw-toast";
+    toast.innerHTML = '<span>' + message + '</span><button type="button" onclick="this.parentElement.remove()" style="background:none;border:none;color:#94A3B8;font-weight:800;cursor:pointer;">✕</button>';
+    container.appendChild(toast);
+    setTimeout(function() {
+      if (toast.parentElement) toast.remove();
+    }, 3000);
+  }
+
+  var jdwModalConfirmCallback = null;
+
+  function jdwOpenModal(opts) {
+    var modal = document.getElementById("jdw-custom-modal");
+    document.getElementById("jdw-modal-title").textContent = opts.title || "Konfirmasi";
+    document.getElementById("jdw-modal-desc").textContent = opts.desc || "";
+
+    var inputWrap = document.getElementById("jdw-modal-input-wrap");
+    var inputEl = document.getElementById("jdw-modal-input");
+    if (opts.showInput) {
+      inputWrap.style.display = "block";
+      document.getElementById("jdw-modal-input-label").textContent = opts.inputLabel || "Input";
+      inputEl.placeholder = opts.inputPlaceholder || "";
+      inputEl.value = opts.inputValue || "";
+    } else {
+      inputWrap.style.display = "none";
+    }
+
+    var confirmBtn = document.getElementById("jdw-modal-confirm");
+    confirmBtn.textContent = opts.confirmText || "Simpan";
+    confirmBtn.className = opts.isDanger ? "jdw-btn jdw-btn-danger" : "jdw-btn jdw-btn-maroon";
+
+    jdwModalConfirmCallback = opts.onConfirm;
+    modal.classList.add("open");
+    if (opts.showInput) setTimeout(function() { inputEl.focus(); }, 50);
+  }
+
+  function jdwCloseModal() {
+    var modal = document.getElementById("jdw-custom-modal");
+    modal.classList.remove("open");
+    jdwModalConfirmCallback = null;
+  }
+
+  document.getElementById("jdw-modal-cancel").addEventListener("click", jdwCloseModal);
+  document.getElementById("jdw-modal-confirm").addEventListener("click", function() {
+    var val = document.getElementById("jdw-modal-input").value.trim();
+    if (jdwModalConfirmCallback) jdwModalConfirmCallback(val);
+    jdwCloseModal();
+  });
+
+  function jdwSwitchTab(tabName) {
+    var viewInput = document.getElementById("jdw-view-input");
+    var viewRekap = document.getElementById("jdw-view-rekap");
+    var btnInput = document.getElementById("jdw-tab-btn-input");
+    var btnRekap = document.getElementById("jdw-tab-btn-rekap");
+
+    if (tabName === "input") {
+      viewInput.style.display = "block";
+      viewRekap.style.display = "none";
+      btnInput.classList.add("active");
+      btnRekap.classList.remove("active");
+      jdwRenderScheduleMatrix();
+    } else {
+      viewInput.style.display = "none";
+      viewRekap.style.display = "block";
+      btnRekap.classList.add("active");
+      btnInput.classList.remove("active");
+      jdwPopulateFilterOptions();
+      jdwRenderRekapView();
+    }
+    if (window.lucide) lucide.createIcons();
+  }
+
+  function jdwSelectInstructor(id) {
+    jdwState.selectedInstructorId = id;
+    jdwSaveState();
+    jdwRenderInstructorSelector();
+    jdwRenderScheduleMatrix();
+  }
+
+  function jdwGetInstructorShiftCount(instructorId) {
+    var count = 0;
+    jdwState.days.forEach(function(day) {
+      var dayData = jdwState.assignments[day.id];
+      if (!dayData) return;
+      JDW_SHIFTS.forEach(function(s) {
+        if (dayData[s.key] && dayData[s.key].indexOf(instructorId) !== -1) count++;
+      });
+    });
+    return count;
+  }
+
+  function jdwUpdateTotalBadge() {
+    var total = 0;
+    jdwState.days.forEach(function(day) {
+      var dayData = jdwState.assignments[day.id];
+      if (!dayData) return;
+      JDW_SHIFTS.forEach(function(s) {
+        total += (dayData[s.key] ? dayData[s.key].length : 0);
+      });
+    });
+    var badge = document.getElementById("jdw-badge-total-slots");
+    if (badge) badge.textContent = total;
+  }
+
+  function jdwRenderInstructorSelector() {
+    var grid = document.getElementById("jdw-instructor-grid");
+    var pill = document.getElementById("jdw-active-instructor-pill");
+    var query = (document.getElementById("jdw-search-instructor").value || "").toLowerCase().trim();
+    var activeInst = jdwGetInstructorById(jdwState.selectedInstructorId);
+    var activeCount = jdwGetInstructorShiftCount(activeInst.id);
+
+    pill.style.backgroundColor = activeInst.bg;
+    pill.style.color = "#ffffff";
+    pill.innerHTML = '<span style="background:rgba(255,255,255,0.22);padding:1px 6px;border-radius:999px;font-size:10px;">' + jdwGetInitials(activeInst.name) + '</span><span>' + activeInst.name + '</span><span style="opacity:0.85;font-size:10.5px;">(' + activeCount + ' shift)</span>';
+
+    var filtered = JDW_INSTRUCTORS.filter(function(inst) {
+      return inst.name.toLowerCase().indexOf(query) !== -1;
+    });
+
+    if (filtered.length === 0) {
+      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:20px;font-size:12px;color:#64748B;">Tidak ada nama instruktur yang cocok dengan "' + query + '".</div>';
+      return;
+    }
+
+    grid.innerHTML = filtered.map(function(inst) {
+      var isSelected = inst.id === jdwState.selectedInstructorId;
+      var count = jdwGetInstructorShiftCount(inst.id);
+      var styleAttr = isSelected
+        ? 'background:' + inst.lightBg + '; border-color:' + inst.bg + ';'
+        : '';
+      return '<button type="button" onclick="jdwSelectInstructor(' + inst.id + ')" class="jdw-inst-btn ' + (isSelected ? 'selected' : '') + '" style="' + styleAttr + '">' +
+        '<div style="display:flex;align-items:center;gap:8px;min-width:0;">' +
+          '<span class="jdw-avatar" style="background:' + inst.bg + ';">' + jdwGetInitials(inst.name) + '</span>' +
+          '<span style="font-size:11.5px;font-weight:700;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + inst.name + '</span>' +
+        '</div>' +
+        '<span style="font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;background:' + (count > 0 ? inst.bg : '#F1F5F9') + ';color:' + (count > 0 ? '#ffffff' : '#64748B') + ';flex-shrink:0;">' + count + '</span>' +
+      '</button>';
+    }).join("");
+  }
+
+  function jdwToggleAssignment(dayId, shiftKey) {
+    jdwEnsureStructure();
+    var instId = jdwState.selectedInstructorId;
+    var inst = jdwGetInstructorById(instId);
+    var list = jdwState.assignments[dayId][shiftKey];
+    var idx = list.indexOf(instId);
+    var dayObj = jdwState.days.find(function(d) { return d.id === dayId; });
+    var shiftObj = JDW_SHIFTS.find(function(s) { return s.key === shiftKey; });
+
+    if (idx === -1) {
+      list.push(instId);
+      jdwShowToast('✅ <strong>' + inst.name + '</strong> ditambahkan ke ' + dayObj.title + ' (' + shiftObj.label + ')');
+    } else {
+      list.splice(idx, 1);
+      jdwShowToast('🗑️ <strong>' + inst.name + '</strong> dihapus dari ' + dayObj.title + ' (' + shiftObj.label + ')');
+    }
+
+    jdwSaveState();
+    jdwRenderInstructorSelector();
+    jdwRenderScheduleMatrix();
+  }
+
+  function jdwRemoveSpecificInstructor(event, dayId, shiftKey, instId) {
+    event.stopPropagation();
+    jdwEnsureStructure();
+    var list = jdwState.assignments[dayId][shiftKey];
+    var idx = list.indexOf(instId);
+    if (idx !== -1) {
+      var inst = jdwGetInstructorById(instId);
+      list.splice(idx, 1);
+      jdwSaveState();
+      jdwRenderInstructorSelector();
+      jdwRenderScheduleMatrix();
+      jdwShowToast('🗑️ <strong>' + inst.name + '</strong> dihapus dari jadwal');
+    }
+  }
+
+  function jdwRenderScheduleMatrix() {
+    jdwEnsureStructure();
+    var container = document.getElementById("jdw-schedule-matrix-container");
+    var activeInst = jdwGetInstructorById(jdwState.selectedInstructorId);
+
+    container.innerHTML = jdwState.days.map(function(day, index) {
+      var dayAssignments = jdwState.assignments[day.id];
+      var dayTotalCount = JDW_SHIFTS.reduce(function(acc, s) { return acc + dayAssignments[s.key].length; }, 0);
+
+      var slotsHtml = JDW_SHIFTS.map(function(shift) {
+        var assignedIds = dayAssignments[shift.key] || [];
+        var isActiveAssigned = assignedIds.indexOf(activeInst.id) !== -1;
+        var cardStyle = isActiveAssigned
+          ? 'border-color:' + activeInst.bg + '; background:' + activeInst.lightBg + ';'
+          : '';
+
+        var chipsHtml = assignedIds.length === 0
+          ? '<div style="font-size:11px;color:#94A3B8;font-style:italic;padding:6px 0;">Belum ada instruktur</div>'
+          : '<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;">' + assignedIds.map(function(id) {
+              var inst = jdwGetInstructorById(id);
+              return '<span class="jdw-chip" style="background:' + inst.bg + ';">' +
+                '<span>' + inst.name + '</span>' +
+                '<button type="button" class="jdw-chip-remove" onclick="jdwRemoveSpecificInstructor(event, \'' + day.id + '\', \'' + shift.key + '\', ' + inst.id + ')" title="Hapus">✕</button>' +
+              '</span>';
+            }).join("") + '</div>';
+
+        return '<div onclick="jdwToggleAssignment(\'' + day.id + '\', \'' + shift.key + '\')" class="jdw-slot-card ' + (isActiveAssigned ? 'has-active' : '') + '" style="' + cardStyle + '">' +
+          '<div>' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:4px;">' +
+              '<span style="background:' + shift.badgeBg + ';color:' + shift.badgeColor + ';padding:2px 7px;border-radius:6px;font-size:11px;font-weight:800;">' + shift.label + '</span>' +
+              '<span style="font-size:10.5px;color:#64748B;font-weight:700;">' + shift.time + '</span>' +
+            '</div>' +
+            chipsHtml +
+          '</div>' +
+          '<div style="margin-top:8px;padding-top:6px;border-top:1px dashed #E2E8F0;font-size:10.5px;font-weight:700;color:' + (isActiveAssigned ? activeInst.bg : '#64748B') + ';">' +
+            (isActiveAssigned ? '✓ Terdaftar (' + activeInst.name.split(" ")[0] + ')' : '+ Klik untuk isi (' + assignedIds.length + ' orang)') +
+          '</div>' +
+        '</div>';
+      }).join("");
+
+      var deleteDayBtn = jdwState.days.length > 1
+        ? '<button type="button" onclick="jdwConfirmDeleteDay(\'' + day.id + '\')" class="jdw-btn jdw-btn-danger" style="padding:4px 8px;font-size:10.5px;">Hapus</button>'
+        : '';
+
+      return '<div class="jdw-day-box">' +
+        '<div class="jdw-day-head">' +
+          '<div>' +
+            '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+              '<span style="background:#7A0000;color:#D4AF37;font-size:10px;font-weight:800;padding:2px 7px;border-radius:4px;">HARI ' + (index + 1) + '</span>' +
+              '<strong style="font-size:13.5px;color:#0F172A;">' + day.title + '</strong>' +
+              '<span style="font-size:11px;color:#64748B;">(' + dayTotalCount + ' penugasan)</span>' +
+            '</div>' +
+            (day.subtitle ? '<div style="font-size:11px;color:#64748B;margin-top:2px;">' + day.subtitle + '</div>' : '') +
+          '</div>' +
+          '<div style="display:flex;gap:6px;">' +
+            '<button type="button" onclick="jdwOpenEditDayModal(\'' + day.id + '\')" class="jdw-btn jdw-btn-slate" style="padding:4px 8px;font-size:10.5px;">Edit Nama Hari</button>' +
+            deleteDayBtn +
+          '</div>' +
+        '</div>' +
+        '<div class="jdw-shifts-grid">' + slotsHtml + '</div>' +
+      '</div>';
+    }).join("");
+  }
+
+  function jdwOpenAddDayModal() {
+    var nextNum = jdwState.days.length + 1;
+    jdwOpenModal({
+      title: "Tambah Hari Pelatihan",
+      desc: "Masukkan nama atau tanggal hari baru ke dalam matriks jadwal.",
+      showInput: true,
+      inputLabel: "Nama / Tanggal Hari",
+      inputPlaceholder: "Contoh: Hari ke-" + nextNum + " — Senin, 7 Des 2026",
+      inputValue: "Hari ke-" + nextNum,
+      confirmText: "Tambah Hari",
+      onConfirm: function(val) {
+        if (!val) return;
+        var newId = "day-" + Date.now();
+        jdwState.days.push({ id: newId, title: val, subtitle: "Agenda Lanjutan PID" });
+        jdwEnsureStructure();
+        jdwSaveState();
+        jdwRenderScheduleMatrix();
+        jdwShowToast("📅 Hari baru berhasil ditambahkan");
+      }
+    });
+  }
+
+  function jdwOpenEditDayModal(dayId) {
+    var day = jdwState.days.find(function(d) { return d.id === dayId; });
+    if (!day) return;
+    jdwOpenModal({
+      title: "Edit Nama Hari",
+      desc: "Perbarui label judul hari pelatihan ini.",
+      showInput: true,
+      inputLabel: "Judul Hari",
+      inputValue: day.title,
+      confirmText: "Simpan Perubahan",
+      onConfirm: function(val) {
+        if (!val) return;
+        day.title = val;
+        jdwSaveState();
+        jdwRenderScheduleMatrix();
+        jdwShowToast("✏️ Nama hari diperbarui");
+      }
+    });
+  }
+
+  function jdwConfirmDeleteDay(dayId) {
+    var day = jdwState.days.find(function(d) { return d.id === dayId; });
+    if (!day) return;
+    jdwOpenModal({
+      title: "Hapus Hari Ini?",
+      desc: 'Seluruh jadwal penugasan instruktur pada "' + day.title + '" akan ikut terhapus.',
+      confirmText: "Ya, Hapus",
+      isDanger: true,
+      onConfirm: function() {
+        jdwState.days = jdwState.days.filter(function(d) { return d.id !== dayId; });
+        delete jdwState.assignments[dayId];
+        jdwSaveState();
+        jdwRenderInstructorSelector();
+        jdwRenderScheduleMatrix();
+        jdwShowToast("🗑️ Hari berhasil dihapus");
+      }
+    });
+  }
+
+  function jdwConfirmResetAll() {
+    jdwOpenModal({
+      title: "Reset Semua Jadwal?",
+      desc: "Tindakan ini akan mengosongkan seluruh kesanggupan waktu dari ke-20 instruktur.",
+      confirmText: "Reset Semua",
+      isDanger: true,
+      onConfirm: function() {
+        jdwState.days = JSON.parse(JSON.stringify(JDW_DEFAULT_DAYS));
+        jdwState.assignments = {};
+        jdwEnsureStructure();
+        jdwSaveState();
+        jdwRenderInstructorSelector();
+        jdwRenderScheduleMatrix();
+        jdwPopulateFilterOptions();
+        jdwRenderRekapView();
+        jdwShowToast("🔄 Seluruh jadwal berhasil direset");
+      }
+    });
+  }
+
+  function jdwPopulateFilterOptions() {
+    var daySelect = document.getElementById("jdw-filter-day");
+    var instSelect = document.getElementById("jdw-filter-instructor");
+    var currentDay = daySelect.value;
+    var currentInst = instSelect.value;
+
+    daySelect.innerHTML = '<option value="ALL">Semua Hari Pelatihan</option>' +
+      jdwState.days.map(function(d) {
+        return '<option value="' + d.id + '">' + d.title + '</option>';
+      }).join("");
+
+    instSelect.innerHTML = '<option value="ALL">Semua Instruktur (20 Orang)</option>' +
+      JDW_INSTRUCTORS.map(function(i) {
+        return '<option value="' + i.id + '">' + i.name + '</option>';
+      }).join("");
+
+    if (Array.from(daySelect.options).some(function(o) { return o.value === currentDay; })) daySelect.value = currentDay;
+    if (Array.from(instSelect.options).some(function(o) { return o.value === currentInst; })) instSelect.value = currentInst;
+  }
+
+  function jdwRenderRekapView() {
+    jdwEnsureStructure();
+    var filterDay = document.getElementById("jdw-filter-day").value;
+    var filterShift = document.getElementById("jdw-filter-shift").value;
+    var filterInst = document.getElementById("jdw-filter-instructor").value;
+
+    var container = document.getElementById("jdw-rekap-cards-container");
+    var filteredDays = filterDay === "ALL" ? jdwState.days : jdwState.days.filter(function(d) { return d.id === filterDay; });
+    var filteredShifts = filterShift === "ALL" ? JDW_SHIFTS : JDW_SHIFTS.filter(function(s) { return s.key === filterShift; });
+
+    container.innerHTML = filteredDays.map(function(day) {
+      var rowsHtml = filteredShifts.map(function(shift) {
+        var ids = jdwState.assignments[day.id][shift.key] || [];
+        if (filterInst !== "ALL") {
+          ids = ids.filter(function(id) { return String(id) === String(filterInst); });
+        }
+
+        var badges = ids.length === 0
+          ? '<span style="font-size:11.5px;color:#94A3B8;font-style:italic;">Belum ada instruktur bertugas</span>'
+          : '<div style="display:flex;flex-wrap:wrap;gap:5px;">' + ids.map(function(id) {
+              var inst = jdwGetInstructorById(id);
+              return '<span class="jdw-chip" style="background:' + inst.bg + ';">' + inst.name + '</span>';
+            }).join("") + '</div>';
+
+        return '<tr>' +
+          '<td style="width:160px;font-weight:800;"><span style="background:' + shift.badgeBg + ';color:' + shift.badgeColor + ';padding:2px 7px;border-radius:6px;font-size:11px;">' + shift.label + '</span><br><small style="color:#64748B;">' + shift.time + '</small></td>' +
+          '<td>' + badges + '</td>' +
+          '<td style="width:80px;text-align:center;font-weight:800;color:#7A0000;">' + ids.length + ' org</td>' +
+        '</tr>';
+      }).join("");
+
+      return '<div class="jdw-card">' +
+        '<div style="background:#7A0000;color:#ffffff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;">' +
+          '<strong style="font-size:13.5px;color:#D4AF37;">' + day.title + '</strong>' +
+          '<span style="font-size:11px;color:#F8FAFC;">' + (day.subtitle || '') + '</span>' +
+        '</div>' +
+        '<div style="overflow-x:auto;">' +
+          '<table class="pid-table">' +
+            '<tr><th>Waktu / Shift</th><th>Daftar Instruktur Bertugas</th><th style="text-align:center;">Jumlah</th></tr>' +
+            rowsHtml +
+          '</table>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+
+    // Render statistik per instruktur
+    var statsGrid = document.getElementById("jdw-instructor-stats-grid");
+    statsGrid.innerHTML = JDW_INSTRUCTORS.map(function(inst) {
+      var count = jdwGetInstructorShiftCount(inst.id);
+      return '<div style="border:1px solid #E2E8F0;border-left:4px solid ' + inst.bg + ';border-radius:8px;padding:9px 11px;background:#ffffff;display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+        '<span style="font-size:11.5px;font-weight:700;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + inst.name + '</span>' +
+        '<span style="font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:' + (count > 0 ? inst.bg : '#F1F5F9') + ';color:' + (count > 0 ? '#ffffff' : '#64748B') + ';flex-shrink:0;">' + count + ' shift</span>' +
+      '</div>';
+    }).join("");
+  }
+
+  function jdwCopyWhatsAppSummary() {
+    jdwEnsureStructure();
+    var lines = ["*JADWAL BERTUGAS INSTRUKTUR — PIDSBY2026*", "PC IMM Kota Surabaya (2–6 Des 2026)", ""];
+    jdwState.days.forEach(function(day) {
+      lines.push("📅 *" + day.title + "*");
+      JDW_SHIFTS.forEach(function(shift) {
+        var ids = jdwState.assignments[day.id][shift.key] || [];
+        var names = ids.length > 0
+          ? ids.map(function(id) { return jdwGetInstructorById(id).name; }).join(", ")
+          : "_Belum terisi_";
+        lines.push("• *" + shift.label + " (" + shift.time + "):* " + names);
+      });
+      lines.push("");
+    });
+
+    var text = lines.join("\n");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function() {
+        jdwShowToast("📋 Rekap format WhatsApp berhasil disalin!");
+      }).catch(function() {
+        jdwFallbackCopy(text);
+      });
+    } else {
+      jdwFallbackCopy(text);
+    }
+  }
+
+  function jdwFallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    jdwShowToast("📋 Rekap format WhatsApp berhasil disalin!");
+  }
+
+  function jdwExportToCSV() {
+    jdwEnsureStructure();
+    var rows = [["Hari", "Shift", "Waktu", "Jumlah Instruktur", "Daftar Nama Instruktur"]];
+    jdwState.days.forEach(function(day) {
+      JDW_SHIFTS.forEach(function(shift) {
+        var ids = jdwState.assignments[day.id][shift.key] || [];
+        var names = ids.map(function(id) { return jdwGetInstructorById(id).name; }).join("; ");
+        rows.push([day.title, shift.label, shift.time, ids.length, names || "-"]);
+      });
+    });
+
+    var csvContent = "data:text/csv;charset=utf-8," + rows.map(function(r) {
+      return r.map(function(c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(",");
+    }).join("\n");
+
+    var encodedUri = encodeURI(csvContent);
+    var link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", "Jadwal_Instruktur_PIDSBY2026.csv");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    jdwShowToast("📊 File CSV/Excel berhasil diunduh");
+  }
+
+  function jdwExportJSON() {
+    var dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(jdwState, null, 2));
+    var link = document.createElement("a");
+    link.setAttribute("href", dataStr);
+    link.setAttribute("download", "Backup_Jadwal_PIDSBY2026.json");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    jdwShowToast("💾 Backup JSON berhasil diunduh");
+  }
+
+  function jdwImportJSON(event) {
+    var file = event.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        var parsed = JSON.parse(e.target.result);
+        if (parsed && Array.isArray(parsed.days) && typeof parsed.assignments === "object") {
+          jdwState.days = parsed.days;
+          jdwState.assignments = parsed.assignments;
+          if (parsed.selectedInstructorId) jdwState.selectedInstructorId = parsed.selectedInstructorId;
+          jdwEnsureStructure();
+          jdwSaveState();
+          jdwRenderInstructorSelector();
+          jdwRenderScheduleMatrix();
+          jdwPopulateFilterOptions();
+          jdwRenderRekapView();
+          jdwShowToast("✅ Data backup JSON berhasil dimuat");
+        } else {
+          jdwShowToast("⚠️ Format file JSON tidak valid");
+        }
+      } catch (err) {
+        jdwShowToast("⚠️ Gagal membaca file JSON");
+      }
+    };
+    reader.readAsText(file);
+    event.target.value = "";
+  }
+
+  // Inisialisasi aman saat halaman selesai dimuat
+  function initAllPidFeatures() {
+    try {
+      jdwLoadState();
+      jdwUpdateTotalBadge();
+      jdwRenderInstructorSelector();
+      jdwRenderScheduleMatrix();
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    } catch (err) {
+      console.error("Init error:", err);
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initAllPidFeatures);
+  } else {
+    initAllPidFeatures();
   }
 </script>
 </body>
