@@ -2260,7 +2260,7 @@
   }
 
   // =========================================================================
-  // LOGIKA JADWAL BERTUGAS & WAKTU LUANG INSTRUKTUR - AUTO-MERGE CLOUD SYNC
+  // LOGIKA JADWAL BERTUGAS & WAKTU LUANG INSTRUKTUR — FIREBASE REALTIME SYNC
   // =========================================================================
   const JDW_INSTRUCTORS = [
     { id: 1,  name: "Jullyo Fredi Bobic",            bg: "#800020", lightBg: "#fdf2f4", border: "#f4a8b8" },
@@ -2292,8 +2292,9 @@
     { key: "malam", label: "Malam", short: "ML", time: "19.00–03.00", badgeBg: "#E0E7FF", badgeColor: "#3730A3" }
   ];
 
-  const JDW_STORAGE_KEY = "pidsby2026_instructor_schedule_v3";
-  const JDW_SYNC_URL = "https://kvdb.io/A9xP3mK7vR2nL8wQ5tJ4bY/pidsby2026-jadwal-merge-v3";
+  const JDW_STORAGE_KEY = "pidsby2026_instructor_schedule_firebase_v1";
+  const JDW_FIREBASE_BASE_URL = "https://pidsby2026-default-rtdb.asia-southeast1.firebasedatabase.app";
+  const JDW_ROOT_NODE = JDW_FIREBASE_BASE_URL + "/pidsby2026";
 
   const JDW_DEFAULT_DAYS = [
     { id: "day-1", title: "Hari ke-1 (Rabu, 2 Des)", subtitle: "Check-in, Opening & Materi 1" },
@@ -2303,8 +2304,6 @@
     { id: "day-5", title: "Hari ke-5 (Minggu, 6 Des)", subtitle: "Grand Design, RTL Kolektif & Closing" }
   ];
 
-  // Struktur byInstructor menyimpan data per ID instruktur agar tidak saling menimpa antar HP:
-  // { [instructorId]: { slots: ["day-1|pagi", "day-2|malam"], updatedAt: 1733180000 } }
   let jdwState = {
     selectedInstructorId: 1,
     days: JSON.parse(JSON.stringify(JDW_DEFAULT_DAYS)),
@@ -2323,17 +2322,17 @@
       el.style.background = "#FEF3C7";
       el.style.color = "#92400E";
       el.style.borderColor = "#FDE68A";
-      el.innerHTML = "🔄 " + (text || "Menyinkronkan antar gawai...");
+      el.innerHTML = "🔄 " + (text || "Menyinkronkan ke Firebase...");
     } else if (status === "online") {
       el.style.background = "#DCFCE7";
       el.style.color = "#166534";
       el.style.borderColor = "#86EFAC";
-      el.innerHTML = "☁️ " + (text || "Tersinkron Live (Semua HP)");
+      el.innerHTML = "☁️ " + (text || "Firebase Live Sync Aktif");
     } else {
       el.style.background = "#FEE2E2";
       el.style.color = "#991B1B";
       el.style.borderColor = "#FECACA";
-      el.innerHTML = "⚠️ " + (text || "Mode Lokal (Cek Koneksi Internet)");
+      el.innerHTML = "⚠️ " + (text || "Mode Lokal (Cek Koneksi / Rules Firebase)");
     }
   }
 
@@ -2360,42 +2359,6 @@
     });
 
     jdwState.assignments = map;
-  }
-
-  function jdwMergeRemotePayload(remote) {
-    if (!remote || typeof remote !== "object") return false;
-    var hasChanges = false;
-
-    if (Array.isArray(remote.days) && remote.days.length > 0) {
-      var remoteDaysTime = Number(remote.daysUpdatedAt || 0);
-      if (remoteDaysTime > jdwState.daysUpdatedAt) {
-        jdwState.days = remote.days;
-        jdwState.daysUpdatedAt = remoteDaysTime;
-        hasChanges = true;
-      }
-    }
-
-    if (remote.byInstructor && typeof remote.byInstructor === "object") {
-      Object.keys(remote.byInstructor).forEach(function(instKey) {
-        var rItem = remote.byInstructor[instKey];
-        var lItem = jdwState.byInstructor[instKey];
-        if (!rItem || !Array.isArray(rItem.slots)) return;
-
-        var rTime = Number(rItem.updatedAt || 0);
-        var lTime = lItem ? Number(lItem.updatedAt || 0) : -1;
-
-        if (rTime > lTime) {
-          jdwState.byInstructor[instKey] = {
-            slots: rItem.slots.slice(),
-            updatedAt: rTime
-          };
-          hasChanges = true;
-        }
-      });
-    }
-
-    jdwRebuildAssignmentsFromByInstructor();
-    return hasChanges;
   }
 
   function jdwLoadLocalCache() {
@@ -2438,42 +2401,33 @@
   async function jdwFetchCloudState(silent) {
     if (jdwIsSyncing) return;
     jdwIsSyncing = true;
-    if (!silent) jdwSetSyncStatus("syncing", "Mengambil data terbaru dari semua HP...");
+    if (!silent) jdwSetSyncStatus("syncing", "Mengambil data terbaru dari Firebase...");
     try {
-      const res = await fetch(JDW_SYNC_URL + "?t=" + Date.now(), {
+      const res = await fetch(JDW_ROOT_NODE + ".json?t=" + Date.now(), {
         method: "GET",
         cache: "no-store"
       });
       if (res.ok) {
-        const text = await res.text();
-        if (text && text.trim().startsWith("{")) {
-          const remote = JSON.parse(text);
-          const changed = jdwMergeRemotePayload(remote);
+        const remote = await res.json();
+        if (remote && typeof remote === "object") {
+          if (Array.isArray(remote.days) && remote.days.length > 0) {
+            jdwState.days = remote.days;
+          }
+          if (remote.byInstructor && typeof remote.byInstructor === "object") {
+            jdwState.byInstructor = remote.byInstructor;
+          } else {
+            jdwState.byInstructor = {};
+          }
+          jdwRebuildAssignmentsFromByInstructor();
           jdwSaveLocalCache();
-          if (changed) {
-            jdwRefreshAllViews();
-          }
-          var needPushBack = false;
-          Object.keys(jdwState.byInstructor).forEach(function(k) {
-            var lT = Number((jdwState.byInstructor[k] && jdwState.byInstructor[k].updatedAt) || 0);
-            var rT = Number((remote.byInstructor && remote.byInstructor[k] && remote.byInstructor[k].updatedAt) || 0);
-            if (lT > rT) needPushBack = true;
-          });
-          if (needPushBack) {
-            await jdwPushMergedCloudState();
-          }
+          jdwRefreshAllViews();
         } else if (Object.keys(jdwState.byInstructor).length > 0) {
-          await jdwPushMergedCloudState();
+          await jdwPushFullStateToFirebase();
         }
         const nowStr = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-        jdwSetSyncStatus("online", "Live Sync Aktif • " + nowStr);
-      } else if (res.status === 404) {
-        if (Object.keys(jdwState.byInstructor).length > 0) {
-          await jdwPushMergedCloudState();
-        }
-        jdwSetSyncStatus("online", "Live Sync Siap (Semua HP)");
+        jdwSetSyncStatus("online", "Firebase Live Sync • " + nowStr);
       } else {
-        jdwSetSyncStatus("offline", "Gangguan server sync (" + res.status + ")");
+        jdwSetSyncStatus("offline", "Gagal baca Firebase (HTTP " + res.status + ")");
       }
     } catch (err) {
       jdwSetSyncStatus("offline", "Mode Offline / Koneksi lambat");
@@ -2482,37 +2436,46 @@
     }
   }
 
-  async function jdwPushMergedCloudState() {
-    jdwSetSyncStatus("syncing", "Menyimpan & menggabungkan data...");
+  async function jdwPushSingleInstructor(instId) {
+    const instKey = String(instId);
+    const record = jdwState.byInstructor[instKey] || { slots: [], updatedAt: Date.now() };
+    jdwSetSyncStatus("syncing", "Menyimpan ke Firebase...");
     try {
-      try {
-        const checkRes = await fetch(JDW_SYNC_URL + "?t=" + Date.now(), { method: "GET", cache: "no-store" });
-        if (checkRes.ok) {
-          const txt = await checkRes.text();
-          if (txt && txt.trim().startsWith("{")) {
-            jdwMergeRemotePayload(JSON.parse(txt));
-          }
-        }
-      } catch (e) {}
-
-      const payload = JSON.stringify({
-        days: jdwState.days,
-        daysUpdatedAt: jdwState.daysUpdatedAt,
-        byInstructor: jdwState.byInstructor
+      const res = await fetch(JDW_ROOT_NODE + "/byInstructor/" + instKey + ".json", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(record)
       });
-
-      const res = await fetch(JDW_SYNC_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=UTF-8" },
-        body: payload
-      });
-
       if (res.ok) {
         jdwSaveLocalCache();
         const nowStr = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-        jdwSetSyncStatus("online", "Tersimpan & Tergabung Live • " + nowStr);
+        jdwSetSyncStatus("online", "Tersimpan Live di Firebase • " + nowStr);
       } else {
-        jdwSetSyncStatus("offline", "Gagal unggah ke server");
+        jdwSetSyncStatus("offline", "Gagal simpan Firebase (HTTP " + res.status + ")");
+      }
+    } catch (err) {
+      jdwSetSyncStatus("offline", "Tersimpan di HP (Offline)");
+    }
+  }
+
+  async function jdwPushFullStateToFirebase() {
+    jdwSetSyncStatus("syncing", "Memperbarui struktur jadwal di Firebase...");
+    try {
+      const res = await fetch(JDW_ROOT_NODE + ".json", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          days: jdwState.days,
+          daysUpdatedAt: jdwState.daysUpdatedAt,
+          byInstructor: jdwState.byInstructor
+        })
+      });
+      if (res.ok) {
+        jdwSaveLocalCache();
+        const nowStr = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        jdwSetSyncStatus("online", "Tersimpan Live di Firebase • " + nowStr);
+      } else {
+        jdwSetSyncStatus("offline", "Gagal simpan struktur (HTTP " + res.status + ")");
       }
     } catch (err) {
       jdwSetSyncStatus("offline", "Tersimpan di HP (Offline)");
@@ -2691,6 +2654,9 @@
     if (!jdwState.byInstructor[instKey]) {
       jdwState.byInstructor[instKey] = { slots: [], updatedAt: Date.now() };
     }
+    if (!Array.isArray(jdwState.byInstructor[instKey].slots)) {
+      jdwState.byInstructor[instKey].slots = [];
+    }
 
     var slots = jdwState.byInstructor[instKey].slots;
     var idx = slots.indexOf(token);
@@ -2712,15 +2678,14 @@
     jdwRenderInstructorSelector();
     jdwRenderScheduleMatrix();
 
-    await jdwPushMergedCloudState();
-    jdwRefreshAllViews();
+    await jdwPushSingleInstructor(instId);
   }
 
   async function jdwRemoveSpecificInstructor(event, dayId, shiftKey, instId) {
     event.stopPropagation();
     var instKey = String(instId);
     var token = dayId + "|" + shiftKey;
-    if (!jdwState.byInstructor[instKey]) return;
+    if (!jdwState.byInstructor[instKey] || !Array.isArray(jdwState.byInstructor[instKey].slots)) return;
 
     var slots = jdwState.byInstructor[instKey].slots;
     var idx = slots.indexOf(token);
@@ -2734,8 +2699,7 @@
       jdwRenderInstructorSelector();
       jdwRenderScheduleMatrix();
       jdwShowToast('🗑️ Waktu luang <strong>' + inst.name + '</strong> dihapus');
-      await jdwPushMergedCloudState();
-      jdwRefreshAllViews();
+      await jdwPushSingleInstructor(instId);
     }
   }
 
@@ -2822,7 +2786,7 @@
         jdwSaveLocalCache();
         jdwRenderScheduleMatrix();
         jdwShowToast("📅 Hari baru berhasil ditambahkan");
-        await jdwPushMergedCloudState();
+        await jdwPushFullStateToFirebase();
       }
     });
   }
@@ -2844,7 +2808,7 @@
         jdwSaveLocalCache();
         jdwRenderScheduleMatrix();
         jdwShowToast("✏️ Nama hari diperbarui");
-        await jdwPushMergedCloudState();
+        await jdwPushFullStateToFirebase();
       }
     });
   }
@@ -2864,7 +2828,7 @@
         jdwSaveLocalCache();
         jdwRefreshAllViews();
         jdwShowToast("🗑️ Hari berhasil dihapus");
-        await jdwPushMergedCloudState();
+        await jdwPushFullStateToFirebase();
       }
     });
   }
@@ -2886,7 +2850,7 @@
         jdwSaveLocalCache();
         jdwRefreshAllViews();
         jdwShowToast("🔄 Seluruh jadwal berhasil direset");
-        await jdwPushMergedCloudState();
+        await jdwPushFullStateToFirebase();
       }
     });
   }
@@ -3136,8 +3100,8 @@
           jdwRebuildAssignmentsFromByInstructor();
           jdwSaveLocalCache();
           jdwRefreshAllViews();
-          await jdwPushMergedCloudState();
-          jdwShowToast("✅ Data backup JSON berhasil dimuat & digabungkan");
+          await jdwPushFullStateToFirebase();
+          jdwShowToast("✅ Data backup JSON berhasil dimuat ke Firebase");
         } else {
           jdwShowToast("⚠️ Format file JSON tidak valid");
         }
@@ -3160,7 +3124,7 @@
         if (!document.hidden) {
           jdwFetchCloudState(true);
         }
-      }, 6000);
+      }, 5000);
       document.addEventListener("visibilitychange", function() {
         if (!document.hidden) jdwFetchCloudState(true);
       });
