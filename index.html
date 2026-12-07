@@ -192,7 +192,7 @@
     }
     .pid-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
     .pid-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    .pid-grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+    .pid-grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
 
     /* DASHBOARD */
     .pid-tema-box {
@@ -221,6 +221,50 @@
     }
     .pid-btn-maroon { background: #7A0000; color: #ffffff; margin-bottom: 8px; }
     .pid-btn-gold { background: #D4AF37; color: #111111; }
+
+    /* TOMBOL AKSES MATERI PADA KARTU PEMATERI */
+    .pid-materi-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      margin-top: auto;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #7A0000, #5A0000);
+      color: #ffffff;
+      border: 1px solid #D4AF37;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 5px rgba(122, 0, 0, 0.16);
+    }
+    .pid-materi-btn:hover {
+      background: #D4AF37;
+      color: #111111;
+      border-color: #7A0000;
+      transform: translateY(-1px);
+    }
+    .pid-materi-btn-disabled {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      margin-top: auto;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #F1F5F9;
+      color: #64748B;
+      border: 1px dashed #CBD5E1;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: not-allowed;
+      user-select: none;
+    }
 
     /* QR BOX */
     .pid-qr { text-align: center; }
@@ -458,14 +502,14 @@
     .pid-profile img {
       width: 100%; height: 195px; object-fit: cover; object-position: top center; background: #E2E8F0;
     }
-    .pid-p-info { padding: 11px 10px; flex: 1; display: flex; flex-direction: column; justify-content: flex-start; }
+    .pid-p-info { padding: 12px 11px; flex: 1; display: flex; flex-direction: column; justify-content: flex-start; }
     .pid-role {
       display: inline-block; background: #7A0000; color: #D4AF37; font-size: 9.5px; font-weight: 800;
       padding: 3px 7px; border-radius: 4px; margin-bottom: 6px; text-transform: uppercase; align-self: center;
     }
     .pid-role.gold { background: #D4AF37; color: #111111; }
     .pid-p-info h4 { font-size: 12.5px; font-weight: 800; color: #0F172A; margin-bottom: 4px; line-height: 1.3; }
-    .pid-p-info p { font-size: 11px; color: #475569; line-height: 1.35; }
+    .pid-p-info p { font-size: 11px; color: #475569; line-height: 1.35; margin-bottom: 10px; }
 
     /* FOOTER */
     .pid-footer {
@@ -796,6 +840,8 @@
       <button type="button" class="pid-menu-item" onclick="openPage('page-pemateri', 'Jajaran Pemateri (10 Materi)', this)">🎓 Pemateri PID</button>
       <button type="button" class="pid-menu-item" onclick="openPage('page-instruktur', 'Line Up Instruktur', this)">🛡️ Line Up Instruktur</button>
       <button type="button" class="pid-menu-item" onclick="openPage('page-jadwal', 'Jadwal Bertugas Instruktur', this)">🗓️ Jadwal Bertugas Instruktur</button>
+      <button type="button" class="pid-menu-item" onclick="openPage('page-rtl', 'Informasi RTL', this)">🚀 Informasi RTL</button>
+      <button type="button" class="pid-menu-item" onclick="openPage('page-dokumentasi', 'Dokumentasi Acara PID 2026', this)">📸 Dokumentasi Acara</button>
     </div>
   </aside>
 
@@ -847,1008 +893,25 @@
           <button type="button" class="pid-quick-btn" onclick="openPageById('page-pemateri', 'Jajaran Pemateri (10 Materi)')">🎓 10 Pemateri</button>
           <button type="button" class="pid-quick-btn" onclick="openPageById('page-instruktur', 'Line Up Instruktur')">🛡️ Line Up Instruktur</button>
           <button type="button" class="pid-quick-btn" style="background:#D4AF37; color:#111111;" onclick="openPageById('page-jadwal', 'Jadwal Bertugas Instruktur')">🗓️ Jadwal Instruktur</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- HALAMAN 2: ABSENSI -->
-  <div id="page-akses" class="pid-page">
-    <div class="pid-container">
-      <div class="pid-sec-title">📲 Akses Cepat Peserta</div>
-      <div class="pid-sec-sub">Akses dokumen pusat tautan absensi kehadiran serta formulir Pre-Test dan Post-Test peserta.</div>
-      <div class="pid-grid-2">
-        <div class="pid-card" style="display:flex; flex-direction:column; justify-content:center; border-top:4px solid #7A0000; margin-bottom:0;">
-          <h3 style="color:#7A0000; font-size:15.5px; margin-bottom:8px;">📋 Absensi Kehadiran Peserta</h3>
-          <p style="font-size:12px; color:#475569; margin-bottom:16px;">Tekan tombol di bawah ini untuk membuka halaman Google Doc yang memuat daftar tautan absensi tiap sesi kegiatan PID.</p>
-          <a href="https://docs.google.com/document/d/1_2D8yRc-yBTYe73Lzhzw4z7Pz5HfblTZkplfFUNokGI/edit?usp=drive_link" target="_blank" rel="noopener noreferrer" class="pid-btn pid-btn-maroon" style="margin-bottom:0;">📲 Buka Halaman Tautan Absensi (Google Doc)</a>
-        </div>
-        <div class="pid-card" style="display:flex; flex-direction:column; justify-content:center; border-top:4px solid #D4AF37; margin-bottom:0;">
-          <h3 style="color:#7A0000; font-size:15.5px; margin-bottom:8px;">📝 Pre-Test &amp; Post-Test</h3>
-          <p style="font-size:12px; color:#475569; margin-bottom:16px;">Wajib diisi oleh seluruh peserta pada sesi awal (Pre-Test) dan akhir sesi harian (Post-Test Hari 1 s.d. Hari 5) melalui tautan Google Doc berikut:</p>
-          <a href="https://docs.google.com/document/d/1Qmvxx9EDIHaYmpTIJJHi36D-D5orfRa4FLrCHBYyVgo/edit?usp=drive_link" target="_blank" rel="noopener noreferrer" class="pid-btn pid-btn-gold" style="margin-bottom:0;">✅ Buka Halaman Pre-Test &amp; Post-Test (Google Doc)</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- HALAMAN 3: RUANG IMAM OF TRAINING (IOT) LENGKAP -->
-  <div id="page-iot" class="pid-page">
-    <div class="pid-container">
-      <div class="pid-sec-title">🕌 Ruang Imam of Training (IoT)</div>
-      <div class="pid-sec-sub">Ketuk salah satu tombol di bawah ini untuk membuka panduan masing-masing agenda pembinaan IoT.</div>
-
-      <!-- 6 TOMBOL NAVIGASI SUB-HALAMAN IOT -->
-      <div class="iot-nav-grid">
-        <button type="button" class="iot-menu-card active" onclick="openIotSub('iot-sub-kelompok', this)">
-          <span class="iot-menu-icon">👥</span>
-          <span class="iot-menu-title">Kelompok &amp; Besti</span>
-          <span class="iot-menu-desc">5 tim &amp; nomor WA pendamping</span>
-        </button>
-
-        <button type="button" class="iot-menu-card" onclick="openIotSub('iot-sub-ayat', this)">
-          <span class="iot-menu-icon">📖</span>
-          <span class="iot-menu-title">Ayat Perkaderan</span>
-          <span class="iot-menu-desc">4 ayat/surat &amp; teknis setoran</span>
-        </button>
-
-        <button type="button" class="iot-menu-card" onclick="openIotSub('iot-sub-hpt', this)">
-          <span class="iot-menu-icon">🤲</span>
-          <span class="iot-menu-title">Bacaan Shalat HPT</span>
-          <span class="iot-menu-desc">Doa Iftitah s.d. Tasyahud Akhir</span>
-        </button>
-
-        <button type="button" class="iot-menu-card" onclick="openIotSub('iot-sub-taslim', this)">
-          <span class="iot-menu-icon">🎙️</span>
-          <span class="iot-menu-title">Konsep Taslim</span>
-          <span class="iot-menu-desc">Taushiyah 5 menit &amp; 8 tema</span>
-        </button>
-
-        <button type="button" class="iot-menu-card" onclick="openIotSub('iot-sub-drama', this)">
-          <span class="iot-menu-icon">🎭</span>
-          <span class="iot-menu-title">Drama Sirah Nabawi</span>
-          <span class="iot-menu-desc">Aturan naskah, nilai &amp; 5 tema</span>
-        </button>
-
-        <button type="button" class="iot-menu-card" onclick="openIotSub('iot-sub-ibadah', this)">
-          <span class="iot-menu-icon">🕰️</span>
-          <span class="iot-menu-title">Absensi &amp; Jadwal IoT</span>
-          <span class="iot-menu-desc">Shalat wajib, sunnah &amp; bina pagi</span>
-        </button>
-      </div>
-
-      <!-- SUB 1: KELOMPOK & BESTI -->
-      <div id="iot-sub-kelompok" class="iot-subpage active">
-        <div class="pid-card" style="background:#FFFDF9; border-left:4px solid #D4AF37;">
-          <h3 style="color:#7A0000; font-size:15px; margin-bottom:4px;">👥 Pembagian 5 Kelompok IoT &amp; Pendamping (Besti)</h3>
-          <p style="font-size:12px; color:#475569;">Temukan nama Anda pada daftar kelompok di bawah ini, lalu hubungi <strong>Besti (Pendamping Kelompok)</strong> Anda untuk koordinasi setoran hafalan, Taslim, dan Drama Sirah Nabawi. <strong>Nomor urut Anda</strong> di kelompok menjadi acuan pembagian tema Taslim.</p>
+          <button type="button" class="pid-quick-btn" style="background:linear-gradient(135deg,#7A0000,#4A0000); border:1px solid #D4AF37; color:#D4AF37;" onclick="openPageById('page-rtl', 'Informasi RTL')">🚀 Informasi RTL</button>
+          <button type="button" class="pid-quick-btn" style="background:linear-gradient(135deg,#5C0000,#3A0000); border:1px solid #D4AF37; color:#ffffff;" onclick="openPageById('page-dokumentasi', 'Dokumentasi Acara PID 2026')">📸 Dokumentasi Acara</button>
         </div>
 
-        <div class="pid-grid-2">
-          <!-- KELOMPOK 1 -->
-          <div class="iot-group-card">
-            <div class="iot-group-head">
-              <div>
-                <span class="pid-role gold" style="margin-bottom:4px;">Kelompok 1</span>
-                <h4>Besti Mas Zai</h4>
-              </div>
-              <a href="https://wa.me/6285198359747" target="_blank" class="iot-wa-badge">💬 +62 851-9835-9747</a>
-            </div>
-            <ul class="iot-member-list">
-              <li><span class="iot-num">1.</span><span>Mohammad Wahyu Ramadani</span></li>
-              <li><span class="iot-num">2.</span><span>Muhammad Taqiyuddin Al Kayyisi</span></li>
-              <li><span class="iot-num">3.</span><span>Rizqy Abdillah</span></li>
-              <li><span class="iot-num">4.</span><span>Gusti Ahmad Muqtada Elsadr</span></li>
-              <li><span class="iot-num">5.</span><span>Raditya Priyayoga</span></li>
-              <li><span class="iot-num">6.</span><span>Ibra Maulana</span></li>
-              <li><span class="iot-num">7.</span><span>Farrose Dyanov Fairuz</span></li>
-            </ul>
+        <!-- BANNER AKSES CEPAT DOKUMENTASI ACARA PID 2026 -->
+        <div style="margin-top:14px; background:linear-gradient(135deg, #4A0000 0%, #7A0000 100%); border:1.5px solid #D4AF37; border-radius:10px; padding:14px 16px; color:#ffffff; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+          <div style="flex:1; min-width:220px;">
+            <h4 style="font-size:14px; font-weight:800; color:#D4AF37; margin-bottom:3px;">📸 Dokumentasi Acara PID PC IMM Kota Surabaya 2026</h4>
+            <p style="font-size:12px; color:#F8FAFC; line-height:1.5;">Seluruh dokumentasi selama kegiatan dapat diakses melalui tombol berikut:</p>
           </div>
-
-          <!-- KELOMPOK 2 -->
-          <div class="iot-group-card">
-            <div class="iot-group-head">
-              <div>
-                <span class="pid-role gold" style="margin-bottom:4px;">Kelompok 2</span>
-                <h4>Besti Mbak Zizi</h4>
-              </div>
-              <a href="https://wa.me/6282132169317" target="_blank" class="iot-wa-badge">💬 +62 821-3216-9317</a>
-            </div>
-            <ul class="iot-member-list">
-              <li><span class="iot-num">1.</span><span>Nayla Arfiana Azzahra</span></li>
-              <li><span class="iot-num">2.</span><span>Nadhira Amalia</span></li>
-              <li><span class="iot-num">3.</span><span>Roidhotul Islamiyah</span></li>
-              <li><span class="iot-num">4.</span><span>Alia Salsabila</span></li>
-              <li><span class="iot-num">5.</span><span>Alfi Nurul Fitriyani</span></li>
-              <li><span class="iot-num">6.</span><span>Safira Ilma Qonita</span></li>
-              <li><span class="iot-num">7.</span><span>Fatin Annur Masyhur</span></li>
-            </ul>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; width:100%; max-width:340px;">
+            <a href="https://drive.google.com/drive/folders/1uoTnrKiCF3-MDXlq1RbmY-cfP8QP3bFb" target="_blank" rel="noopener noreferrer" class="pid-btn pid-btn-gold" style="margin-bottom:0; flex:1; min-width:185px; display:inline-flex; align-items:center; justify-content:center; gap:6px;">
+              <i data-lucide="folder-open" style="width:15px; height:15px;"></i>
+              <span>Buka Dokumentasi Acara</span>
+            </a>
+            <button type="button" onclick="openPageById('page-dokumentasi', 'Dokumentasi Acara PID 2026')" class="pid-btn" style="margin-bottom:0; flex:1; min-width:110px; background:rgba(255,255,255,0.14); color:#ffffff; border:1px solid rgba(212,175,55,0.6);">
+              Halaman &rarr;
+            </button>
           </div>
-
-          <!-- KELOMPOK 3 -->
-          <div class="iot-group-card">
-            <div class="iot-group-head">
-              <div>
-                <span class="pid-role gold" style="margin-bottom:4px;">Kelompok 3</span>
-                <h4>Besti Mbak Shelby</h4>
-              </div>
-              <a href="https://wa.me/6281335788478" target="_blank" class="iot-wa-badge">💬 +62 813-3578-8478</a>
-            </div>
-            <ul class="iot-member-list">
-              <li><span class="iot-num">1.</span><span>Aziva Nurrahma Sofyani</span></li>
-              <li><span class="iot-num">2.</span><span>Citra Nadjwa Asshifa</span></li>
-              <li><span class="iot-num">3.</span><span>Erinda Ivanka Aprilia</span></li>
-              <li><span class="iot-num">4.</span><span>Roisatul Wafiyah Al Afifah</span></li>
-              <li><span class="iot-num">5.</span><span>Aulia Nurul Farikha</span></li>
-              <li><span class="iot-num">6.</span><span>Naisyia Dwi Rahmadani</span></li>
-              <li><span class="iot-num">7.</span><span>Anggun Safitri</span></li>
-              <li><span class="iot-num">8.</span><span>Febri Nur Aisyah</span></li>
-            </ul>
-          </div>
-
-          <!-- KELOMPOK 4 -->
-          <div class="iot-group-card">
-            <div class="iot-group-head">
-              <div>
-                <span class="pid-role gold" style="margin-bottom:4px;">Kelompok 4</span>
-                <h4>Besti Mbak Ekky</h4>
-              </div>
-              <a href="https://wa.me/6285755496916" target="_blank" class="iot-wa-badge">💬 +62 857-5549-6916</a>
-            </div>
-            <ul class="iot-member-list">
-              <li><span class="iot-num">1.</span><span>Aini Nadiva Nurzain</span></li>
-              <li><span class="iot-num">2.</span><span>Rouddlotul Izza</span></li>
-              <li><span class="iot-num">3.</span><span>Nayla Farah</span></li>
-              <li><span class="iot-num">4.</span><span>Najwa Layalina Salsabila</span></li>
-              <li><span class="iot-num">5.</span><span>Arifa Mauliana</span></li>
-              <li><span class="iot-num">6.</span><span>Ashilah Mahdiyyah Suhailah Rizky</span></li>
-              <li><span class="iot-num">7.</span><span>Maisya Akmala Dina Azzahra</span></li>
-              <li><span class="iot-num">8.</span><span>Isnaina Unsya</span></li>
-            </ul>
-          </div>
-
-          <!-- KELOMPOK 5 -->
-          <div class="iot-group-card">
-            <div class="iot-group-head">
-              <div>
-                <span class="pid-role gold" style="margin-bottom:4px;">Kelompok 5</span>
-                <h4>Besti Mas Iqbal</h4>
-              </div>
-              <a href="https://wa.me/62882009311099" target="_blank" class="iot-wa-badge">💬 +62 882-0093-11099</a>
-            </div>
-            <ul class="iot-member-list">
-              <li><span class="iot-num">1.</span><span>Afzaal Wiryamanta</span></li>
-              <li><span class="iot-num">2.</span><span>Ahmad Enggra Resmono</span></li>
-              <li><span class="iot-num">3.</span><span>Bey Arifin Zakaria</span></li>
-              <li><span class="iot-num">4.</span><span>Dzaka Dhiyaulhaq Elyafahmi</span></li>
-              <li><span class="iot-num">5.</span><span>Muhammad Wijdan Wafiuddin</span></li>
-              <li><span class="iot-num">6.</span><span>Galang Gumilar Aditama</span></li>
-              <li><span class="iot-num">7.</span><span>Ahmad Zayyin Annaja</span></li>
-              <li><span class="iot-num">8.</span><span>Dayyan Faqih Irdani</span></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <!-- SUB 2: HAFALAN 4 AYAT PERKADERAN -->
-      <div id="iot-sub-ayat" class="iot-subpage">
-        <div class="pid-card" style="background:#FEF9E7; border-left:4px solid #7A0000; margin-bottom:12px;">
-          <h3 style="color:#7A0000; font-size:15px; margin-bottom:6px;">📌 Ketentuan Setoran Hafalan Ayat Perkaderan</h3>
-          <p style="font-size:12px; color:#334155;">Setiap peserta wajib menyetorkan hafalan <strong>4 ayat/surat</strong> di bawah ini kepada Besti (pendamping kelompok) masing-masing dengan alur berikut:</p>
-          <ol style="font-size:12px; color:#334155; padding-left:18px; margin-top:6px; line-height:1.6;">
-            <li>Membaca hafalan ayat/surat secara tartil beserta terjemahannya.</li>
-            <li>Menjelaskan pemahaman isi dan relevansi tiap ayat/surat dengan semangat perkaderan IMM.</li>
-            <li>Menjawab <strong>1 pertanyaan lisan mengenai hukum bacaan tajwid</strong> dari pendamping pada setiap ayat/surat.</li>
-          </ol>
-          <p style="font-size:11.5px; color:#7A0000; font-weight:700; margin-top:8px;">👉 Ketuk nama surat/ayat di bawah ini untuk membuka teks Arab bertajwid, terjemahan, makna perkaderan IMM, dan rincian tajwidnya:</p>
-        </div>
-
-        <!-- LEGENDA WARNA TAJWID -->
-        <div class="tj-legend">
-          <span class="tj-badge-item"><span class="tj-dot" style="background:#D97706;"></span><span class="tj-ghunnah">Oranye: Ghunnah (Dengung)</span></span>
-          <span class="tj-badge-item"><span class="tj-dot" style="background:#DC2626;"></span><span class="tj-ikhfa">Merah: Ikhfa Haqiqi</span></span>
-          <span class="tj-badge-item"><span class="tj-dot" style="background:#7C3AED;"></span><span class="tj-idgham">Ungu: Idgham (Bighunnah / Bilaghunnah)</span></span>
-          <span class="tj-badge-item"><span class="tj-dot" style="background:#2563EB;"></span><span class="tj-qalqalah">Biru: Qalqalah (Pantulan)</span></span>
-          <span class="tj-badge-item"><span class="tj-dot" style="background:#059669;"></span><span class="tj-mad">Hijau: Mad Wajib / Jaiz / 'Iwadh</span></span>
-          <span class="tj-badge-item"><span class="tj-dot" style="background:#0D9488;"></span><span class="tj-izhar">Tosca: Izhar Halqi</span></span>
-        </div>
-
-        <!-- AYAT 1: AL-BAQARAH 30 -->
-        <div class="hpt-item">
-          <button type="button" class="hpt-header" onclick="toggleHpt(this)">
-            <span>1. QS. Al-Baqarah (2) : 30 — Khalifah Fil Ardh</span><span>▼</span>
-          </button>
-          <div class="hpt-body open">
-            <div class="pid-arabic">
-              وَاِذْ قَالَ رَبُّكَ لِلْمَلٰۤ<span class="tj-mad">ىِٕ</span>كَةِ اِ<span class="tj-ghunnah">نِّ</span>يْ جَاعِلٌ <span class="tj-ikhfa">فِى</span> الْاَرْضِ خَلِيْفَةً ۗ قَالُ<span class="tj-mad">وْٓا اَ</span>تَ<span class="tj-qalqalah">جْ</span>عَلُ فِيْهَا <span class="tj-idgham">مَنْ يُّ</span>فْسِدُ فِيْهَا وَيَسْفِكُ الدِّ<span class="tj-mad">مَاۤءَ</span>ۚ وَنَحْنُ نُسَبِّحُ بِحَمْدِكَ وَنُقَدِّسُ لَكَ ۗ قَالَ اِ<span class="tj-ghunnah">نِّيْٓ اَ</span>عْلَمُ مَا لَا تَعْلَمُوْنَ
-            </div>
-            <div class="pid-trans">"Dan (ingatlah) ketika Tuhanmu berfirman kepada para malaikat, 'Aku hendak menjadikan khalifah di bumi.' Mereka berkata, 'Apakah Engkau hendak menjadikan orang yang merusak dan menumpahkan darah di sana, sedangkan kami bertasbih memuji-Mu dan menyucikan nama-Mu?' Dia berfirman, 'Sungguh, Aku mengetahui apa yang tidak kamu ketahui.'"</div>
-            <div class="pid-makna-imm">
-              <strong>💡 Makna dalam Semangat Perkaderan IMM:</strong><br>
-              Ayat ini menegaskan mandat manusia sebagai <em>Khalifah fil Ardh</em> (pemimpin dan pemakmur bumi). Dalam perkaderan IMM, setiap kader dididik bukan sekadar menjadi aktivis kampus yang pasif, melainkan subjek perubahan yang memadukan <strong>kesalehan spiritual (tasbih)</strong> dengan <strong>tanggung jawab intelektual dan sosial (humanisasi)</strong> untuk mencegah kerusakan peradaban.
-            </div>
-            <div class="pid-tj-note">
-              <strong>Keterangan Tajwid:</strong><br>
-              • <span class="tj-ghunnah">Ghunnah (Oranye):</span> <em>Innii</em> (نّ — Nun bertasydid dibaca dengung 2 harakat).<br>
-              • <span class="tj-ikhfa">Ikhfa Haqiqi (Merah):</span> <em>Jaa'ilun fii</em> (tanwin bertemu huruf Fa' ف dibaca samar).<br>
-              • <span class="tj-idgham">Idgham Bighunnah (Ungu):</span> <em>Man yufsidu</em> (Nun sukun bertemu Ya' ي masuk dengan dengung).<br>
-              • <span class="tj-qalqalah">Qalqalah Sughra (Biru):</span> <em>Ataj'alu</em> (huruf Jim ج sukun di tengah kata memantul ringan).<br>
-              • <span class="tj-mad">Mad Wajib &amp; Jaiz (Hijau):</span> <em>Lil-malaa'ikati</em> &amp; <em>Ad-dimaa'a</em> (Mad Wajib Muttashil 4–5 harakat); <em>Qaaluu a-taj'alu</em> &amp; <em>Innii a'lamu</em> (Mad Jaiz Munfashil 2–5 harakat).
-            </div>
-          </div>
-        </div>
-
-        <!-- AYAT 2: AL-AHZAB 21 -->
-        <div class="hpt-item">
-          <button type="button" class="hpt-header" onclick="toggleHpt(this)">
-            <span>2. QS. Al-Ahzab (33) : 21 — Uswatun Hasanah</span><span>▼</span>
-          </button>
-          <div class="hpt-body">
-            <div class="pid-arabic">
-              لَقَ<span class="tj-qalqalah">دْ</span> كَانَ لَكُمْ فِيْ رَسُوْلِ اللّٰهِ اُسْوَةٌ <span class="tj-izhar">حَ</span>سَنَةٌ <span class="tj-idgham">لِّمَ</span><span class="tj-ikhfa">نْ كَ</span>انَ يَرْجُوا اللّٰهَ وَالْيَوْمَ الْاٰخِرَ وَذَكَرَ اللّٰهَ كَثِيْ<span class="tj-mad">رًا</span>ۗ
-            </div>
-            <div class="pid-trans">"Sungguh, telah ada pada (diri) Rasulullah itu suri teladan yang baik bagimu (yaitu) bagi orang yang mengharap (rahmat) Allah dan (kedatangan) hari Kiamat dan yang banyak mengingat Allah."</div>
-            <div class="pid-makna-imm">
-              <strong>💡 Makna dalam Semangat Perkaderan IMM:</strong><br>
-              Menjadikan Rasulullah SAW sebagai <em>Uswatun Hasanah</em> (suri teladan utama) berarti perkaderan IMM bertumpu pada <strong>keteladanan nyata (bil-hal)</strong>, bukan sekadar retorika. Seorang instruktur IMM harus menjadi <strong>Mitra Tumbuh Kader</strong> yang mengintegrasikan kecerdasan profetik, integritas akhlak, dan kedekatan dengan Allah dalam mendampingi kader.
-            </div>
-            <div class="pid-tj-note">
-              <strong>Keterangan Tajwid:</strong><br>
-              • <span class="tj-qalqalah">Qalqalah Sughra (Biru):</span> <em>Laqad</em> (huruf Dal د sukun di tengah kalimat memantul ringan).<br>
-              • <span class="tj-izhar">Izhar Halqi (Tosca):</span> <em>Uswatun hasanatun</em> (tanwin bertemu Ha' ح dibaca jelas tanpa dengung).<br>
-              • <span class="tj-idgham">Idgham Bilaghunnah (Ungu):</span> <em>Hasanatun liman</em> (tanwin bertemu Lam ل masuk tanpa dengung).<br>
-              • <span class="tj-ikhfa">Ikhfa Haqiqi (Merah):</span> <em>Liman kaana</em> (Nun sukun bertemu Kaf ك dibaca samar).<br>
-              • <span class="tj-mad">Mad 'Iwadh (Hijau):</span> <em>Katsiiraa</em> (tanwin fathah di akhir kalimat dibaca panjang 2 harakat).
-            </div>
-          </div>
-        </div>
-
-        <!-- AYAT 3: AN-NISA 9 -->
-        <div class="hpt-item">
-          <button type="button" class="hpt-header" onclick="toggleHpt(this)">
-            <span>3. QS. An-Nisa' (4) : 9 — Tanggung Jawab Regenerasi</span><span>▼</span>
-          </button>
-          <div class="hpt-body">
-            <div class="pid-arabic">
-              وَلْيَخْشَ الَّذِيْنَ لَوْ تَرَكُوْا مِ<span class="tj-izhar">نْ خَ</span>لْفِهِمْ ذُرِّيَّةً <span class="tj-ikhfa">ضِ</span>عٰفًا <span class="tj-izhar">خَ</span>افُوْا عَلَيْهِمْۖ فَلْيَتَّقُوا اللّٰهَ وَلْيَقُوْلُوْا قَوْلًا <span class="tj-ikhfa">سَ</span>دِيْ<span class="tj-mad">دًا</span>
-            </div>
-            <div class="pid-trans">"Dan hendaklah takut (kepada Allah) orang-orang yang sekiranya mereka meninggalkan keturunan yang lemah di belakang mereka yang mereka khawatir terhadap (kesejahteraan)nya. Oleh sebab itu, hendaklah mereka bertakwa kepada Allah, dan hendaklah mereka berbicara dengan tutur kata yang benar."</div>
-            <div class="pid-makna-imm">
-              <strong>💡 Makna dalam Semangat Perkaderan IMM:</strong><br>
-              Ayat ini merupakan peringatan ideologis agar pimpinan dan instruktur tidak mewariskan <strong>generasi penerus yang lemah</strong> secara aqidah, intelektual, maupun kepemimpinan. Perkaderan IMM harus dirancang terstruktur, berkesinambungan, serta disampaikan dengan komunikasi yang jujur, lugas, dan mencerahkan (<em>qaulan sadida</em>).
-            </div>
-            <div class="pid-tj-note">
-              <strong>Keterangan Tajwid:</strong><br>
-              • <span class="tj-izhar">Izhar Halqi (Tosca):</span> <em>Min khalfihim</em> &amp; <em>Dhi'aafan khaafuu</em> (Nun sukun/tanwin bertemu Kha' خ dibaca jelas tanpa dengung).<br>
-              • <span class="tj-ikhfa">Ikhfa Haqiqi (Merah):</span> <em>Dzurriyyatan dhi'aafan</em> (tanwin bertemu Dhad ض) &amp; <em>Qaulan sadiidaa</em> (tanwin bertemu Sin س) dibaca samar.<br>
-              • <span class="tj-mad">Mad 'Iwadh (Hijau):</span> <em>Sadiidaa</em> (tanwin fathah di akhir ayat diwaqafkan panjang 2 harakat).
-            </div>
-          </div>
-        </div>
-
-        <!-- AYAT 4: AL-'ASHR -->
-        <div class="hpt-item" style="margin-bottom:0;">
-          <button type="button" class="hpt-header" onclick="toggleHpt(this)">
-            <span>4. QS. Al-'Ashr (103) : 1-3 — Trilogi Iman, Ilmu &amp; Amal</span><span>▼</span>
-          </button>
-          <div class="hpt-body">
-            <div class="pid-arabic">
-              وَالْعَصْرِۙ (١) اِ<span class="tj-ghunnah">نَّ</span> الْاِ<span class="tj-ikhfa">نْسَ</span>انَ لَفِيْ خُسْرٍۙ (٢) اِلَّا الَّذِيْنَ اٰمَنُوْا وَعَمِلُوا الصّٰلِحٰتِ وَتَوَاصَوْا بِالْحَقِّ ەۙ وَتَوَاصَوْا بِالصَّ<span class="tj-qalqalah">بْرِ</span> (٣)
-            </div>
-            <div class="pid-trans">"(1) Demi masa, (2) sungguh, manusia berada dalam kerugian, (3) kecuali orang-orang yang beriman dan mengerjakan kebajikan serta saling menasihati untuk kebenaran dan saling menasihati untuk kesabaran."</div>
-            <div class="pid-makna-imm">
-              <strong>💡 Makna dalam Semangat Perkaderan IMM:</strong><br>
-              Surat yang menjadi ruh gerakan Muhammadiyah dan <strong>Tri Kompetensi Dasar IMM (Religiusitas, Intelektualitas, Humanitas)</strong>. Kader IMM dituntut menghargai waktu sebagai amanah perjuangan, mengokohkan iman dan amal saleh yang nyata, serta menjaga tradisi kolektif saling menasihati dalam kebenaran (<em>tawashau bil haq</em>) dan kesabaran (<em>tawashau bish-shabr</em>).
-            </div>
-            <div class="pid-tj-note">
-              <strong>Keterangan Tajwid:</strong><br>
-              • <span class="tj-ghunnah">Ghunnah Musyaddadah (Oranye):</span> <em>Inna</em> (Nun bertasydid نّ dibaca dengung ditahan 2 harakat).<br>
-              • <span class="tj-ikhfa">Ikhfa Haqiqi (Merah):</span> <em>Al-insaana</em> (Nun sukun bertemu huruf Sin س dibaca samar).<br>
-              • <span class="tj-qalqalah">Qalqalah Kubra (Biru):</span> <em>Bish-shabr</em> (huruf Ba' ب sukun karena waqaf di akhir ayat dibaca memantul kuat).
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- SUB 3: BACAAN SHALAT SESUAI HPT -->
-      <div id="iot-sub-hpt" class="iot-subpage">
-        <div class="pid-card" style="background:#FFFDF9; border-left:4px solid #D4AF37;">
-          <h3 style="color:#7A0000; font-size:15px; margin-bottom:4px;">🤲 Panduan Bacaan Shalat Sesuai HPT Muhammadiyah</h3>
-          <p style="font-size:12px; color:#475569;">Ketuk tiap bagian bacaan shalat di bawah ini untuk membuka teks Arab, transliterasi Latin, dan artinya sesuai Himpunan Putusan Tarjih (HPT).</p>
-        </div>
-
-        <!-- HPT 1: DOA IFTITAH -->
-        <div class="hpt-item">
-          <button type="button" class="hpt-header" onclick="toggleHpt(this)">
-            <span>1. Do'a Iftitah</span><span>▼</span>
-          </button>
-          <div class="hpt-body open">
-            <div class="pid-arabic">اَللّهُمَّ باَعِدْ بَيْنِى وَبَيْنَ خَطَاياَيَ كَمَا باَعَدْتَ بَيْنَ الْمَشْرِقِ وَالْمَغْرِبِ . اَللّهُمَّ نَقِّنِى مِنَ الْخَطَاياَ كَماَ يُنَقَّى الثَّوْبُ اْلأَبْيَضُ مِنَ الدَّنَسِ . اَللّهُمَّ اغْسِلْ خَطَاياَيَ باِلْماَءِ وَالثَّلْجِ وَالْبَرَدِ.</div>
-            <div class="pid-latin">Allaahumma baa'id bainii wabaina khothooyaaya kamaa baa'adta bainal masyriqi wal maghrib. Allaahumma naqqinii minal khothooyaa kamaa yunaqqots tsaubul abyadhu minaddanas. Allaahummaghsil khothooyaaya bil maa-i wats tsalji wal barad.</div>
-            <div class="pid-trans">"Ya Allah, jauhkanlah antara diriku dan di antara kesalahan-kesalahanku sebagaimana Engkau jauhkan antara timur dan barat. Ya Allah, bersihkanlah aku dari kesalahan sebagaimana dibersihkannya kain putih dari kotoran. Ya Allah, cucilah kesalahan-kesalahanku dengan air, salju, dan embun."</div>
-          </div>
-        </div>
-
-        <!-- HPT 2: RUKU & SUJUD -->
-        <div class="hpt-item">
-          <button type="button" class="hpt-header" onclick="toggleHpt(this)">
-            <span>2. Do'a Ruku' / Sujud</span><span>▼</span>
-          </button>
-          <div class="hpt-body">
-            <div class="pid-arabic">سُبْحَانَكَ اللّهُمَّ رَبَّناَ وَبِحَمْدِكَ اَللّهُمَّ اغْفِرْلِى</div>
-            <div class="pid-latin">Subhaanaka allaahumma robbanaa wabihamdika allaahummaghfirlii.</div>
-            <div class="pid-trans">"Segala puji bagi-Mu, Ya Allah Tuhan kami, dan dengan memuji-Mu Ya Allah ampunilah aku."</div>
-          </div>
-        </div>
-
-        <!-- HPT 3: I'TIDAL -->
-        <div class="hpt-item">
-          <button type="button" class="hpt-header" onclick="toggleHpt(this)">
-            <span>3. Do'a I'tidal</span><span>▼</span>
-          </button>
-          <div class="hpt-body">
-            <div class="pid-arabic">رَبَّنَا وَلَكَ اْلحَمْدُ حَمْدًا كَثِيْرًا طَيِّبًا مُبَارَكًا فِيْهِ</div>
-            <div class="pid-latin">Robbanaa walakal hamdu hamdan katsiiran thayyiban mubaarokan fiihi.</div>
-            <div class="pid-trans">"Ya Tuhan kami, (hanya) untuk-Mu lah (segala) pujian yang banyak, baik, dan diberkahi padanya."</div>
-          </div>
-        </div>
-
-        <!-- HPT 4: DUDUK ANTARA DUA SUJUD -->
-        <div class="hpt-item">
-          <button type="button" class="hpt-header" onclick="toggleHpt(this)">
-            <span>4. Do'a Duduk di Antara Dua Sujud</span><span>▼</span>
-          </button>
-          <div class="hpt-body">
-            <div class="pid-arabic">اَللّهُمَّ اغْفِرْلِى وَارْحَمْنِى وَاجْبُرْنِى وَاهْدِنِى وَارْزُقْنِى</div>
-            <div class="pid-latin">Allaahummaghfirlii warhamnii wajburnii wahdinii warzuqnii.</div>
-            <div class="pid-trans">"Ya Allah ampunilah aku, kasihanilah aku, cukupilah aku, tunjukilah aku, dan berilah rezeki untukku."</div>
-          </div>
-        </div>
-
-        <!-- HPT 5: TASYAHUD AWAL -->
-        <div class="hpt-item">
-          <button type="button" class="hpt-header" onclick="toggleHpt(this)">
-            <span>5. Bacaan Tasyahud Awal</span><span>▼</span>
-          </button>
-          <div class="hpt-body">
-            <div class="pid-arabic">اَلتَّحِيَّاتُ لِلّهِ وَالصَّلَوَاتُ وَالطَّيِّباَتُ. اَلسَّلاَمُ عَلَيْكَ أَيُّهاَ النَّبِيُّ وَرَحْمَةُ اللهِ وَبَرَكاَتُهُ. اَلسَّلاَمُ عَلَيْناَ وَعَلَى عِباَدِاللهِ الصَّالِحِيْنَ. أَشْهَدُ اَنْ لاَاِلَهَ اِلاَّ اللهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُوْلُهُ.</div>
-            <div class="pid-latin">Attahiyyaatu lillaahi washsholawaatu waththoyyibaat. Assalaamu 'alaika ayyuhannabiyyu warohmatullaahi wabarokaatuh. Assalaamu 'alainaa wa 'alaa 'ibaadillaahish shoolihiin. Asyhadu an laa ilaaha illallaah wa asyhadu anna muhammadan 'abduhu warosuuluh.</div>
-            <div class="pid-trans">"Segala kehormatan, kebahagiaan dan kebagusan adalah kepunyaan Allah. Semoga keselamatan bagi Engkau, ya Nabi Muhammad, beserta rahmat dan kebahagiaan Allah. Mudah-mudahan keselamatan juga bagi kita sekalian dan hamba-hamba Allah yang baik-baik. Aku bersaksi bahwa tiada Tuhan melainkan Allah dan aku bersaksi bahwa Muhammad itu hamba Allah dan utusan-Nya."</div>
-          </div>
-        </div>
-
-        <!-- HPT 6: DOA SETELAH TASYAHUD AWAL -->
-        <div class="hpt-item">
-          <button type="button" class="hpt-header" onclick="toggleHpt(this)">
-            <span>6. Do'a Setelah Tasyahud Awal</span><span>▼</span>
-          </button>
-          <div class="hpt-body">
-            <div class="pid-arabic">اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْماً كَثِيراً وَلاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ. فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ وَارْحَمْنِي، إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ</div>
-            <div class="pid-latin">Allahumma innii dzolamtu nafsii dzulman katsiiro, wa laa yaghfirudz dzunuuba illaa anta, faghfir lii maghfirotan min 'indika warhamnii, innaka antal ghofuurur rohiim.</div>
-            <div class="pid-trans">"Ya Allah, sesungguhnya aku telah menzalimi diriku dengan kezaliman yang banyak. Tiada yang dapat mengampuni dosa-dosa melainkan Engkau, maka ampunilah bagiku dengan keampunan dari sisi-Mu dan rahmatilah aku. Sesungguhnya Engkau Maha Pengampun lagi Maha Penyayang."</div>
-          </div>
-        </div>
-
-        <!-- HPT 7: TASYAHUD AKHIR -->
-        <div class="hpt-item">
-          <button type="button" class="hpt-header" onclick="toggleHpt(this)">
-            <span>7. Bacaan Tasyahud Akhir (Tasyahud + Shalawat)</span><span>▼</span>
-          </button>
-          <div class="hpt-body">
-            <div class="pid-arabic">اَلتَّحِيَّاتُ لِلّهِ وَالصَّلَوَاتُ وَالطَّيِّباَتُ. اَلسَّلاَمُ عَلَيْكَ أَيُّهاَ النَّبِيُّ وَرَحْمَةُ اللهِ وَبَرَكاَتُهُ. اَلسَّلاَمُ عَلَيْناَ وَعَلَى عِباَدِاللهِ الصَّالِحِيْنَ. أَشْهَدُ اَنْ لاَاِلَهَ اِلاَّ اللهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُوْلُهُ. اَللّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى الِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيْمَ وَالِ إِبْرَاهِيْمَ وَبَارِكْ عَلَى مُحَمَّدٍ وَالِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَى إِبْرَاهِيْمَ وَالِ إِبْرَاهِيْمَ. إِنَّكَ حَمِيْدٌ مَجِيْدٌ.</div>
-            <div class="pid-latin">Attahiyyaatu lillaahi washsholawaatu waththoyyibaat. Assalaamu 'alaika ayyuhannabiyyu warohmatullaahi wabarokaatuh. Assalaamu 'alainaa wa 'alaa 'ibaadillaahish shoolihiin. Asyhadu an laa ilaaha illallaah wa asyhadu anna muhammadan 'abduhu warosuuluh. Allaahumma sholli 'alaa Muhammad wa 'alaa aali Muhammad, kamaa shollaita 'alaa Ibroohiim wa aali Ibroohiim. Wabaarik 'alaa Muhammad wa aali Muhammad, kamaa baarokta 'alaa Ibroohiim wa aali Ibroohiim. Innaka hamiidum majiid.</div>
-            <div class="pid-trans">"Segala kehormatan, kebahagiaan dan kebagusan adalah kepunyaan Allah... Ya Allah, limpahkanlah kemurahan-Mu kepada Muhammad dan keluarganya, sebagaimana Kau telah limpahkan kepada Ibrahim dan keluarganya, berkahilah Muhammad dan keluarganya sebagaimana Kau telah berkahi Ibrahim dan keluarganya. Sesungguhnya Engkau yang Maha Terpuji lagi Maha Mulia."</div>
-          </div>
-        </div>
-
-        <!-- HPT 8: DOA SETELAH TASYAHUD AKHIR -->
-        <div class="hpt-item" style="margin-bottom:0;">
-          <button type="button" class="hpt-header" onclick="toggleHpt(this)">
-            <span>8. Do'a Setelah Tasyahud Akhir</span><span>▼</span>
-          </button>
-          <div class="hpt-body">
-            <div class="pid-arabic">اَللّهُمَّ إِنِّى أَعُوْذُبِكَ مِنْ عَذَابِ جَهَنَّمَ، وَمِنْ عَذَابِ الْقَبْرِ، وَمِنْ فِتْنَةِ الْمَحْياَ وَالْمَمَاتِ، وَمِنْ شَرِّ فِتْنَةِ الْمَسِيْحِ الدَّجَّالِ</div>
-            <div class="pid-latin">Allaahumma innii a'uudzubika min 'adzaabi jahannam, wamin 'adzaabil qobri, wamin fitnatil mahyaa wal mamaati, wamin syarri fitnatil masiihid dajjaal.</div>
-            <div class="pid-trans">"Ya Allah, aku berlindung kepada Engkau dari siksa jahannam dan siksa kubur, begitu juga dari fitnah hidup dan mati, serta dari jahatnya fitnah dajjal (pengembara yang dusta)."</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- SUB 4: KONSEP TASLIM (TAUSHIYAH 5 MENIT) -->
-      <div id="iot-sub-taslim" class="iot-subpage">
-        <div class="pid-grid-2">
-          <div class="pid-card" style="border-top:4px solid #7A0000;">
-            <h3 style="color:#7A0000; font-size:15px; margin-bottom:8px;">🎙️ Teknis &amp; Penilaian Taslim (Taushiyah 5 Menit)</h3>
-            <ul style="font-size:12px; color:#334155; padding-left:18px; line-height:1.7;">
-              <li><strong>Tempat Pelaksanaan:</strong> Dilaksanakan di dalam kelompok masing-masing bersama Besti (pendamping).</li>
-              <li><strong>Durasi Penyampaian:</strong> Maksimal <strong>5 menit</strong> per peserta.</li>
-              <li><strong>4 Aspek Penilaian:</strong>
-                <br>1. Pendalaman materi
-                <br>2. Ketepatan dalil (Al-Qur'an / Hadits)
-                <br>3. Teknik penyampaian materi &amp; retorika
-                <br>4. Ketepatan durasi waktu (5 menit)
-              </li>
-            </ul>
-          </div>
-
-          <div class="pid-card" style="border-top:4px solid #D4AF37; background:#FFFDF9;">
-            <h3 style="color:#7A0000; font-size:15px; margin-bottom:6px;">📋 8 Tema Taslim (Sesuai Nomor Urut Anggota)</h3>
-            <p style="font-size:11.5px; color:#64748B; margin-bottom:8px;">Cocokkan nomor urut nama Anda di menu <em>Kelompok &amp; Besti</em> dengan tema berikut:</p>
-            <ol style="font-size:12px; color:#1E293B; padding-left:18px; line-height:1.75; font-weight:600;">
-              <li>Marwah Instruktur</li>
-              <li>Tanggung Jawab Seorang Instruktur</li>
-              <li>Menjadi Instruktur yang Tauladan</li>
-              <li>Falsafah Perkaderan: Hikmah</li>
-              <li>Falsafah Perkaderan: Pedagogi Kritis</li>
-              <li>Falsafah Perkaderan: Uswatun Hasanah</li>
-              <li>Kader yang Tak Kenal Lelah dalam Dakwah</li>
-              <li>Ikhlas dalam Perkaderan</li>
-            </ol>
-          </div>
-        </div>
-      </div>
-
-      <!-- SUB 5: DRAMA SIRAH NABAWI -->
-      <div id="iot-sub-drama" class="iot-subpage">
-        <!-- PEMBAGIAN 5 TEMA KELOMPOK -->
-        <div class="pid-card" style="background:#FFFDF9; border-left:4px solid #D4AF37;">
-          <h3 style="color:#7A0000; font-size:15px; margin-bottom:8px;">🎭 Pembagian Tema Drama Sirah Nabawi Tiap Kelompok</h3>
-          <div class="pid-grid-3">
-            <div class="pid-sirah"><h5>Kelompok 1 (Tim Mas Zai)</h5><p><strong>Tema:</strong> <em>Hijrah ke Habasyah</em></p></div>
-            <div class="pid-sirah"><h5>Kelompok 2 (Tim Mbak Zizi)</h5><p><strong>Tema:</strong> <em>Dakwah Rasulullah ke Thaif</em></p></div>
-            <div class="pid-sirah"><h5>Kelompok 3 (Tim Mbak Shelby)</h5><p><strong>Tema:</strong> <em>Fathu Makkah</em></p></div>
-            <div class="pid-sirah"><h5>Kelompok 4 (Tim Mbak Ekky)</h5><p><strong>Tema:</strong> <em>Membangun Masyarakat Madinah</em></p></div>
-            <div class="pid-sirah"><h5>Kelompok 5 (Tim Mas Iqbal)</h5><p><strong>Tema:</strong> <em>Perjanjian Hudaibiyah</em></p></div>
-          </div>
-        </div>
-
-        <!-- ATURAN LENGKAP & PENILAIAN DRAMA -->
-        <div class="pid-grid-2">
-          <div class="pid-card" style="margin-bottom:0;">
-            <h4 style="color:#7A0000; font-size:13.5px; margin-bottom:6px;">A. Ketentuan Peserta &amp; Penyusunan Naskah</h4>
-            <ul style="font-size:11.5px; color:#334155; padding-left:16px; line-height:1.6;">
-              <li>Setiap kelompok mandiri menyusun naskah, membagi karakter, latihan, dan menyiapkan properti.</li>
-              <li><strong>Seluruh anggota kelompok wajib terlibat aktif</strong> dan mendapatkan peran (boleh merangkap).</li>
-              <li>Naskah mengacu pada sumber sejarah Islam yang valid (wajib dicantumkan referensinya), memuat pembuka, konflik, penyelesaian, dan pesan moral.</li>
-              <li>Alur boleh dikembangkan secara kreatif tanpa mengubah fakta sejarah serta bebas dari unsur SARA atau hal yang bertentangan dengan nilai Islam.</li>
-            </ul>
-          </div>
-
-          <div class="pid-card" style="margin-bottom:0;">
-            <h4 style="color:#7A0000; font-size:13.5px; margin-bottom:6px;">B. Teknis Penampilan, Larangan &amp; Refleksi</h4>
-            <ul style="font-size:11.5px; color:#334155; padding-left:16px; line-height:1.6;">
-              <li><strong>Durasi Penampilan:</strong> Minimal <strong>10 menit</strong> dan maksimal <strong>15 menit</strong>.</li>
-              <li>Boleh menggunakan kostum, musik, efek suara, maupun konsep teatrikal/musikal selama menjaga adab.</li>
-              <li><strong style="color:#DC2626;">LARANGAN MUTLAK:</strong> Dilarang memerankan atau menggambarkan sosok <strong>Rasulullah SAW</strong> secara langsung, baik melalui pemeran, suara, maupun visualisasi.</li>
-              <li><strong>Refleksi / Ibrah (Maks. 2 Menit):</strong> Usai tampil, kelompok wajib menyampaikan nilai keteladanan peristiwa tersebut serta relevansinya bagi kader IMM dan tanggung jawab instruktur.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="pid-card" style="margin-top:14px; margin-bottom:0; background:#FDF2F2; border:1px solid #FECACA;">
-          <h4 style="color:#7A0000; font-size:13.5px; margin-bottom:8px;">📊 Bobot Aspek Penilaian Drama Sirah Nabawi (Total 100%)</h4>
-          <div class="pid-stat-row" style="margin:0;">
-            <div class="pid-stat" style="background:#ffffff;"><strong>25%</strong><span>Akurasi sejarah &amp; substansi</span></div>
-            <div class="pid-stat" style="background:#ffffff;"><strong>25%</strong><span>Penyampaian ibrah &amp; relevansi</span></div>
-            <div class="pid-stat" style="background:#ffffff;"><strong>20%</strong><span>Kreativitas naskah &amp; alur</span></div>
-            <div class="pid-stat" style="background:#ffffff;"><strong>20%</strong><span>Penghayatan &amp; kerja sama</span></div>
-            <div class="pid-stat" style="background:#ffffff;"><strong>10%</strong><span>Ketepatan waktu &amp; penampilan</span></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- SUB 6: ABSENSI SHALAT & JADWAL BERSAMA IOT -->
-      <div id="iot-sub-ibadah" class="iot-subpage">
-        <div class="pid-grid-2">
-          <div class="pid-card" style="margin-bottom:0; border-top:4px solid #7A0000;">
-            <h3 style="color:#7A0000; font-size:15px; margin-bottom:8px;">📋 Ketentuan Absensi Shalat Peserta</h3>
-            <p style="font-size:12.5px; color:#334155; margin-bottom:8px;">Kedisiplinan ibadah setiap peserta dicatat selama kegiatan berlangsung dengan ketentuan:</p>
-            <ul style="font-size:12px; color:#334155; padding-left:18px; line-height:1.7;">
-              <li><strong>Shalat Wajib 5 Waktu:</strong> Dinilai apakah dilaksanakan secara <strong>berjamaah</strong> atau sendiri (munfarid).</li>
-              <li><strong>Poin Nilai Plus (+):</strong> Diberikan khusus bagi peserta yang melaksanakan shalat sunnah mandiri, yaitu <strong>Shalat Tahajjud</strong>, <strong>Shalat Dhuha</strong>, dan <strong>Shalat Sunnah Rawatib</strong>.</li>
-            </ul>
-          </div>
-
-          <div class="pid-card" style="margin-bottom:0; border-top:4px solid #D4AF37; background:#FFFDF9;">
-            <h3 style="color:#7A0000; font-size:15px; margin-bottom:8px;">🕰️ Waktu Wajib Bersama Tim IoT</h3>
-            <p style="font-size:12.5px; color:#334155; margin-bottom:8px;">Seluruh peserta wajib berkumpul dan mengikuti pengondisian bersama Imam of Training (IoT) pada:</p>
-            <ul style="font-size:12px; color:#334155; padding-left:18px; line-height:1.7;">
-              <li><strong>Setiap Shalat Wajib 5 Waktu</strong> (shalat berjamaah tepat waktu).</li>
-              <li><strong>Menjelang Subuh s.d. Pukul 06.00 Pagi</strong> (pembinaan ruhiyah pagi, setoran hafalan/Taslim, dan tadabbur).</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- HALAMAN 4: ALUR SIMULASI 4 BLOK & FGD -->
-  <div id="page-fgd" class="pid-page">
-    <div class="pid-container">
-      <div class="pid-sec-title">💬 Alur Pembelajaran &amp; Simulasi Praktik PID (4 Blok)</div>
-      <div class="pid-sec-sub">Pelatihan Instruktur Dasar (PID) tidak dirancang sebagai kuliah satu arah, melainkan alur simulasi berjenjang dalam 4 blok praktik utama. Ketuk salah satu tombol blok di bawah untuk membuka panduan lengkapnya.</div>
-
-      <!-- PENGANTAR SINGKAT -->
-      <div class="pid-tema-box" style="margin-bottom:14px;">
-        <h3>🧭 Arsitektur Learning by Doing PID 2026</h3>
-        <p style="font-size:12px; color:#334155;">
-          Agar calon instruktur benar-benar siap mengelola perkaderan, rangkaian 10 materi dalam pelatihan ini diikat menjadi satu alur simulasi berjenjang yang dibagi ke dalam <strong>empat blok praktik utama</strong>, lalu ditutup dengan sesi konsolidasi arah gerak dan pengesahan <strong>Kontrak Rencana Tindak Lanjut (RTL) Kolektif</strong>.
-        </p>
-      </div>
-
-      <!-- 4 TOMBOL SIMULASI BLOK -->
-      <div class="iot-nav-grid" style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));">
-        <button type="button" class="iot-menu-card active" onclick="openSimSub('sim-blok-1', this)">
-          <span class="iot-menu-icon">1️⃣</span>
-          <span class="iot-menu-title">Simulasi Blok 1</span>
-          <span class="iot-menu-desc">FGD Profil Instruktur &amp; Persona Canvas</span>
-        </button>
-
-        <button type="button" class="iot-menu-card" onclick="openSimSub('sim-blok-2', this)">
-          <span class="iot-menu-icon">2️⃣</span>
-          <span class="iot-menu-title">Simulasi Blok 2</span>
-          <span class="iot-menu-desc">Asesmen Trias &amp; Hasil Screening</span>
-        </button>
-
-        <button type="button" class="iot-menu-card" onclick="openSimSub('sim-blok-3', this)">
-          <span class="iot-menu-icon">3️⃣</span>
-          <span class="iot-menu-title">Simulasi Blok 3</span>
-          <span class="iot-menu-desc">Estafet Manajemen Forum DAD Mini</span>
-        </button>
-
-        <button type="button" class="iot-menu-card" onclick="openSimSub('sim-blok-4', this)">
-          <span class="iot-menu-icon">4️⃣</span>
-          <span class="iot-menu-title">Simulasi Blok 4</span>
-          <span class="iot-menu-desc">Audit Evaluasi Berbasis Data (CIPP)</span>
-        </button>
-      </div>
-
-      <!-- SUB-HALAMAN BLOK 1 -->
-      <div id="sim-blok-1" class="sim-subpage active">
-        <div class="pid-card" style="border-top:4px solid #7A0000; margin-bottom:0;">
-          <span class="pid-role gold" style="margin-bottom:8px;">Materi SPM, SPI, dan Keinstrukturan</span>
-          <h3 style="color:#7A0000; font-size:16.5px; font-weight:800; margin-bottom:8px;">Blok 1: FGD Profil Instruktur Dasar yang Ideal</h3>
-
-          <!-- BOX PENGUMPULAN HASIL FGD 1 -->
-          <div style="background:#FFFDF9; border:1px solid #F5E6B3; border-left:4px solid #D4AF37; border-radius:8px; padding:12px; margin-bottom:14px;">
-            <div style="font-size:12.5px; font-weight:800; color:#7A0000; margin-bottom:4px;">📂 Pengumpulan Lembar Kerja Kelompok (FGD Blok 1)</div>
-            <p style="font-size:11.5px; color:#475569; margin-bottom:8px;">Unggah dokumen hasil diskusi dan perbaikan kelompok Anda ke folder resmi panitia melalui tautan di bawah ini:</p>
-            <a href="https://drive.google.com/drive/folders/1ngu93SVH99ksn1RRcgFooZmVB4KIMLcs?usp=drive_link" target="_blank" rel="noopener noreferrer" class="pid-btn pid-btn-maroon" style="margin-bottom:0;">📤 Tautan Pengumpulan Hasil FGD 1</a>
-          </div>
-
-          <!-- 1. GAMBARAN UMUM & 6 DOMAIN UTAMA -->
-          <div style="margin-bottom:16px;">
-            <h4 style="color:#7A0000; font-size:14px; font-weight:800; margin-bottom:6px; border-bottom:1.5px solid #F1F5F9; padding-bottom:4px;">1. Gambaran Umum &amp; Enam Domain Awal</h4>
-            <p style="font-size:12px; color:#334155; margin-bottom:8px;">
-              Dalam proses perkaderan, instruktur berperan penting membantu kader belajar, berkembang, dan menemukan potensinya. Berdasarkan pembacaan jawaban dari <strong>60 peserta</strong> mengenai sosok instruktur ideal sebelum FGD dilaksanakan, gagasan yang sering muncul dikelompokkan menjadi <strong>enam domain utama</strong> (sebagai gambaran awal untuk diuji dan disempurnakan bersama):
-            </p>
-            <div class="pid-grid-3" style="margin-top:8px;">
-              <div class="pid-sirah"><h5>1. Integritas &amp; Keteladanan</h5><p>Konsistensi moral, sikap amanah, dan keteladanan nyata dalam keseharian kader.</p></div>
-              <div class="pid-sirah"><h5>2. Kapasitas Ideologis &amp; Intelektual</h5><p>Kedalaman pemahaman keislaman, kemuhammadiyahan, ke-IMM-an, serta daya analisis kritis.</p></div>
-              <div class="pid-sirah"><h5>3. Fasilitasi Pembelajaran</h5><p>Kemampuan merancang, memandu, dan menghidupkan dinamika kelas secara partisipatif.</p></div>
-              <div class="pid-sirah"><h5>4. Relasi Humanis &amp; Pendampingan</h5><p>Kedekatan emosional yang sehat, empati, serta pendampingan personal yang memanusiakan.</p></div>
-              <div class="pid-sirah"><h5>5. Pemberdayaan &amp; Transformasi Kader</h5><p>Mendorong potensi, kemandirian, serta keberanian kader untuk bergerak dan bertumbuh.</p></div>
-              <div class="pid-sirah"><h5>6. Kontekstualisasi &amp; Refleksi</h5><p>Kepekaan membaca realitas kampus/sosial dan membiasakan evaluasi reflektif berkelanjutan.</p></div>
-            </div>
-          </div>
-
-          <!-- 2. TIGA PERTANYAAN KUNCI DALAM FGD -->
-          <div style="margin-bottom:16px;">
-            <h4 style="color:#7A0000; font-size:14px; font-weight:800; margin-bottom:6px; border-bottom:1.5px solid #F1F5F9; padding-bottom:4px;">2. Tiga Pertanyaan Utama Setiap Kelompok</h4>
-            <p style="font-size:12px; color:#334155; margin-bottom:10px;">
-              Setiap kelompok mendapatkan <strong>satu domain</strong> untuk dibahas bukan dari definisi buku, melainkan dari pemahaman dan pengalaman nyata perkaderan IMM melalui tiga pertanyaan berjenjang:
-            </p>
-
-            <div class="pid-grid-3">
-              <div style="background:#FFFDF9; border:1px solid #E2E8F0; border-top:3px solid #7A0000; border-radius:8px; padding:12px;">
-                <span class="pid-role" style="margin-bottom:6px;">Langkah A • Definisi</span>
-                <h5 style="color:#7A0000; font-size:13px; font-weight:800; margin-bottom:6px;">1. Apa maksud domain ini?</h5>
-                <p style="font-size:11.5px; color:#334155; margin-bottom:6px;"><em>“Menurut kita, apa yang dimaksud dengan domain ini jika diterapkan pada seorang Instruktur Dasar?”</em></p>
-                <div style="font-size:11px; background:#FEF2F2; padding:7px; border-radius:6px; color:#475569;">
-                  <strong>Contoh (Relasi Humanis):</strong><br>
-                  ❌ Jangan hanya menulis: <em>“Instruktur harus humanis.”</em><br>
-                  ✅ Jelaskan: <em>“Seperti apa hubungan yang humanis antara instruktur dengan kader?”</em>
-                </div>
-              </div>
-
-              <div style="background:#FFFDF9; border:1px solid #E2E8F0; border-top:3px solid #D4AF37; border-radius:8px; padding:12px;">
-                <span class="pid-role gold" style="margin-bottom:6px;">Langkah B • Kompetensi</span>
-                <h5 style="color:#7A0000; font-size:13px; font-weight:800; margin-bottom:6px;">2. Kemampuan apa yang harus dimiliki?</h5>
-                <p style="font-size:11.5px; color:#334155; margin-bottom:6px;"><em>“Kalau seorang instruktur ingin menjalankan hal ini dengan baik, kemampuan apa yang harus ia miliki?”</em></p>
-                <div style="font-size:11px; background:#FEF9E7; padding:7px; border-radius:6px; color:#475569;">
-                  <strong>Contoh Kemampuan:</strong> Memahami karakter kader, mendengarkan aktif, memberi <em>feedback</em>, membangun kepercayaan, memahami kebutuhan, dan melakukan pendampingan.
-                </div>
-              </div>
-
-              <div style="background:#FFFDF9; border:1px solid #E2E8F0; border-top:3px solid #7A0000; border-radius:8px; padding:12px;">
-                <span class="pid-role" style="margin-bottom:6px;">Langkah C • Indikator Nyata</span>
-                <h5 style="color:#7A0000; font-size:13px; font-weight:800; margin-bottom:6px;">3. Perilaku apa yang dapat dilihat?</h5>
-                <p style="font-size:11.5px; color:#334155; margin-bottom:6px;"><em>“Kalau seseorang benar-benar memiliki kemampuan tersebut, perilaku konkret apa yang terlihat di forum?”</em></p>
-                <div style="font-size:11px; background:#ECFDF5; padding:7px; border-radius:6px; color:#065F46;">
-                  <strong>Contoh Perilaku:</strong><br>
-                  ❌ <em>“Instruktur memahami karakter kader.”</em><br>
-                  ✅ <em>“Instruktur mencari tahu kondisi, pengalaman, kebutuhan, dan karakter kader sebelum menentukan pendekatan pendampingannya.”</em>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 3. ALUR KEGIATAN 6 TAHAP -->
-          <div style="margin-bottom:16px;">
-            <h4 style="color:#7A0000; font-size:14px; font-weight:800; margin-bottom:6px; border-bottom:1.5px solid #F1F5F9; padding-bottom:4px;">3. Alur Kegiatan FGD (6 Tahapan)</h4>
-            <div class="pid-grid-2">
-              <div class="pid-sirah">
-                <h5>Tahap 1 — Pengantar</h5>
-                <p>Fasilitator memaparkan tujuan FGD dan 6 domain rumusan dari jawaban 60 peserta. Fokus peserta: menguji apakah enam domain ini telah memotret hal penting bagi Instruktur Dasar serta merumuskan bentuk konkretnya.</p>
-              </div>
-              <div class="pid-sirah">
-                <h5>Tahap 2 — Diskusi Kelompok</h5>
-                <p>Peserta dibagi menjadi <strong>6 kelompok</strong> (1 kelompok = 1 domain). Kelompok membedah <strong>A. Definisi → B. Kompetensi → C. Indikator Perilaku</strong> dan menuangkannya ke dalam lembar kerja kelompok.</p>
-              </div>
-              <div class="pid-sirah">
-                <h5>Tahap 3 — Presentasi Singkat</h5>
-                <p>Tiap kelompok mempresentasikan hasil diskusinya dengan alur padat: <strong>Definisi → Kompetensi → Indikator Perilaku</strong>. Kelompok lain berperan aktif sebagai pemberi masukan kritis.</p>
-              </div>
-              <div class="pid-sirah">
-                <h5>Tahap 4 — Feedback Antar-Kelompok</h5>
-                <p>Kelompok lain menguji paparan dengan 3 pertanyaan: (1) <em>Apakah definisinya sudah jelas?</em> (2) <em>Adakah kemampuan penting yang terlewat?</em> (3) <em>Apakah indikator perilakunya benar-benar bisa diamati saat perkaderan?</em></p>
-              </div>
-              <div class="pid-sirah">
-                <h5>Tahap 5 — Perbaikan Hasil Kelompok</h5>
-                <p>Berdasarkan masukan forum, kelompok menyempurnakan rumusan lembar kerjanya melalui siklus: <strong>Diskusi → Presentasi → Masukan → Perbaikan</strong>.</p>
-              </div>
-              <div class="pid-sirah">
-                <h5>Tahap 6 — Menyatukan Hasil (Sintesis)</h5>
-                <p>Keenam domain disatukan untuk memperoleh potret utuh mengenai definisi, kompetensi, dan indikator perilaku <strong>Instruktur Dasar Ideal</strong> sesuai kebutuhan kader IMM di tingkat cabang.</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- 4. PRINSIP PENTING DALAM DISKUSI -->
-          <div style="margin-bottom:16px;">
-            <h4 style="color:#7A0000; font-size:14px; font-weight:800; margin-bottom:6px; border-bottom:1.5px solid #F1F5F9; padding-bottom:4px;">4. Empat Prinsip Penting Selama Diskusi</h4>
-            <div class="pid-grid-2">
-              <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:10px;">
-                <strong style="color:#7A0000; font-size:12px;">1. Jangan mencari jawaban paling “sempurna”</strong>
-                <p style="font-size:11.5px; color:#475569; margin-top:3px;">Tidak ada satu orang yang paling benar; yang dicari adalah rumusan paling masuk akal dan disepakati bersama.</p>
-              </div>
-              <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:10px;">
-                <strong style="color:#7A0000; font-size:12px;">2. Gunakan pengalaman nyata di lapangan</strong>
-                <p style="font-size:11.5px; color:#475569; margin-top:3px;">Gali pengalaman bertemu instruktur yang membuat kader bertumbuh maupun yang justru menghambat proses belajar.</p>
-              </div>
-              <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:10px;">
-                <strong style="color:#7A0000; font-size:12px;">3. Hindari label sifat yang terlalu umum</strong>
-                <p style="font-size:11.5px; color:#475569; margin-top:3px;">Jika muncul kata <em>religius, humanis, kritis, komunikatif, demokratis, inspiratif, tegas</em>, selalu kejar dengan: <strong>“Bentuk perilakunya seperti apa?”</strong></p>
-              </div>
-              <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:10px;">
-                <strong style="color:#7A0000; font-size:12px;">4. Bedakan “instruktur baik” vs “instruktur ideal”</strong>
-                <p style="font-size:11.5px; color:#475569; margin-top:3px;">Instruktur baik mungkin pandai berceramah, tetapi instruktur ideal mampu menjalankan peran pendampingan hingga kader benar-benar bertumbuh.</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- 5. HASIL YANG INGIN DICAPAI -->
-          <div class="pid-fgd">
-            <h4>🎯 Target Akhir &amp; Alur Struktur Output FGD Blok 1</h4>
-            <p style="margin-bottom:8px;">
-              Kita tidak sedang mencari instruktur yang “sempurna”, melainkan menyepakati acuan bersama untuk melihat, mengembangkan, dan mengevaluasi kompetensi Instruktur Dasar di tingkat cabang dengan alur konkret:
-            </p>
-            <div style="background:#ffffff; border:1px solid #F5E6B3; border-radius:8px; padding:10px; text-align:center; font-size:11.5px; font-weight:800; color:#7A0000; line-height:1.8;">
-              Profil Instruktur Dasar yang Ideal &nbsp;➔&nbsp; 6 Domain Utama &nbsp;➔&nbsp; Definisi Setiap Domain &nbsp;➔&nbsp; Kompetensi yang Dibutuhkan &nbsp;➔&nbsp; Indikator Perilaku yang Dapat Diamati
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- SUB-HALAMAN BLOK 2 -->
-      <div id="sim-blok-2" class="sim-subpage" style="display:none;">
-        <div class="pid-card" style="border-top:4px solid #7A0000; margin-bottom:0;">
-          <span class="pid-role gold" style="margin-bottom:8px;">Materi 4–5: Pemetaan Kader &amp; Strategi Pendampingan Kader</span>
-          <h3 style="color:#7A0000; font-size:16px; font-weight:800; margin-bottom:8px;">Blok 2: Praktik Pendampingan Personal (Roleplay Berbasis Asesmen Trias &amp; Hasil Screening)</h3>
-          <p style="font-size:12.5px; color:#334155; margin-bottom:8px;">
-            Seorang instruktur tidak hanya bertugas berbicara di depan kelas, tetapi juga mendampingi perkembangan kader secara tepat sasaran berdasarkan data. Sebelum simulasi dimulai, peserta mengakses data profil dirinya maupun rekan pasangannya melalui dokumen <strong>Bahan Simulasi Blok 2</strong> yang menghimpun:
-          </p>
-          <ul style="font-size:12px; color:#334155; padding-left:18px; line-height:1.65; margin-bottom:10px;">
-            <li><strong>Data Formulir Data Diri:</strong> Meliputi <strong>Gaya Belajar</strong> (Visual, Auditori, atau Kinestetik), <strong>Kecerdasan Majemuk</strong> (<em>Multiple Intelligences</em>), dan <strong>Minat Bakat/Karier</strong> (Kode RIASEC).</li>
-            <li><strong>Data Hasil Screening:</strong> Berupa rekapitulasi skor pemahaman pada tiga ranah kompetensi utama (<strong>Keislaman</strong>, <strong>Kemuhammadiyahan</strong>, dan <strong>Ke-IMM-an</strong>).</li>
-          </ul>
-
-          <div style="background:#FFFDF9; border:1px solid #F5E6B3; border-left:4px solid #D4AF37; border-radius:8px; padding:12px; margin-bottom:12px;">
-            <div style="font-size:12.5px; font-weight:800; color:#7A0000; margin-bottom:4px;">📂 Akses Berkas Bahan &amp; Lembar Penilaian Simulasi Blok 2</div>
-            <p style="font-size:11.5px; color:#475569; margin-bottom:10px;">Buka dokumen rekapitulasi Data Formulir Diri &amp; Hasil Screening sebelum memulai sesi <em>pair coaching</em>, lalu isi <strong>Lembar Penilaian</strong> antar peserta sesuai indikator Skala 3 setelah simulasi berlangsung:</p>
-            <div class="pid-grid-2" style="gap:8px;">
-              <a href="https://drive.google.com/file/d/1NtqUMPDu2M1wVXLRy5-kWcuvdtVuL4df/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="pid-btn pid-btn-maroon" style="margin-bottom:0;">📄 Buka Dokumen Bahan Simulasi Blok 2</a>
-              <a href="https://script.google.com/a/macros/guru.smk.belajar.id/s/AKfycbzCAPXZg6M7N2vTTBvXqR6qFI7vg_2ntRQTL0-Sy7tnrrF4iJ9BN5FVPTLoA94H7bfaaQ/exec" target="_blank" rel="noopener noreferrer" class="pid-btn pid-btn-gold" style="margin-bottom:0;">📝 Lembar Penilaian</a>
-            </div>
-          </div>
-
-          <p style="font-size:12.5px; color:#334155; margin-bottom:8px;">
-            Di dalam kelas, data riil tersebut digunakan untuk praktik simulasi berpasangan (<em>pair coaching</em>) dengan rekan dari latar belakang kampus atau daerah yang berbeda. Setiap pasangan bergantian menjadi instruktur dan kader selama <strong>20 menit</strong> (<strong>15 menit praktik</strong> dan <strong>5 menit umpan balik</strong>) untuk melatih tiga keterampilan inti:
-          </p>
-          <ul style="font-size:12px; color:#334155; padding-left:18px; line-height:1.65; margin-bottom:10px;">
-            <li><strong>Menjelaskan Materi Berbasis Skor Terendah (Peer Teaching):</strong> Menjelaskan konsep dasar pada ranah kompetensi yang memperoleh poin paling rendah dari hasil <em>screening</em> rekan pasangannya (apakah pada aspek <strong>Keislaman</strong>, <strong>Kemuhammadiyahan</strong>, atau <strong>Ke-IMM-an</strong>) dengan menyesuaikan metode penyampaiannya pada gaya belajar kader.</li>
-            <li><strong>Membangun Obrolan Bermakna (Engaging Conversation):</strong> Membuka dialog pendampingan yang menyentuh potensi kecerdasan majemuk kader berdasarkan data formulir diri.</li>
-            <li><strong>Mengarahkan Peran Kader (Career/Field Direction):</strong> Memberikan saran penempatan bidang gerakan di organisasi berdasarkan kecenderungan minat bakat (Kode RIASEC) kader.</li>
-          </ul>
-          <p style="font-size:12.5px; color:#334155; margin-bottom:12px;">
-            Setelah sesi berakhir, rekan yang berperan sebagai kader memberikan penilaian langsung menggunakan <strong>Skala 3 Tingkat</strong> (<code>1 = Belum Sesuai</code>, <code>2 = Sesuai</code>, <code>3 = Sangat Baik</code>) beserta catatan bukti nyata selama simulasi berlangsung.
-          </p>
-          <div class="pid-fgd">
-            <h4>💡 Contoh Penerapan Lapangan (Studi Kasus Blok 2)</h4>
-            <p>Peserta A mengecek berkas <strong>Bahan Simulasi Blok 2</strong> milik pasangannya (Peserta B). Dari formulir data diri diketahui Peserta B memiliki gaya belajar <strong>Visual</strong>, kecerdasan <strong>Interpersonal</strong>, dan kode minat <strong>Social-Enterprising</strong>; sementara dari hasil <em>screening</em> terlihat poin terendahnya ada pada ranah <strong>Kemuhammadiyahan</strong>. Selama 15 menit, Peserta A mempraktikkan <em>peer teaching</em> dengan menggambarkan peta sejarah dan ideologi Kemuhammadiyahan secara visual di kertas (bukan sekadar berceramah), membangun dialog interaktif, lalu menyarankan Peserta B aktif di <strong>Bidang Hikmah</strong> atau <strong>Sosial Pemberdayaan Masyarakat (SPM)</strong> di komisariatnya. Peserta B kemudian memberikan skor penilaian beserta catatan umpan balik nyata atas pendampingan tersebut.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- SUB-HALAMAN BLOK 3 -->
-      <div id="sim-blok-3" class="sim-subpage" style="display:none;">
-        <div class="pid-card" style="border-top:4px solid #7A0000; margin-bottom:0;">
-          <span class="pid-role gold" style="margin-bottom:8px;">Materi Desain Pelatihan, Penyusunan Kurikulum, &amp; Microteaching</span>
-          <h3 style="color:#7A0000; font-size:16px; font-weight:800; margin-bottom:8px;">Blok 3: Simulasi Estafet Manajemen Forum DAD Mini</h3>
-          <p style="font-size:12.5px; color:#334155; margin-bottom:10px;">
-            Memasuki blok ketiga, peserta berlatih mengelola siklus lengkap sebuah forum perkaderan—mulai dari memetakan kebutuhan kader, menyusun kurikulum, hingga memandu jalannya kelas. Simulasi ini dijalankan secara berantai lintas kelompok melalui tahapan berikut:
-          </p>
-
-          <div class="pid-grid-3" style="margin-bottom:12px;">
-            <div class="pid-sirah">
-              <h5>1. Tahap 1 — Pemetaan Kebutuhan Riil (Self-TNA / Materi 6)</h5>
-              <p>Peserta dibentuk menjadi kelompok heterogen (lintas kampus dan daerah) yang berperan sebagai sebuah <strong>"Komisariat Mini"</strong>. Setiap anggota mengumpulkan data nyata dirinya sendiri—mulai dari jurusan kuliah, gaya belajar, karakter lokal, hingga bagian materi DAD yang belum dikuasai—untuk disusun menjadi <strong>Canvas TNA (Training Needs Analysis) Kelompok</strong>.</p>
-            </div>
-            <div class="pid-sirah">
-              <h5>2. Tahap 2 — Pertukaran &amp; Perumusan Kurikulum (Random Swap / Materi 7)</h5>
-              <p>Dokumen Canvas TNA milik Kelompok A ditukar untuk dibedah oleh Kelompok B (dan berlaku sebaliknya). Kelompok B bertugas merancang kurikulum singkat berisi <strong>tiga materi utama</strong> (<strong>1 materi ideologi</strong> dan <strong>2 materi kapita selekta/muatan lokal</strong>) yang paling tepat menjawab kebutuhan belajar Kelompok A.</p>
-            </div>
-            <div class="pid-sirah">
-              <h5>3. Tahap 3 — Praktik Memandu Forum (Microteaching DAD Mini / Materi 8)</h5>
-              <p>Kelompok B mempraktikkan rancangan kurikulum tersebut di hadapan Kelompok A dengan membagi peran layaknya tim pengelola pelatihan sungguhan, sementara anggota Kelompok A berperan sebagai peserta DAD Mini yang bersikap dan merespons kelas sesuai profil TNA asli mereka.</p>
-            </div>
-          </div>
-
-          <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:12px; margin-bottom:12px;">
-            <h4 style="color:#7A0000; font-size:13px; margin-bottom:6px;">🎭 Pembagian Peran Tim Pengelola pada Tahap 3 (Microteaching):</h4>
-            <ul style="font-size:12px; color:#334155; padding-left:18px; line-height:1.65;">
-              <li><strong>Master of Training (MoT):</strong> Mengendalikan alur acara dan menjaga ketepatan waktu forum.</li>
-              <li><strong>Instructor of Training (IoT):</strong> Mengondisikan ketertiban, kesiapan fisik, serta suasana mental peserta.</li>
-              <li><strong>Instruktur Kelas:</strong> Memandu penyampaian tiga materi secara aktif dan dialogis.</li>
-              <li><strong>Observer / Tim Monev:</strong> Mengamati keaktifan peserta, dinamika kelas, dan mencatat seluruh temuan evaluasi.</li>
-            </ul>
-          </div>
-
-          <div class="pid-fgd">
-            <h4>💡 Contoh Penerapan Lapangan (Studi Kasus Blok 3)</h4>
-            <p>Dari dokumen TNA Kelompok A, terlihat mayoritas anggotanya mahasiswa eksakta yang kritis namun awam soal gerakan sosial Muhammadiyah. Kelompok B yang menerima berkas tersebut lalu merumuskan silabus berisi materi <strong>Teologi Al-Ma'un (Ideologi)</strong> serta <strong>Analisis Sosial Kota</strong> dan <strong>Advokasi Kebijakan Kampus (Kapita Selekta)</strong>. Saat <em>microteaching</em>, MoT Kelompok B mengatur alur diskusi agar tajam dan berbasis data, sementara anggota Kelompok A merespons kritis layaknya karakter asli mereka di TNA.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- SUB-HALAMAN BLOK 4 -->
-      <div id="sim-blok-4" class="sim-subpage" style="display:none;">
-        <div class="pid-card" style="border-top:4px solid #7A0000; margin-bottom:0;">
-          <span class="pid-role gold" style="margin-bottom:8px;">Materi Monitoring dan Evaluasi (Monev)</span>
-          <h3 style="color:#7A0000; font-size:16px; font-weight:800; margin-bottom:8px;">Blok 4: Audit Evaluasi Forum Berbasis Data (Evaluasi CIPP)</h3>
-          <p style="font-size:12.5px; color:#334155; margin-bottom:10px;">
-            Pada blok keempat ini, fokus pembelajaran diarahkan pada kemampuan instruktur dalam menilai keberhasilan sebuah forum perkaderan secara objektif dan terukur, bukan sekadar mengandalkan perasaan atau asumsi bahwa acara telah berjalan lancar.
-          </p>
-          <p style="font-size:12.5px; color:#334155; margin-bottom:8px;">
-            Setiap kelompok meninjau ulang seluruh berkas jejak proses dari simulasi Blok 3—mulai dari dokumen TNA awal, rancangan silabus tiga materi, hingga catatan lapangan dari Observer—menggunakan instrumen <strong>Ceklis Evaluasi CIPP</strong>:
-          </p>
-          <div class="pid-grid-2" style="margin-bottom:12px;">
-            <div class="pid-sirah">
-              <h5>1. Context (Konteks)</h5>
-              <p>Meninjau kembali apakah pemetaan kebutuhan awal (TNA) sudah akurat membaca masalah peserta.</p>
-            </div>
-            <div class="pid-sirah">
-              <h5>2. Input (Masukan)</h5>
-              <p>Meninjau ketepatan pemilihan tiga materi, kesiapan media, serta pembagian peran tim pengelola (MoT, IoT, Instruktur).</p>
-            </div>
-            <div class="pid-sirah">
-              <h5>3. Process (Proses)</h5>
-              <p>Meninjau dinamika kelas, efektivitas metode penyampaian, dan ketepatan manajemen waktu saat <em>microteaching</em> berlangsung.</p>
-            </div>
-            <div class="pid-sirah">
-              <h5>4. Product (Hasil)</h5>
-              <p>Meninjau tingkat pemahaman peserta serta umpan balik dari anggota kelompok yang berperan sebagai peserta DAD Mini.</p>
-            </div>
-          </div>
-          <div class="pid-fgd">
-            <h4>💡 Contoh Penerapan Lapangan (Studi Kasus Blok 4)</h4>
-            <p>Kelompok B membedah catatan Observer dari simulasi sebelumnya. Ditemukan bahwa secara <strong>Context</strong> dan <strong>Input</strong> materi sudah tepat, tetapi pada aspek <strong>Process</strong>, MoT terlalu longgar mengatur waktu sehingga materi ketiga terpotong dan pemahaman peserta (<strong>Product</strong>) pada sesi terakhir menurun. Kelompok B lalu merumuskan rekomendasi perbaikan teknis manajemen waktu untuk simulasi atau DAD sesungguhnya.</p>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- HALAMAN 5: RUNDOWN FIX 5 HARI -->
-  <div id="page-rundown" class="pid-page">
-    <div class="pid-container">
-      <div class="pid-sec-title">📅 Rundown Fix PID PC IMM Kota Surabaya (2 – 6 Desember 2026)</div>
-      <div class="pid-sec-sub">Klik tombol hari di bawah ini untuk melihat rincian waktu, agenda, durasi, dan focus output per hari.</div>
-
-      <div class="pid-card" style="margin-bottom:0;">
-        <div class="pid-tabs">
-          <button type="button" class="pid-tab-btn active" onclick="pidDay(this, 'day-1')">Rabu Malam (2 Des)</button>
-          <button type="button" class="pid-tab-btn" onclick="pidDay(this, 'day-2')">Kamis (3 Des)</button>
-          <button type="button" class="pid-tab-btn" onclick="pidDay(this, 'day-3')">Jumat (4 Des)</button>
-          <button type="button" class="pid-tab-btn" onclick="pidDay(this, 'day-4')">Sabtu (5 Des)</button>
-          <button type="button" class="pid-tab-btn" onclick="pidDay(this, 'day-5')">Minggu (6 Des)</button>
-        </div>
-
-        <!-- HARI 1: RABU MALAM -->
-        <div id="day-1" class="pid-panel active">
-          <table class="pid-table">
-            <tr>
-              <th width="20%">Waktu (WIB)</th>
-              <th width="36%">Agenda / Kegiatan</th>
-              <th width="10%" style="text-align:center;">Durasi</th>
-              <th width="34%">Keterangan &amp; Focus Output</th>
-            </tr>
-            <tr><td>16.00–18.00</td><td>Check-in Peserta &amp; Registrasi</td><td class="pid-dur">120'</td><td>Verifikasi berkas &amp; pembagian pemondokan</td></tr>
-            <tr><td>18.00–19.30</td><td>Ishoma (Sholat Maghrib, Isya &amp; Makan Malam)</td><td class="pid-dur">90'</td><td>Istirahat &amp; pemondokan</td></tr>
-            <tr><td>19.30–20.15</td><td>Opening Ceremony PID PC IMM Kota Surabaya</td><td class="pid-dur">45'</td><td>Pembukaan resmi &amp; sambutan-sambutan</td></tr>
-            <tr><td>20.15–20.45</td><td>Orientasi Pelatihan &amp; Kontrak Belajar</td><td class="pid-dur">30'</td><td>Penjelasan aturan &amp; pembentukan komite kelas</td></tr>
-            <tr class="hl-materi"><td><strong>20.45–22.15</strong></td><td><strong>Materi: Memahami Sistem Perkaderan Muhammadiyah</strong><br><small style="color:#7A0000;">Dr. Phil. Moh. Rokib, SS., MA.</small></td><td class="pid-dur">90'</td><td><strong>Penyelarasan ideologi Islam Berkemajuan dengan kultur mahasiswa perkotaan Surabaya</strong></td></tr>
-            <tr><td>22.15–22.30</td><td>Ice Breaking Session</td><td class="pid-dur">15'</td><td>Peregangan &amp; penyegaran forum</td></tr>
-            <tr><td>22.30–23.00</td><td>Post-Test Hari 1</td><td class="pid-dur">30'</td><td>Evaluasi pemahaman materi hari pertama</td></tr>
-            <tr><td>23.00–04.30</td><td>Istirahat Malam</td><td class="pid-dur">—</td><td>Pemulihan energi</td></tr>
-          </table>
-        </div>
-
-        <!-- HARI 2: KAMIS -->
-        <div id="day-2" class="pid-panel">
-          <table class="pid-table">
-            <tr>
-              <th width="20%">Waktu (WIB)</th>
-              <th width="36%">Agenda / Kegiatan</th>
-              <th width="10%" style="text-align:center;">Durasi</th>
-              <th width="34%">Keterangan &amp; Focus Output</th>
-            </tr>
-            <tr><td>04.30–06.00</td><td>Sholat Subuh Berjamaah &amp; Bina Suasana</td><td class="pid-dur">90'</td><td>Penguatan spiritualitas pagi</td></tr>
-            <tr><td>06.00–08.00</td><td>MCK, Olahraga Pagi, &amp; Sarapan</td><td class="pid-dur">120'</td><td>Kesiapan fisik</td></tr>
-            <tr class="hl-materi"><td><strong>08.00–09.30</strong></td><td><strong>Simulasi Blok 1: FGD “Instruktur Persona Canvas”</strong></td><td class="pid-dur">90'</td><td><strong>Konsensus indikator baku profil instruktur ideal Surabaya</strong></td></tr>
-            <tr><td>09.30–09.45</td><td>Ice Breaking Session</td><td class="pid-dur">15'</td><td>Peregangan &amp; penyegaran forum</td></tr>
-            <tr><td>09.45–10.00</td><td>Coffee Break Pagi</td><td class="pid-dur">15'</td><td>Rehat sejenak</td></tr>
-            <tr class="hl-materi"><td><strong>10.00–11.30</strong></td><td><strong>Materi: Microteaching dan Manajemen Kelas</strong><br><small style="color:#7A0000;">Dr. Nur Maslikhatun Nisa', M.Pd.</small></td><td class="pid-dur">90'</td><td><strong>Pembekalan teknik fasilitasi pembelajaran melalui praktik microteaching</strong></td></tr>
-            <tr><td>11.30–11.45</td><td>Ice Breaking Session</td><td class="pid-dur">15'</td><td>Peregangan &amp; penyegaran forum</td></tr>
-            <tr><td>11.45–13.30</td><td>Ishoma (Sholat Dzuhur &amp; Makan Siang)</td><td class="pid-dur">105'</td><td>Rehat siang</td></tr>
-            <tr class="hl-materi"><td><strong>13.30–15.00</strong></td><td><strong>Materi: Urgensi Sistem Perkaderan Ikatan (SPI) dalam Perkaderan</strong><br><small style="color:#7A0000;">Humanika Dian Nusantara, S.Ag., M.Pd.</small></td><td class="pid-dur">90'</td><td><strong>SPI 2025 sebagai peta navigasi mutu perkaderan</strong></td></tr>
-            <tr><td>15.00–15.30</td><td>Sholat Ashar &amp; Coffee Break</td><td class="pid-dur">30'</td><td>Rehat sore</td></tr>
-            <tr class="hl-materi"><td><strong>15.30–17.00</strong></td><td><strong>Materi: Pemetaan Kader – Membaca Psikologi &amp; Potensi</strong><br><small style="color:#7A0000;">M. Ainuddin Al Afghani</small></td><td class="pid-dur">90'</td><td><strong>Pendalaman Asesmen Trias (Gaya Belajar, Multiple Intelligences, RIASEC)</strong></td></tr>
-            <tr><td>17.00–17.15</td><td>Ice Breaking Session</td><td class="pid-dur">15'</td><td>Peregangan &amp; penyegaran forum</td></tr>
-            <tr><td>17.15–19.30</td><td>MCK, Sholat Maghrib, Isya, &amp; Makan Malam</td><td class="pid-dur">135'</td><td>Rehat malam</td></tr>
-            <tr class="hl-materi"><td><strong>19.30–21.00</strong></td><td><strong>Materi: Keinstrukturan – Dari Identitas ke Peran</strong><br><small style="color:#7A0000;">Mahbub Junaidi, S.Ag.</small></td><td class="pid-dur">90'</td><td><strong>Reorientasi mindset instruktur menjadi Mitra Tumbuh Kader</strong></td></tr>
-            <tr><td>21.00–21.30</td><td>Post-Test Hari 2</td><td class="pid-dur">30'</td><td>Evaluasi pemahaman materi hari kedua</td></tr>
-            <tr><td>21.30–22.00</td><td>Refleksi Harian &amp; Pengondisian</td><td class="pid-dur">30'</td><td>Evaluasi kedisiplinan forum</td></tr>
-            <tr><td>22.00–04.30</td><td>Istirahat Malam</td><td class="pid-dur">—</td><td>Istirahat</td></tr>
-          </table>
-        </div>
-
-        <!-- HARI 3: JUMAT -->
-        <div id="day-3" class="pid-panel">
-          <table class="pid-table">
-            <tr>
-              <th width="20%">Waktu (WIB)</th>
-              <th width="36%">Agenda / Kegiatan</th>
-              <th width="10%" style="text-align:center;">Durasi</th>
-              <th width="34%">Keterangan &amp; Focus Output</th>
-            </tr>
-            <tr><td>04.30–06.00</td><td>Sholat Subuh Berjamaah &amp; Bina Suasana</td><td class="pid-dur">90'</td><td>Pengondisian forum</td></tr>
-            <tr><td>06.00–08.00</td><td>MCK &amp; Sarapan Pagi</td><td class="pid-dur">120'</td><td>Kesiapan harian</td></tr>
-            <tr class="hl-materi"><td><strong>08.00–09.30</strong></td><td><strong>Diskusi Strategi Pendampingan Kader</strong></td><td class="pid-dur">90'</td><td><strong>Teknik Active Listening, konseling dasar, &amp; pencegahan drop-out kader</strong></td></tr>
-            <tr><td>09.30–09.45</td><td>Ice Breaking Session</td><td class="pid-dur">15'</td><td>Peregangan &amp; penyegaran forum</td></tr>
-            <tr class="hl-materi"><td><strong>09.45–11.15</strong></td><td><strong>Simulasi Blok 2: Pair Coaching Asesmen Trias</strong></td><td class="pid-dur">90'</td><td><strong>Praktik berpasangan menggunakan data asesmen pra-kegiatan &amp; penilaian Skala 3</strong></td></tr>
-            <tr><td>11.15–13.30</td><td>Ishoma (Sholat Jumat &amp; Makan Siang)</td><td class="pid-dur">135'</td><td>Ibadah &amp; istirahat siang</td></tr>
-            <tr class="hl-materi"><td><strong>13.30–15.00</strong></td><td><strong>Materi: Desain Pelatihan Berbasis Canvas TNA</strong><br><small style="color:#7A0000;">Nur Fairuz Faizatul M.</small></td><td class="pid-dur">90'</td><td><strong>Metodologi identifikasi gap kebutuhan pelatihan berbasis data riil</strong></td></tr>
-            <tr><td>15.00–15.15</td><td>Ice Breaking Session</td><td class="pid-dur">15'</td><td>Peregangan &amp; penyegaran forum</td></tr>
-            <tr><td>15.15–15.45</td><td>Sholat Ashar &amp; Coffee Break</td><td class="pid-dur">30'</td><td>Rehat sejenak</td></tr>
-            <tr class="hl-materi"><td><strong>15.45–17.15</strong></td><td><strong>Simulasi Blok 3 Tahap 1: Self-TNA Kelompok</strong></td><td class="pid-dur">90'</td><td><strong>“Komisariat Mini” memetakan data anggota untuk menyusun Canvas TNA Riil</strong></td></tr>
-            <tr><td>17.15–19.30</td><td>MCK, Sholat Maghrib, Isya, &amp; Makan Malam</td><td class="pid-dur">135'</td><td>Rehat malam</td></tr>
-            <tr class="hl-materi"><td><strong>19.30–21.00</strong></td><td><strong>Materi: Kontekstualisasi Kurikulum Perkaderan</strong><br><small style="color:#7A0000;">Dr. H. Thoat Stiawan, S.H.I., M.H.I</small></td><td class="pid-dur">90'</td><td><strong>Teknik merumuskan 3 materi (1 Ideologi &amp; 2 Capita Selecta)</strong></td></tr>
-            <tr><td>21.00–21.15</td><td>Ice Breaking Session</td><td class="pid-dur">15'</td><td>Peregangan &amp; penyegaran forum</td></tr>
-            <tr class="hl-materi"><td><strong>21.15–22.15</strong></td><td><strong>Simulasi Blok 3 Tahap 2: Silang Kurikulum</strong></td><td class="pid-dur">60'</td><td><strong>Random Swap TNA: Kelompok B merumuskan 3 materi untuk Kelompok A</strong></td></tr>
-            <tr><td>22.15–22.45</td><td>Post-Test Hari 3</td><td class="pid-dur">30'</td><td>Evaluasi pemahaman materi hari ketiga</td></tr>
-            <tr><td>22.45–04.30</td><td>Istirahat Malam</td><td class="pid-dur">—</td><td>Istirahat</td></tr>
-          </table>
-        </div>
-
-        <!-- HARI 4: SABTU -->
-        <div id="day-4" class="pid-panel">
-          <table class="pid-table">
-            <tr>
-              <th width="20%">Waktu (WIB)</th>
-              <th width="36%">Agenda / Kegiatan</th>
-              <th width="10%" style="text-align:center;">Durasi</th>
-              <th width="34%">Keterangan &amp; Focus Output</th>
-            </tr>
-            <tr><td>04.30–06.00</td><td>Sholat Subuh Berjamaah &amp; Bina Suasana</td><td class="pid-dur">90'</td><td>Pengondisian forum</td></tr>
-            <tr><td>06.00–08.00</td><td>MCK &amp; Sarapan Pagi</td><td class="pid-dur">120'</td><td>Kesiapan fisik</td></tr>
-            <tr class="hl-materi"><td><strong>08.00–09.30</strong></td><td><strong>FGD Briefing Tiap Kelompok: Persiapan Simulasi Blok 3 Tahap 3</strong></td><td class="pid-dur">90'</td><td><strong>Persiapan kelompok untuk pelaksanaan Microteaching DAD Mini</strong></td></tr>
-            <tr><td>09.30–09.45</td><td>Ice Breaking Session</td><td class="pid-dur">15'</td><td>Peregangan &amp; penyegaran forum</td></tr>
-            <tr><td>09.45–10.00</td><td>Briefing Pembagian Kelas Paralel Microteaching</td><td class="pid-dur">15'</td><td>Pengondisian ruang &amp; pembagian pasangan kelompok</td></tr>
-            <tr class="hl-materi"><td><strong>10.00–13.00</strong></td><td><strong>Simulasi Blok 3 Tahap 3: Microteaching DAD Mini Serentak</strong></td><td class="pid-dur">180'</td><td><strong>Simulasi kelas DAD Mini dilaksanakan serentak secara paralel di ruang-ruang terpisah (3 Jam)</strong></td></tr>
-            <tr><td>13.00–14.15</td><td>Ishoma (Makan Siang &amp; Sholat Dzuhur)</td><td class="pid-dur">75'</td><td>Rehat siang</td></tr>
-            <tr class="hl-materi"><td><strong>14.15–15.45</strong></td><td><strong>Materi: Skema Monitoring dan Evaluasi</strong><br><small style="color:#7A0000;">Ajeng Linda Liswandari, M.Pd.</small></td><td class="pid-dur">90'</td><td><strong>Kerangka kerja audit evaluasi CIPP (Context, Input, Process, Product)</strong></td></tr>
-            <tr><td>15.45–16.00</td><td>Ice Breaking Session</td><td class="pid-dur">15'</td><td>Peregangan &amp; penyegaran forum</td></tr>
-            <tr><td>16.00–16.30</td><td>Sholat Ashar &amp; Coffee Break</td><td class="pid-dur">30'</td><td>Rehat sore</td></tr>
-            <tr class="hl-materi"><td><strong>16.30–18.30</strong></td><td><strong>Simulasi Blok 4: Audit Evaluasi CIPP</strong></td><td class="pid-dur">120'</td><td><strong>Kelompok meninjau berkas TNA, silabus, &amp; catatan Observer menggunakan Ceklis CIPP</strong></td></tr>
-            <tr><td>18.30–19.45</td><td>MCK, Sholat Maghrib, Isya, &amp; Makan Malam</td><td class="pid-dur">75'</td><td>Rehat malam</td></tr>
-            <tr class="hl-materi"><td><strong>19.45–20.45</strong></td><td><strong>Pleno Hasil Audit CIPP &amp; Refleksi Simulasi</strong></td><td class="pid-dur">60'</td><td><strong>Presentasi perwakilan kelompok &amp; penguatan instruktur</strong></td></tr>
-            <tr><td>20.45–21.15</td><td>Post-Test Hari 4</td><td class="pid-dur">30'</td><td>Evaluasi pemahaman materi hari keempat</td></tr>
-            <tr><td>21.15–22.15</td><td>Malam Refleksi &amp; Keakraban</td><td class="pid-dur">60'</td><td>Perekatan komitmen emosional peserta</td></tr>
-            <tr><td>22.15–04.30</td><td>Istirahat Malam</td><td class="pid-dur">—</td><td>Istirahat</td></tr>
-          </table>
-        </div>
-
-        <!-- HARI 5: MINGGU -->
-        <div id="day-5" class="pid-panel">
-          <table class="pid-table">
-            <tr>
-              <th width="20%">Waktu (WIB)</th>
-              <th width="36%">Agenda / Kegiatan</th>
-              <th width="10%" style="text-align:center;">Durasi</th>
-              <th width="34%">Keterangan &amp; Focus Output</th>
-            </tr>
-            <tr><td>04.30–06.00</td><td>Sholat Subuh Berjamaah &amp; Kaji Diri Pagi</td><td class="pid-dur">90'</td><td>Penutupan ibadah kolektif</td></tr>
-            <tr><td>06.00–08.00</td><td>MCK, Sarapan Pagi, &amp; Operasi Semut (Packing)</td><td class="pid-dur">120'</td><td>Pembersihan lokasi &amp; persiapan pulang</td></tr>
-            <tr class="hl-materi"><td><strong>08.00–09.30</strong></td><td><strong>Materi: Grand Design Perkaderan Pimpinan</strong><br><small style="color:#7A0000;">Robi' Alighan Hanantaqi, M.H.</small></td><td class="pid-dur">90'</td><td><strong>Orientasi metodologi &amp; kerangka pikir Grand Design Perkaderan Cabang</strong></td></tr>
-            <tr><td>09.30–09.45</td><td>Ice Breaking Session</td><td class="pid-dur">15'</td><td>Peregangan &amp; penyegaran forum</td></tr>
-            <tr><td>09.45–10.15</td><td>Post-Test Hari 5</td><td class="pid-dur">30'</td><td>Evaluasi pemahaman materi hari kelima</td></tr>
-            <tr class="hl-materi"><td><strong>10.15–11.30</strong></td><td><strong>Simulasi Blok 4: Pengesahan Kontrak RTL Kolektif</strong></td><td class="pid-dur">75'</td><td><strong>Pembacaan komitmen bersama &amp; penyusunan jadwal perumusan Grand Design Cabang pasca-PID</strong></td></tr>
-            <tr class="hl-materi"><td><strong>11.30–12.30</strong></td><td><strong>Closing Ceremony PID PC IMM Kota Surabaya</strong></td><td class="pid-dur">60'</td><td><strong>Upacara penutupan, pengumuman kelulusan, &amp; ikrar instruktur</strong></td></tr>
-            <tr><td>12.30–Selesai</td><td>Makan Siang, Check-out, &amp; Kepulangan</td><td class="pid-dur">—</td><td>Selesai</td></tr>
-          </table>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- HALAMAN 6: PEMATERI -->
-  <div id="page-pemateri" class="pid-page">
-    <div class="pid-container">
-      <div class="pid-sec-title">🎓 Jajaran Pemateri PID 2026 (10 Materi Pokok)</div>
-      <div class="pid-sec-sub">Narasumber pengampu 10 materi pokok perkaderan berdasarkan SPI 2025.</div>
-      <div class="pid-grid-4">
-        <div class="pid-profile">
-          <img src="https://lh3.googleusercontent.com/d/1dC5F1I4ucXmkZLM0Q0OXfAdqtaC6boZk" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1dC5F1I4ucXmkZLM0Q0OXfAdqtaC6boZk&sz=w600';" alt="Dr. Phil. Moh. Rokib, SS., MA.">
-          <div class="pid-p-info"><span class="pid-role gold">Materi 1</span><h4>Dr. Phil. Moh. Rokib, SS., MA.</h4><p>Memahami Sistem Perkaderan Muhammadiyah</p></div>
-        </div>
-        <div class="pid-profile">
-          <img src="https://lh3.googleusercontent.com/d/16pLm9SvS6O1pRvsvewGY8AsWoGOz2NUG" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=16pLm9SvS6O1pRvsvewGY8AsWoGOz2NUG&sz=w600';" alt="Humanika Dian Nusantara, S.Ag., M.Pd.">
-          <div class="pid-p-info"><span class="pid-role gold">Materi 2</span><h4>Humanika Dian Nusantara, S.Ag., M.Pd.</h4><p>Urgensi Sistem Perkaderan Ikatan (SPI) dalam Perkaderan</p></div>
-        </div>
-        <div class="pid-profile">
-          <img src="https://lh3.googleusercontent.com/d/15aPpHqvZsBZpW9K2EuqOSDXMGsfRIuta" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=15aPpHqvZsBZpW9K2EuqOSDXMGsfRIuta&sz=w600';" alt="Mahbub Junaidi, S.Ag.">
-          <div class="pid-p-info"><span class="pid-role gold">Materi 3</span><h4>Mahbub Junaidi, S.Ag.</h4><p>Keinstrukturan – Dari Identitas ke Peran</p></div>
-        </div>
-        <div class="pid-profile">
-          <img src="https://lh3.googleusercontent.com/d/1WpjNmaCbQBUFq025jdkpeI0l-SDrJTIM" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1WpjNmaCbQBUFq025jdkpeI0l-SDrJTIM&sz=w600';" alt="M. Ainuddin Al Afghani">
-          <div class="pid-p-info"><span class="pid-role gold">Materi 4</span><h4>M. Ainuddin Al Afghani</h4><p>Pemetaan Kader – Membaca Psikologi &amp; Potensi</p></div>
-        </div>
-        <div class="pid-profile">
-          <img src="https://lh3.googleusercontent.com/d/1FZs51_TgcTAkKToCNIqbuxvmOo6S81eN" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1FZs51_TgcTAkKToCNIqbuxvmOo6S81eN&sz=w600';" alt="Dimas Anugrah Robby, M.Pd.">
-          <div class="pid-p-info"><span class="pid-role gold">Materi 5</span><h4>Dimas Anugrah Robby, M.Pd.</h4><p>Strategi Pendampingan Kader</p></div>
-        </div>
-        <div class="pid-profile">
-          <img src="https://lh3.googleusercontent.com/d/1U0wTbU36KaIxYkRUrsVxkU_KqUR-GZZq" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1U0wTbU36KaIxYkRUrsVxkU_KqUR-GZZq&sz=w600';" alt="Nur Fairuz Faizatul M.">
-          <div class="pid-p-info"><span class="pid-role gold">Materi 6</span><h4>Nur Fairuz Faizatul M.</h4><p>Desain Pelatihan Berbasis Canvas TNA</p></div>
-        </div>
-        <div class="pid-profile">
-          <img src="https://lh3.googleusercontent.com/d/1352CeIUvJOYVdU986OfQjUdWvpDlPswt" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1352CeIUvJOYVdU986OfQjUdWvpDlPswt&sz=w600';" alt="Dr. H. Thoat Stiawan, S.H.I., M.H.I">
-          <div class="pid-p-info"><span class="pid-role gold">Materi 7</span><h4>Dr. H. Thoat Stiawan, S.H.I., M.H.I</h4><p>Kontekstualisasi Kurikulum Perkaderan</p></div>
-        </div>
-        <div class="pid-profile">
-          <img src="https://lh3.googleusercontent.com/d/1Lpsoa-2B2ncTaX916K8DRDxDv3S6dSwM" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1Lpsoa-2B2ncTaX916K8DRDxDv3S6dSwM&sz=w600';" alt="Dr. Nur Maslikhatun Nisa', M.Pd.">
-          <div class="pid-p-info"><span class="pid-role gold">Materi 8</span><h4>Dr. Nur Maslikhatun Nisa', M.Pd.</h4><p>Microteaching dan Manajemen Kelas</p></div>
-        </div>
-        <div class="pid-profile">
-          <img src="https://lh3.googleusercontent.com/d/1b3tzFmoJBIJiCgAVvk1IBuyTjUow2rVn" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1b3tzFmoJBIJiCgAVvk1IBuyTjUow2rVn&sz=w600';" alt="Ajeng Linda Liswandari, M.Pd.">
-          <div class="pid-p-info"><span class="pid-role gold">Materi 9</span><h4>Ajeng Linda Liswandari, M.Pd.</h4><p>Skema Monitoring dan Evaluasi</p></div>
-        </div>
-        <div class="pid-profile">
-          <img src="https://lh3.googleusercontent.com/d/1fYIzpkqtJrmgC3A1ptaP-6exYZnKwYr1" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1fYIzpkqtJrmgC3A1ptaP-6exYZnKwYr1&sz=w600';" alt="Robi' Alighan Hanantaqi, M.H.">
-          <div class="pid-p-info"><span class="pid-role gold">Materi 10</span><h4>Robi' Alighan Hanantaqi, M.H.</h4><p>Grand Design Perkaderan Pimpinan</p></div>
         </div>
       </div>
     </div>
@@ -2184,10 +1247,210 @@
     </div>
   </div>
 
+  <!-- HALAMAN 9: INFORMASI RTL (RENCANA TINDAK LANJUT) -->
+  <div id="page-rtl" class="pid-page">
+    <div class="pid-container">
+      <div class="pid-sec-title">🚀 Informasi Rencana Tindak Lanjut (RTL) PID 2026</div>
+      <div class="pid-sec-sub">Panduan pasca-pelatihan untuk mengaktualisasikan paradigma <em>Mitra Tumbuh Kader</em> di Pimpinan Komisariat maupun Pimpinan Cabang.</div>
+
+      <!-- BANNER PENGANTAR RTL -->
+      <div class="pid-tema-box" style="margin-bottom:16px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:6px;">
+          <h3 style="margin-bottom:0;">🧭 Peta Jalan Pasca-PID PC IMM Kota Surabaya 2026</h3>
+          <span class="pid-role" style="margin-bottom:0;">Wajib Seluruh Alumni PID</span>
+        </div>
+        <p style="font-size:12.5px; color:#334155;">
+          Rencana Tindak Lanjut (RTL) merupakan tahap pembuktian kompetensi nyata alumni PID di lapangan. Seluruh alumni wajib menuntaskan <strong>Skema RTL Bersama (4 Indikator Praktik Wajib)</strong> serta menjalankan <strong>Skema RTL Jalur Kepimpinan</strong> sesuai wilayah cabang masing-masing.
+        </p>
+      </div>
+
+      <!-- PUSAT DOKUMEN, TEMPLATE & PENGUMPULAN RTL -->
+      <div class="pid-card" style="border-top:4px solid #D4AF37; background:linear-gradient(180deg, #FFFDF9 0%, #FFFFFF 100%); margin-bottom:18px;">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+          <i data-lucide="folder-check" style="width:19px; height:19px; color:#7A0000;"></i>
+          <h3 style="color:#7A0000; font-size:15.5px; font-weight:800;">📂 Pusat Dokumen, Template &amp; Pengumpulan Penugasan RTL</h3>
+        </div>
+        <p style="font-size:12px; color:#475569; margin-bottom:14px;">Unduh seluruh file panduan, slide materi RTL, dan template dokumen resmi di bawah ini, lalu unggah laporan tugas Anda melalui tautan Google Form pengumpulan:</p>
+
+        <!-- TOMBOL UTAMA PENGUMPULAN GFORM -->
+        <a href="https://forms.gle/vQt6Njfd3nnLFXGeA" target="_blank" rel="noopener noreferrer" class="pid-btn pid-btn-maroon" style="display:flex; align-items:center; justify-content:center; gap:8px; padding:13px 16px; font-size:13px; border:2px solid #D4AF37; box-shadow:0 4px 12px rgba(122,0,0,0.2); margin-bottom:12px;">
+          <i data-lucide="send" style="width:16px; height:16px; color:#D4AF37;"></i>
+          <span>Link Gform Pengumpulan Penugasan RTL</span>
+        </a>
+
+        <!-- GRID 4 TOMBOL TEMPLATE & SLIDE -->
+        <div class="pid-grid-2" style="gap:10px;">
+          <a href="https://drive.google.com/file/d/1JXI2YKgbBJbmXkwF0NcJECW2WPOfxdD3/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="pid-btn pid-btn-gold" style="display:flex; align-items:center; justify-content:center; gap:7px; margin-bottom:0;">
+            <i data-lucide="presentation" style="width:15px; height:15px;"></i>
+            <span>File Slide RTL (Panduan Utama)</span>
+          </a>
+
+          <a href="https://docs.google.com/document/d/1bh4WBtiJVAiAC_w6VUEmZ_v_Dk_lBNS9/edit?usp=drive_link&ouid=101863839564976353748&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="pid-materi-btn" style="padding:11px 14px; font-size:12px;">
+            <i data-lucide="file-text" style="width:15px; height:15px;"></i>
+            <span>Template Logbook Pendampingan Kader</span>
+          </a>
+
+          <a href="https://docs.google.com/document/d/1QfOupfpYsHKdi2-v3kYjXhifaH13Xrna/edit?usp=drive_link&ouid=101863839564976353748&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="pid-materi-btn" style="padding:11px 14px; font-size:12px;">
+            <i data-lucide="book-open-check" style="width:15px; height:15px;"></i>
+            <span>Template Kurikulum Perkaderan Komisariat</span>
+          </a>
+
+          <a href="https://docs.google.com/document/d/1qtvPGFul8OulSETilMQLoVCxDfRUgL6Q/edit?usp=drive_link&ouid=101863839564976353748&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="pid-materi-btn" style="padding:11px 14px; font-size:12px;">
+            <i data-lucide="clipboard-check" style="width:15px; height:15px;"></i>
+            <span>Template Audit Monev CIPP</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- BAGIAN A: SKEMA RTL BERSAMA (4 INDIKATOR PRAKTIK WAJIB) -->
+      <div class="pid-card" style="border-top:4px solid #7A0000; margin-bottom:18px;">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+          <i data-lucide="list-checks" style="width:19px; height:19px; color:#7A0000;"></i>
+          <h3 style="color:#7A0000; font-size:15.5px; font-weight:800;">📌 Skema RTL Bersama (4 Indikator Praktik Wajib Seluruh Alumni)</h3>
+        </div>
+        <p style="font-size:12px; color:#64748B; margin-bottom:14px;">Empat penugasan terukur yang wajib dilaksanakan dan dibuktikan secara administratif oleh setiap alumni PID 2026:</p>
+
+        <div class="pid-grid-2" style="gap:14px;">
+          <!-- TUGAS 01 -->
+          <div style="background:#FFFDFB; border:1px solid #E2E8F0; border-left:4px solid #7A0000; border-radius:10px; padding:14px; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:8px;">
+                <span class="pid-role" style="margin-bottom:0;">Tugas 01</span>
+                <span style="font-size:10.5px; font-weight:700; color:#7A0000; background:#FEE2E2; padding:2px 8px; border-radius:999px;">Bukti: Logbook Personal</span>
+              </div>
+              <h4 style="color:#0F172A; font-size:14px; font-weight:800; margin-bottom:6px;">Pendampingan Personal 3 Kader</h4>
+              <p style="font-size:12px; color:#334155; line-height:1.6; margin-bottom:12px;">
+                Melakukan pemetaan potensi terhadap minimal <strong>3 kader baru pasca-DAD</strong> menggunakan <strong>Instrumen Asesmen Trias</strong> (Gaya Belajar, <em>Multiple Intelligences</em>, dan Kode RIASEC untuk mengarahkan bidang gerak kader), yang dibuktikan dengan <strong>Logbook Pendampingan Personal</strong>.
+              </p>
+            </div>
+            <a href="https://docs.google.com/document/d/1bh4WBtiJVAiAC_w6VUEmZ_v_Dk_lBNS9/edit?usp=drive_link&ouid=101863839564976353748&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="pid-materi-btn">
+              <i data-lucide="file-down" style="width:13px; height:13px;"></i>
+              <span>Unduh Template Logbook</span>
+            </a>
+          </div>
+
+          <!-- TUGAS 02 -->
+          <div style="background:#FFFDFB; border:1px solid #E2E8F0; border-left:4px solid #D4AF37; border-radius:10px; padding:14px; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:8px;">
+                <span class="pid-role gold" style="margin-bottom:0;">Tugas 02</span>
+                <span style="font-size:10.5px; font-weight:700; color:#92400E; background:#FEF3C7; padding:2px 8px; border-radius:999px;">Bukti: Dokumen Kurikulum</span>
+              </div>
+              <h4 style="color:#0F172A; font-size:14px; font-weight:800; margin-bottom:6px;">Kurikulum Materi Komisariat</h4>
+              <p style="font-size:12px; color:#334155; line-height:1.6; margin-bottom:12px;">
+                Menyusun <strong>Dokumen Resmi Kurikulum</strong> (silabus berbasis kebutuhan lokal) yang memuat fondasi <strong>Muatan Ideologi</strong>, <strong>Kapita Selekta</strong> sesuai karakter kampus, serta <strong>Materi Praktikal pasca-DAD</strong> (dapat disusun secara kolaboratif antar-alumni dalam satu komisariat).
+              </p>
+            </div>
+            <a href="https://docs.google.com/document/d/1QfOupfpYsHKdi2-v3kYjXhifaH13Xrna/edit?usp=drive_link&ouid=101863839564976353748&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="pid-materi-btn">
+              <i data-lucide="file-down" style="width:13px; height:13px;"></i>
+              <span>Unduh Template Kurikulum</span>
+            </a>
+          </div>
+
+          <!-- TUGAS 03 -->
+          <div style="background:#FFFDFB; border:1px solid #E2E8F0; border-left:4px solid #7A0000; border-radius:10px; padding:14px; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:8px;">
+                <span class="pid-role" style="margin-bottom:0;">Tugas 03</span>
+                <span style="font-size:10.5px; font-weight:700; color:#7A0000; background:#FEE2E2; padding:2px 8px; border-radius:999px;">Bukti: Laporan CIPP Sah</span>
+              </div>
+              <h4 style="color:#0F172A; font-size:14px; font-weight:800; margin-bottom:6px;">Audit Monev CIPP Agenda Perkaderan</h4>
+              <p style="font-size:12px; color:#334155; line-height:1.6; margin-bottom:12px;">
+                Melakukan evaluasi terukur pada satu agenda perkaderan yang mencakup aspek <strong>Context</strong> (pemetaan kebutuhan), <strong>Input</strong> (kesiapan materi, pemateri, dan tim), <strong>Process</strong> (alur forum dan dinamika kelas), serta <strong>Product</strong> (capaian dan dampak kader), dibuktikan dengan <strong>Laporan CIPP bertandatangan Ketua Pelaksana Agenda dan Bidang Kader Pimpinan setempat</strong>.
+              </p>
+            </div>
+            <a href="https://docs.google.com/document/d/1qtvPGFul8OulSETilMQLoVCxDfRUgL6Q/edit?usp=drive_link&ouid=101863839564976353748&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="pid-materi-btn">
+              <i data-lucide="file-down" style="width:13px; height:13px;"></i>
+              <span>Unduh Template Audit CIPP</span>
+            </a>
+          </div>
+
+          <!-- TUGAS 04 -->
+          <div style="background:#FFFDFB; border:1px solid #E2E8F0; border-left:4px solid #D4AF37; border-radius:10px; padding:14px; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:8px;">
+                <span class="pid-role gold" style="margin-bottom:0;">Tugas 04</span>
+                <span style="font-size:10.5px; font-weight:700; color:#92400E; background:#FEF3C7; padding:2px 8px; border-radius:999px;">Bukti: 3 Surat Tugas Resmi</span>
+              </div>
+              <h4 style="color:#0F172A; font-size:14px; font-weight:800; margin-bottom:6px;">Praktik 3 Kali Penugasan Forum DAD</h4>
+              <p style="font-size:12px; color:#334155; line-height:1.6; margin-bottom:12px;">
+                Terjun langsung menjalankan peran instruktur sebanyak <strong>3 kali dalam forum DAD</strong> pada posisi <strong>Tim Monev</strong> (observasi kelas dan evaluasi), <strong>Tim IoT</strong> (pengondisian fisik, spiritual, dan ketertiban forum), serta <strong>Instruktur Kelas</strong> (fasilitasi materi interaktif-dialogis), dibuktikan dengan <strong>Surat Tugas Resmi dari Korps Instruktur Pimpinan</strong> di setiap posisi.
+              </p>
+            </div>
+            <div style="background:#FEF9E7; border:1px solid #F5E6B3; border-radius:7px; padding:8px 10px; font-size:11px; color:#7A0000; font-weight:700; text-align:center;">
+              📋 Wajib melampirkan Surat Tugas pada tiap posisi (Monev, IoT, &amp; Instruktur Kelas)
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BAGIAN B: SKEMA RTL JALUR KEPIMPINAN (KONSOLIDASI WILAYAH) -->
+      <div class="pid-card" style="border-top:4px solid #7A0000; margin-bottom:0;">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+          <i data-lucide="network" style="width:19px; height:19px; color:#7A0000;"></i>
+          <h3 style="color:#7A0000; font-size:15.5px; font-weight:800;">🏛️ Skema RTL Jalur Kepimpinan (Konsolidasi Terarah Sesuai Wilayah)</h3>
+        </div>
+        <p style="font-size:12px; color:#64748B; margin-bottom:14px;">Skema pengawalan kolektif yang disesuaikan dengan basis domisili pimpinan cabang masing-masing peserta:</p>
+
+        <div class="pid-grid-2" style="gap:14px;">
+          <!-- INTERNAL SURABAYA -->
+          <div style="background:linear-gradient(135deg, #FFFDF9, #FEF2F2); border:1px solid #FECACA; border-top:4px solid #7A0000; border-radius:10px; padding:15px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+              <span class="pid-role" style="margin-bottom:0;">Jalur Internal Cabang</span>
+              <span style="font-size:11px; font-weight:800; color:#7A0000;">30 Alumni Surabaya</span>
+            </div>
+            <h4 style="color:#7A0000; font-size:14.5px; font-weight:800; margin-bottom:8px;">Alumni Internal Surabaya (30 Alumni)</h4>
+            <p style="font-size:12px; color:#334155; line-height:1.65;">
+              Melaksanakan <strong>Follow-Up bersama Bidang Kader PC IMM Kota Surabaya</strong> melalui distribusi tim instruktur ke <strong>34 Pimpinan Komisariat (PK)</strong> serta sinkronisasi kalender dan logbook pendampingan cabang.
+            </p>
+          </div>
+
+          <!-- DELEGASI EKSTERNAL -->
+          <div style="background:linear-gradient(135deg, #FFFDF9, #FEF9E7); border:1px solid #FDE68A; border-top:4px solid #D4AF37; border-radius:10px; padding:15px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+              <span class="pid-role gold" style="margin-bottom:0;">Jalur Delegasi Eksternal</span>
+              <span style="font-size:11px; font-weight:800; color:#92400E;">Gresik • Lamongan • Lumajang</span>
+            </div>
+            <h4 style="color:#7A0000; font-size:14.5px; font-weight:800; margin-bottom:8px;">Delegasi Eksternal (Gresik, Lamongan, &amp; Lumajang)</h4>
+            <p style="font-size:12px; color:#334155; line-height:1.65;">
+              Menginisiasi <strong>Forum Dialog Inovasi Perkaderan</strong> di cabang masing-masing sebagai pemantik gagasan untuk mendiseminasikan konsep <strong>Mitra Tumbuh Kader</strong> melalui kolaborasi diskusi lintas cabang bersama alumni PID Surabaya.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- HALAMAN 10: DOKUMENTASI ACARA PID 2026 -->
+  <div id="page-dokumentasi" class="pid-page">
+    <div class="pid-container">
+      <div class="pid-sec-title">📸 Dokumentasi Acara PID PC IMM Kota Surabaya 2026</div>
+      <div class="pid-sec-sub">Arsip resmi foto dan video selama pelaksanaan kegiatan.</div>
+
+      <div class="pid-card" style="background:linear-gradient(135deg, #4A0000 0%, #7A0000 65%, #5A0000 100%); color:#ffffff; border:2px solid #D4AF37; padding:24px 18px; text-align:center; margin-bottom:0;">
+        <div style="width:52px; height:52px; border-radius:14px; background:#D4AF37; color:#4A0000; display:flex; align-items:center; justify-content:center; margin:0 auto 12px;">
+          <i data-lucide="camera" style="width:26px; height:26px;"></i>
+        </div>
+        <h3 style="font-size:17px; font-weight:800; color:#D4AF37; margin-bottom:8px;">Dokumentasi PID PC IMM Kota Surabaya 2026</h3>
+        <p style="font-size:13px; color:#F8FAFC; line-height:1.6; max-width:520px; margin:0 auto 18px;">
+          Seluruh dokumentasi selama acara PID PC IMM Kota Surabaya 2026 dapat diakses dan diunduh melalui tautan Google Drive di bawah ini.
+        </p>
+        <a href="https://drive.google.com/drive/folders/1uoTnrKiCF3-MDXlq1RbmY-cfP8QP3bFb" target="_blank" rel="noopener noreferrer" class="pid-btn pid-btn-gold" style="display:inline-flex; align-items:center; justify-content:center; gap:8px; max-width:340px; padding:13px 18px; font-size:13px; margin-bottom:0; box-shadow:0 4px 14px rgba(0,0,0,0.3);">
+          <i data-lucide="folder-open" style="width:16px; height:16px;"></i>
+          <span>Akses Dokumentasi Acara (Google Drive)</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
   <!-- FOOTER -->
   <div class="pid-footer">
     <strong>Bidang Kader PC IMM Kota Surabaya &amp; Korps Instruktur Surabaya</strong><br>
-    Instagram: @immsuroboyo | @instruktursuroboyo | Website: immsby.or.id
+    Instagram: @immsuroboyo | @instruktursuroboyo | Website: immsby.or.id<br>
+    <div style="margin-top:8px;">
+      <a href="https://drive.google.com/drive/folders/1uoTnrKiCF3-MDXlq1RbmY-cfP8QP3bFb" target="_blank" rel="noopener noreferrer" style="color:#D4AF37; font-weight:700; text-decoration:underline;">📸 Akses Folder Dokumentasi Acara PID 2026 (Google Drive)</a>
+    </div>
   </div>
 
 </div>
